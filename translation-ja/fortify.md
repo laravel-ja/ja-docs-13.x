@@ -660,7 +660,7 @@ Fortifyは、このビューを表示するためのルートの定義を処理�
 <a name="customizing-password-resets"></a>
 ### パスワードリセットのカスタマイズ
 
-パスワードのリセットプロセスは、Laravel　Fortifyのインストール時に生成された`App\Actions\ResetUserPassword`アクションを変更することでカスタマイズできます。
+パスワードのリセットプロセスは、Laravel　Fortifyのインストール時に生成された`App\Actions\Fortify\ResetUserPassword`アクションを変更することでカスタマイズできます。
 
 <a name="email-verification"></a>
 ## メールの確認

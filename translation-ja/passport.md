@@ -516,7 +516,7 @@ User::find($userId)->tokens()->each(function (Token $token) {
 php artisan passport:purge
 
 # 期限切れから６時間以上経っているトークンのみ削除
-php artisan passport:purge --hours=6
+php artisan passport:purge --expired --hours=6
 
 # 取り消したトークン、認証コード、デバイスコードのみ削除
 php artisan passport:purge --revoked

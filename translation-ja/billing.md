@@ -82,7 +82,7 @@
 キャッシャーの新しいバージョンにアップグレードするときは、[アップグレードガイド](https://github.com/laravel/cashier-stripe/blob/16.x/UPGRADE.md)を注意深く確認することが重要です。
 
 > [!WARNING]
-> 重大な変更を防ぐために、Cashierは固定のStripe APIバージョンを使用します。Cashier16はStripe APIバージョン`2025-06-30.basil`を利用しています。Stripe APIバージョンは、新しいStripe機能と改善点を利用するために、マイナーリリースで更新されます。
+> Cashierは、インストール済みの`stripe/stripe-php` SDKが固定しているStripe APIのバージョンを使用します。たとえば、`stripe/stripe-php`21.xはStripe APIバージョン`2026-08-26.dahlia`を使用します。新しいメジャーバージョンのStripe SDKは、通常、新しいStripe APIバージョンを対象にしています。そのため、`stripe/stripe-php`を新しいメジャーバージョンにアップグレードする前に、[Stripeの APIチェンジログ](https://docs.stripe.com/changelog)を確認してください。
 
 <a name="installation"></a>
 ## インストール
@@ -1933,7 +1933,7 @@ php artisan cashier:webhook
 php artisan cashier:webhook --url "https://example.com/stripe/webhook"
 ```
 
-作成されるWebフックは、使用するCashierバージョンが対応しているStripe APIバージョンを使用します。異なるStripeのバージョンを使用したい場合は、`--api-version`オプションを指定してください。
+作成するWebhookは、Cashierと同じStripe APIバージョンを使用します。これは、インストール済みの`stripe/stripe-php`のバージョンにより決まります。別のStripeバージョンを使用したい場合は、`--api-version`オプションを指定してください。
 
 ```shell
 php artisan cashier:webhook --api-version="2019-12-03"

@@ -233,6 +233,9 @@ Route::post('/unsubscribe/{user}', function (Request $request) {
 })->name('unsubscribe')->middleware('signed:relative');
 ```
 
+> [!WARNING]
+> 署名が対象とするのは、URLのパスとクエリ文字列だけです。フォームやJSONリクエストボディなど、それ以外のリクエスト入力には署名がなく、ユーザーが自由に変更できます。Laravelはこれらの入力ソースをまとめて扱い、リクエストボディをクエリ文字列より優先します。そのため、`query`以外のメソッド（`input`、`all`、動的なリクエストプロパティなど）で値を取得すると、署名付きのクエリ文字列の値を上書きし、署名されていない値が返される可能性があります。したがって、署名付きの値は必ず`query`メソッド（たとえば`$request->query('email')`）で取得してください。特別に細工された`GET`リクエストにもJSONリクエストボディを含めることができるため、これは`GET`リクエストについても同様です。
+
 <a name="responding-to-invalid-signed-routes"></a>
 #### 無効な署名付きルートのレスポンス
 

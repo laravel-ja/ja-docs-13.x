@@ -6,6 +6,7 @@
     - [プール済みPostgreSQL接続](#pooled-postgresql-connections)
 - [SQLクエリの実行](#running-queries)
     - [複数データベース接続の使用](#using-multiple-database-connections)
+    - [Vitessでの分析クエリの実行](#running-analytical-queries-on-vitess)
     - [クエリイベントのリッスン](#listening-for-query-events)
     - [累積クエリ時間の監視](#monitoring-cumulative-query-time)
 - [データベーストランザクション](#database-transactions)
@@ -129,6 +130,47 @@ SELECTステートメントに１つのデータベース接続を使用し、IN
 #### `sticky`オプション
 
 `sticky`オプションは、現在のリクエストサイクル中にデータベースへ書き込まれたレコードをすぐに読み取るため使用する**オプション**値です。`sticky`オプションが有効になっており、現在のリクエストサイクル中にデータベースへ対し「書き込み」操作が実行された場合、それ以降の「読み取り」操作では「書き込み」接続が使用されます。これにより、要求サイクル中に書き込まれたデータを、同じ要求中にデータベースからすぐに読み戻すことができます。これがアプリケーションにとって望ましい動作であるかどうかを判断するのは使用者の皆さん次第です。
+
+<a name="preventing-stale-database-reads"></a>
+#### 古いデータベース読み取りの防止
+
+`sticky`オプションは現在のリクエストにのみ影響しますが、`Illuminate\Foundation\Http\Middleware\PreventStaleDatabaseReads`ミドルウェアを使うと、同じセッション内の後続のリクエストでも、書き込み接続から最近書き込まれたデータを読み取れるようになります。これにより、読み取りレプリカが書き込みデータベースに追いつくまでの間、ユーザーが古いデータを見てしまうことを防げます。
+
+この動作を有効にするには、アプリケーションの`bootstrap/app.php`ファイルで、このミドルウェアを`web`ミドルウェアグループに追加してください。
+
+```php
+use Illuminate\Foundation\Configuration\Middleware;
+use Illuminate\Foundation\Http\Middleware\PreventStaleDatabaseReads;
+
+->withMiddleware(function (Middleware $middleware): void {
+    $middleware->web(append: [
+        PreventStaleDatabaseReads::class,
+    ]);
+})
+```
+
+このミドルウェアは、ユーザーのセッションごとに、デフォルトのデータベース接続への書き込みを記録します。デフォルトでは、書き込みから２秒以内のリクエストは、その接続での読み取りに書き込み接続を使用します。この時間は、ミドルウェアの`for`メソッドで変更できます。
+
+```php
+$middleware->web(append: [
+    PreventStaleDatabaseReads::for(5),
+]);
+```
+
+このミドルウェアはセッションに依存するため、`Illuminate\Session\Middleware\StartSession`ミドルウェアの後に実行される必要があります。他のセッションによる読み取りや、他のデータベース接続での読み取りには影響しません。
+
+<a name="using-the-write-connection-for-reads"></a>
+#### 読み取りに書き込み接続を使用する
+
+コールバックの実行中に、接続上のすべての読み取りで書き込みデータベースを使用する必要がある場合は、接続の`usingWritePdo`メソッドを使用します。
+
+```php
+use Illuminate\Support\Facades\DB;
+
+$users = DB::connection()->usingWritePdo(fn ($connection) => $connection->table('users')->get());
+```
+
+これは、同じ接続を使ってコールバック内で実行するEloquentクエリやリレーションのクエリにも適用します。このメソッドはコールバックの結果を返します。また、例外を投げた場合も、コールバックが終了すると接続の以前の読み取り設定を元に戻します。
 
 <a name="pooled-postgresql-connections"></a>
 ### プール済みPostgreSQL接続
@@ -326,6 +368,29 @@ $users = DB::connection('sqlite')->select(/* ... */);
 
 ```php
 $pdo = DB::connection()->getPdo();
+```
+
+<a name="running-analytical-queries-on-vitess"></a>
+### Vitessでの分析クエリの実行
+
+PlanetScaleなどのVitessデータベースを使用している場合は、`olap`メソッドを使ってOLAPワークロードで分析クエリを実行できます。
+
+```php
+use Illuminate\Support\Facades\DB;
+
+$totals = DB::connection('mysql')->olap(fn ($connection) => $connection->table('orders')
+    ->selectRaw('customer_id, sum(total) as total')
+    ->groupBy('customer_id')
+    ->get()
+);
+```
+
+Laravelは、読み取り接続と書き込み接続の両方にワークロードを設定します。そして、コールバックが終了すると、例外を投げた場合でも、ワークロードをOLTPに戻します。`olap`メソッドはコールバックの結果を返します。Vitessを使用していないMySQL接続では、ワークロードを変更せずにコールバックを実行します。
+
+`isVitess`メソッドを使うと、MySQL接続がVitessを使用しているかどうかを確認できます。
+
+```php
+$isVitess = DB::connection('mysql')->isVitess();
 ```
 
 <a name="listening-for-query-events"></a>

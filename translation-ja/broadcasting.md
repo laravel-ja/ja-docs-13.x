@@ -84,7 +84,7 @@ Laravelはいくつかのブロードキャストドライバをあらかじめ�
 イベントブロードキャストを有効にしたら、[ブロードキャストイベントの定義](#defining-broadcast-events)と[イベントのリスニング](#listening-for-events)について詳しく学ぶ準備ができました。LaravelのReact、Vue、Svelteの[スターターキット](/docs/{{version}}/starter-kits)を使っている場合は、Echoの[useEchoフック](#using-react-or-vue)を使ってイベントをリッスンできます。
 
 > [!NOTE]
-> イベントをブロードキャストする前に、[キューワーカ](/docs/{{version}}/queues)をまず設定し、実行する必要があります。すべてのイベントブロードキャストはキュー投入するジョブを介して行うため、イベントをブロードキャストしてもアプリケーションのレスポンスタイムに深刻な影響を与えることはありません。
+> イベントをブロードキャストする前に、[キューワーカ](/docs/{{version}}/queues)をまず設定し、実行する必要があります。すべてのイベントブロードキャストはキュー投入するジョブを介して行うため、イベントをブロードキャストしてもアプリケーションのレスポンスタイムに深刻な影響を与えることはありません。ただし、Mercureドライバは例外で、デフォルトで[イベントを同期的にブロードキャスト](#mercure-synchronous-broadcasting)します。
 
 <a name="server-side-installation"></a>
 ## サーバ側インストール
@@ -251,6 +251,28 @@ MERCURE_ENCRYPTION_KEY=<your-32-byte-encryption-key>
 ```
 
 これで、クライアント側でブロードキャストイベントを受信する[Laravel Echo](#client-side-installation)をインストールして設定する準備が整いました。
+
+<a name="mercure-frankenphp"></a>
+#### FrankenPHPの組み込みハブ
+
+[FrankenPHP](https://frankenphp.dev)には、Mercureハブが組み込まれています。FrankenPHPでアプリケーションを提供している場合は、`MERCURE_URL`と`MERCURE_PUBLIC_URL`の環境変数を空のままにできます。その場合、Laravelは HTTPリクエストを使わずに、ハブへ直接更新を配信します。ブラウザは、アプリケーションのドメイン上の`/.well-known/mercure`を購読します。[Laravel Octane](/docs/{{version}}/octane)を使用している場合、組み込みハブは自動的に設定されます。
+
+組み込みハブへの直接配信は、FrankenPHPが処理したリクエストからのみ可能です。Artisanコマンドやキューワーカなど、他のプロセスからイベントをブロードキャストする場合は、ハブのURLを設定してください。
+
+```ini
+MERCURE_URL="${APP_URL}/.well-known/mercure"
+```
+
+<a name="mercure-synchronous-broadcasting"></a>
+#### 同期ブロードキャスト
+
+他のドライバと異なり、Mercureドライバはイベントをキューに入れずに即座にブロードキャストするため、キューワーカは不要です。ハブが購読者への配信を非同期で行うため、更新の公開は高速です。代わりに[キュー](#broadcast-queue)を使ってイベントをブロードキャストする場合は、`MERCURE_ASYNC`環境変数を`true`に設定してください。
+
+```ini
+MERCURE_ASYNC=true
+```
+
+キューワーカはHTTP経由で更新を公開するため、`MERCURE_ASYNC`を使用するには`MERCURE_URL`環境変数が必要です。FrankenPHPの組み込みハブを使用する場合は、[前述のとおり](#mercure-frankenphp)、ハブのURLを設定してください。
 
 <a name="client-side-installation"></a>
 ## クライアント側インストール

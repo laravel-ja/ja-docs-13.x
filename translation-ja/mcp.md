@@ -1731,6 +1731,7 @@ Mcp::web('/mcp/weather', WeatherExample::class)
     ->middleware('auth:api');
 ```
 
+<a name="new-passport-installation"></a>
 #### 新規Passportインストール
 
 アプリケーションでまだLaravel Passportを使用していない場合は、まずPassportの[インストールとデプロイガイド](/docs/{{version}}/passport#installation)に従ってPassportを追加してください。次に進む前に、`OAuthenticatable`モデル、新しい認証ガード、およびPassportキーを用意しておく必要があります。
@@ -1775,6 +1776,26 @@ Laravel MCP は、上記で説明した `Mcp::oauthRoutes` メソッドを介し
 OAuth2.1 は Model Context Protocol 仕様で文書化された認証メカニズムであり、MCP クライアントの間で最も広くサポートされています。そのため、可能な場合は Passport の使用を推奨します。
 
 アプリケーションがすでに [Sanctum](/docs/{{version}}/sanctum) を使用している場合、Passport を追加することは面倒かもしれません。この場合、OAuth のみをサポートする MCP クライアントを使用する明確で必要な要件が出るまで、Passport なしで Sanctum を使用することを推奨します。
+
+<a name="rate-limiting-oauth-routes"></a>
+#### OAuthルートのレート制限
+
+MCP仕様およびRFC 7591で想定されているとおり、`Mcp::oauthRoutes`で登録した動的クライアント登録ルートは、認証なしで誰でもアクセスできる公開ルートです。そのため、MCPクライアントは自分自身を認証なしで登録できます。登録されるたびにデータベースに新しいOAuthクライアントが作成されるため、アプリケーションのトラフィックに合ったレート制限を使ってこれらのルートを保護してください。そのためには、Laravelの`throttle`ミドルウェアを適用したルートグループの中でルートを登録します。
+
+```php
+use Illuminate\Support\Facades\Route;
+use Laravel\Mcp\Facades\Mcp;
+
+Route::middleware('throttle:10,1')->group(function () {
+    Mcp::oauthRoutes();
+});
+```
+
+MCPクライアントが動的に自己登録する必要がない場合は、`registration`引数に`false`を渡すことにより、クライアント登録ルートを完全に無効にできます。
+
+```php
+Mcp::oauthRoutes(registration: false);
+```
 
 <a name="sanctum"></a>
 ### Sanctum

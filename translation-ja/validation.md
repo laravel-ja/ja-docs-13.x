@@ -25,6 +25,7 @@
     - [言語ファイルでの属性の指定](#specifying-attribute-in-language-files)
     - [言語ファイルでの値の指定](#specifying-values-replacements-in-language-files)
 - [使用可能なバリデーションルール](#available-validation-rules)
+    - [ルールビルダ](#rule-builders)
 - [条件付きの追加ルール](#conditionally-adding-rules)
 - [配列のバリデーション](#validating-arrays)
     - [ネストした配列入力のバリデーション](#validating-nested-array-input)
@@ -1221,6 +1222,38 @@ The credit card number field is required when payment type is credit card.
 
 </div>
 
+<a name="rule-builders"></a>
+### ルールビルダ
+
+文字列でのルール指定に加え多くのバリデーションルールは、`Illuminate\Validation\Rule`クラスのメソッドで定義できます。これらのメソッドはIDEの自動補完に対応しており、文字列ルールと組み合わせて使えます。
+
+```php
+use Illuminate\Validation\Rule;
+
+'name' => [Rule::required(), Rule::string()->max(255)],
+'terms' => [Rule::accepted()],
+'enabled' => [Rule::boolean()],
+'website' => [Rule::nullable(), Rule::activeUrl()],
+```
+
+メソッド名はキャメルケースで書きます。たとえば`Rule::hexColor()`、`Rule::macAddress()`、`Rule::requiredArrayKeys(['name', 'email'])`のようになります。他のフィールドに依存するルールでは、引数としてフィールド名または比較値を渡します。
+
+```php
+'terms' => [Rule::acceptedIf('account_type', ['personal', 'business'])],
+'nickname' => [Rule::excludeWith('name')],
+'email' => [Rule::requiredWithout(['phone', 'mobile'])],
+'settings' => [Rule::presentIf('account_type', 'business')],
+```
+
+`acceptedIf`、`declinedIf`、`missingIf`、`missingUnless`、`presentIf`、`presentUnless`メソッドは、比較値または比較値の配列を受け取ります。`requiredWith`、`requiredWithAll`、`requiredWithout`、`requiredWithoutAll`、`missingWith`、`missingWithAll`、`presentWith`、`presentWithAll`、`prohibits`などのメソッドは、フィールド名の配列または複数のフィールド名の引数を受け取ります。
+
+正規表現は、`regex`メソッドと`notRegex`メソッドを使って定義することもできます。
+
+```php
+'username' => [Rule::required(), Rule::regex('/^[a-z]+$/i')],
+'code' => [Rule::notRegex('/^test-/i')],
+```
+
 <a name="rule-accepted"></a>
 #### accepted
 
@@ -1460,12 +1493,24 @@ use Illuminate\Validation\Rule;
 'foo' => ['boolean:strict']
 ```
 
+また、`Rule::boolean`メソッドを使用し、`true`を渡すと厳密なバリデーションを有効にできます。
+
+```php
+'foo' => [Rule::boolean(true)],
+```
+
 <a name="rule-confirmed"></a>
 #### confirmed
 
 フィールドが、`{field}_confirmation`フィールドと一致する必要があります。たとえば、バリデーション中のフィールドが「password」の場合、「password_confirmation」フィールドが入力に存在し一致している必要があります。
 
 カスタム確認フィールド名を渡すこともできます。例えば、`confirmed:repeat_username`は、`repeat_username`フィールドが検証中のフィールドと一致することを期待します。
+
+また、`Rule::confirmed`メソッドを使い、`customField`メソッドで確認用フィールドを指定することもできます。
+
+```php
+'username' => [Rule::confirmed()->customField('repeat_username')],
+```
 
 <a name="rule-contains"></a>
 #### contains:_foo_,_bar_,…
@@ -1512,6 +1557,12 @@ Validator::make($data, [
 'password' => ['current_password:api']
 ```
 
+また、`Rule::currentPassword`メソッドを使い、`guard`メソッドで認証ガードを指定することもできます。
+
+```php
+'password' => [Rule::currentPassword()->guard('api')],
+```
+
 <a name="rule-date"></a>
 #### date
 
@@ -1521,6 +1572,16 @@ Validator::make($data, [
 #### date_equals:_日付_
 
 フィールドが、指定した日付と同じことをバリデートします。日付を有効な`DateTime`インスタンスに変換するために、PHPの`strtotime`関数へ渡します。
+
+使いやすいように、日付に関するルールは、読み書きしやすい`date`ルールビルダで作成できます。
+
+```php
+use Illuminate\Validation\Rule;
+
+'start_date' => [Rule::date()->equals('2026-01-01')],
+```
+
+`equals`メソッドは、日付文字列、`DateTimeInterface`インスタンス、または比較対象となる別のフィールド名を引数に受け取ります。
 
 <a name="rule-date-format"></a>
 #### date_format:_フォーマット_,…
@@ -1641,6 +1702,12 @@ distinctはデフォルトで緩い比較を使用します。厳密な比較を
 
 ```php
 'foo.*.id' => ['distinct:ignore_case']
+```
+
+また、`Rule::distinct`メソッドを使い、必要に応じて`strict`メソッドと`ignoreCase`メソッドをチェーンできます。
+
+```php
+'foo.*.id' => [Rule::distinct()->strict()->ignoreCase()],
 ```
 
 <a name="rule-doesnt-start-with"></a>
@@ -2005,6 +2072,14 @@ Validator::make($input, [
 #### ip
 
 フィールドがIPアドレスの形式として正しいことをバリデートします。
+
+また、`Rule::ip`メソッドを使うこともできます。必要に応じて、IPバージョンを`4`または`6`に制限できます。
+
+```php
+'ip_address' => [Rule::ip()],
+'ipv4_address' => [Rule::ip()->version(4)],
+'ipv6_address' => [Rule::ip()->version(6)],
+```
 
 <a name="ipv4"></a>
 #### ipv4
@@ -2447,6 +2522,12 @@ use Illuminate\Validation\Rule;
 'timezone' => ['required', 'timezone:per_country,US'];
 ```
 
+また、`Rule::timezone`メソッドを使うこともできます。`listIdentifiers`に渡す引数は、配列で指定します。
+
+```php
+'timezone' => [Rule::timezone(['per_country', 'US'])],
+```
+
 <a name="rule-unique"></a>
 #### unique:_テーブル_,_カラム_
 
@@ -2553,6 +2634,12 @@ Rule::unique('users')->withoutTrashed('was_deleted_at');
 'game' => ['url:minecraft,steam'],
 ```
 
+また、`Rule::url`メソッドを使い、`protocols`メソッドで許可するプロトコルを指定することもできます。
+
+```php
+'url' => [Rule::url()->protocols(['http', 'https'])],
+```
+
 <a name="rule-ulid"></a>
 #### ulid
 
@@ -2567,6 +2654,12 @@ Rule::unique('users')->withoutTrashed('was_deleted_at');
 
 ```php
 'uuid' => ['uuid:4']
+```
+
+また、`Rule::uuid`メソッドを使い、`version`メソッドでUUIDのバージョンを指定することもできます。
+
+```php
+'uuid' => [Rule::uuid()->version(4)],
 ```
 
 <a name="conditionally-adding-rules"></a>

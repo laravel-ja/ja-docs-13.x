@@ -139,7 +139,7 @@ XAI_API_KEY=
 
 これは、プロキシサービス（LiteLLMやAzure OpenAI Gatewayなど）を介してリクエストをルーティングする場合や、代替エンドポイントを使用する場合に便利です。
 
-カスタムベースURLは、OpenAI、Anthropic、Gemini、Groq、Cohere、DeepSeek、xAI、OpenRouterのプロバイダでサポートしています。
+カスタムベースURLは、OpenAI、Anthropic、Gemini、Groq、Cohere、DeepSeek、xAI、OpenRouter、TypeSafeのプロバイダでサポートしています。
 
 <a name="openai-compatible-providers"></a>
 ### OpenAI互換プロバイダ
@@ -190,7 +190,7 @@ agent()->prompt('What is Laravel?', provider: 'local', model: 'local-model');
 ],
 ```
 
-OpenAI互換プロバイダは、テキスト生成、ストリーミング、ツール、構造化出力、画像添付、埋め込み、文字起こしをサポートしています。エンドポイントが追加のリクエストボディフィールドを必要とする場合は、[プロバイダオプション](#provider-options)を使用して渡してください。
+OpenAI互換プロバイダは、テキスト生成、ストリーミング、ツール、構造化出力、画像添付、埋め込み、文字起こし，等級付けをサポートしています。エンドポイントが追加のリクエストボディフィールドを必要とする場合は、[プロバイダオプション](#provider-options)を使用して渡してください。
 
 <a name="openai-compatible-embeddings"></a>
 #### OpenAI互換の埋め込み
@@ -231,6 +231,24 @@ OpenAI互換プロバイダは、テキスト生成、ストリーミング、�
 
 > [!NOTE]
 > OpenAI互換プロバイダとGroqプロバイダは、話者分離(diarization)をサポートしていません。これらのプロバイダを使用時に`diarize`メソッドを呼び出すと、例外を投げます。
+
+<a name="openai-compatible-classification"></a>
+#### OpenAI互換の等級付け
+
+エンドポイントがOpenAIのdecisionsエンドポイントを実装しているなら、OpenAI互換プロバイダで[等級付け](#classification)機能を利用できます。SDKはエンドポイントの `/decisions` ルートへ質問を送信し、[画像添付](#classifying-images)をサポートします。SDKはエンドポイントがどのモデルをサポートしているか把握できないため、デフォルトの分類モデルを設定するか、`classify`メソッドへモデルを渡してください。
+
+```php
+'local' => [
+    'driver' => 'openai-compatible',
+    'url' => env('LOCAL_AI_URL'),
+    'key' => env('LOCAL_AI_API_KEY'),
+    'models' => [
+        'classification' => [
+            'default' => env('LOCAL_AI_MODEL'),
+        ],
+    ],
+],
+```
 
 <a name="on-demand-providers"></a>
 ### オンデマンドプロバイダ
@@ -286,13 +304,13 @@ AI SDKは、その機能全体でさまざまなプロバイダをサポート�
 
 | 機能 | プロバイダ |
 |---|---|
-| テキスト | OpenAI, OpenAI Compatible, Anthropic, Gemini, Azure, Bedrock, Groq, xAI, DeepSeek, Mistral, Ollama, OpenRouter, Cohere |
+| テキスト | OpenAI, OpenAI互換, Anthropic, Gemini, Azure, Bedrock, Groq, xAI, DeepSeek, Mistral, Ollama, OpenRouter, Cohere |
 | 画像 | OpenAI, Gemini, xAI, Azure, Bedrock, OpenRouter |
 | TTS | OpenAI, ElevenLabs, Gemini, Mistral, OpenRouter |
-| STT | OpenAI, OpenAI Compatible, ElevenLabs, Groq, Mistral, Gemini, OpenRouter |
+| STT | OpenAI, OpenAI互換, ElevenLabs, Groq, Mistral, Gemini, OpenRouter |
 | 埋め込み | OpenAI, OpenAI Compatible, Gemini, Azure, Bedrock, Cohere, Mistral, Jina, VoyageAI, Ollama, OpenRouter |
 | リランク | Cohere, Jina, VoyageAI, Bedrock, OpenRouter |
-| 等級付け | OpenAI, TypeSafe, OpenRouter |
+| 等級付け | OpenAI, OpenAI互換, TypeSafe, OpenRouter |
 | ファイル | OpenAI, Anthropic, Gemini, Azure, OpenRouter |
 
 </div>
@@ -1653,7 +1671,10 @@ class RefundsAgent implements Agent, CanActAsTool, HasTools
 
 サブエージェントが`CanActAsTool`を実装していない場合、Laravelはエージェントのクラスのベース名をツール名として使用し、親エージェントに明確で自己完結したタスクの説明を渡すよう求める汎用的な説明を使用します。各サブエージェントの呼び出しは分離して実行し、親エージェントの会話履歴は受け取りません。
 
-親エージェントが[ストリーミング](#streaming)している場合、そのサブエージェントも同様にストリーミングします。親エージェントは、サブエージェントがこれまでに生成したテキストを含む`ToolResult`イベントを発行します。これらのイベントは予備的なものとしてマークし、その後にツール呼び出しの最終結果が続くため、イベントを手作業で反復処理する際にスキップできます。
+> [!WARNING]
+> サブエージェントは現在、[人間による承認](#human-tool-approval)を必要とするツールをサポートしていません。サブエージェントのツールに承認が必要な場合、サブエージェントは一時停止します。しかし、親エージェントは通常のツール結果を受け取り、保留中の承認についてアプリケーションに通知することなく実行を続行します。承認を必要とするツールは、トップレベルのエージェントに登録してください。
+
+親エージェントが[ストリーミング](#streaming)中の場合、[構造化出力](#structured-output)を生成しない限り、そのサブエージェントも同様にストリーミングを行います。ストリーミングするサブエージェントについて、親エージェントは、サブエージェントがこれまでに生成したテキストを含む暫定的な`ToolResult`イベントを送信します。ツールコールの最終結果はこれらのイベントの後に続くため、イベントを手作業で反復処理する際、暫定的なイベントをスキップできます。
 
 ```php
 use Laravel\Ai\Streaming\Events\ToolResult;
@@ -1796,7 +1817,43 @@ public function handle(PendingStep $step, Closure $next)
 }
 ```
 
-ミドルウェアは、`$next`の結果を返すか、キャッシュしたレスポンスを返す場合などモデルを呼び出さずにステップに回答するための独自の`StepResponse`を返さなければなりません。他の値を返すと、`LogicException`を投げます。
+ミドルウェアは、`$next`の結果に`StepResponse`、または`StepResult::stop()`を返さなければなりません。キャッシュしたレスポンスを返す場合など、モデルを呼び出さずにステップに応答するには、`StepResponse`を返します。実行を終了するには `StepResult::stop()`を返します。その他の戻り値は`LogicException`を引き起こします。
+
+<a name="stopping-runs"></a>
+#### 実行の停止
+
+次のモデル呼び出しの前にエージェントの実行を終了するには、`Stop`ミドルウェアを使用します。たとえば、ユーザーが「停止」ボタンを押したときや、実行が入力トークンバジェットに達したときに実行を停止できます。レスポンスには、完了したステップとそれらの合計使用量が保持されます。
+
+```php
+use Illuminate\Support\Facades\Cache;
+use Laravel\Ai\Contracts\HasMiddleware;
+use Laravel\Ai\Middleware\Stop;
+use Laravel\Ai\PendingStep;
+
+public function middleware(): array
+{
+    return [
+        // ユーザーが「停止」ボタンを押したときに停止
+        Stop::when(fn (PendingStep $step) => Cache::has("chat:{$this->user->id}:stopped")),
+
+        // 実行が少なくとも50,000の入力トークンを使用した場合に停止
+        Stop::unless(fn (PendingStep $step) => $step->usage->inputTokens < 50_000),
+    ];
+}
+```
+
+各ステップの前に、`when`は条件が真であれば実行を停止し、`unless`は条件が偽であれば実行を停止します。ストリーミング実行が停止すると、その終了理由は`cancelled`になります。
+
+カスタムミドルウェアでは、`$next`の結果を返す代わりに`StepResult::stop()`を返すことで、実行を終了させることもできます。
+
+```php
+use Laravel\Ai\Gateway\StepResult;
+
+public function handle(PendingStep $step, Closure $next)
+{
+    return $this->cancelled($step) ? StepResult::stop() : $next($step);
+}
+```
 
 <a name="anonymous-agents"></a>
 ### 匿名エージェント
@@ -2782,7 +2839,7 @@ $result->meta->provider;
 <a name="classifying-images"></a>
 ### 画像の等級付け
 
-OpenAIを使用する場合、`of`メソッドの第２引数として画像を渡すことで、指定したコンテンツと一緒に画像を分類できます。画像は、[添付ファイルに使用するファイルクラス](#attachments)と同じものを使用して作成できます。
+OpenAI、OpenAI互換、TypeSafe、OpenRouterを使用する場合、`of`メソッドの第２引数として画像を渡すことで、指定したコンテンツと一緒に画像を等級付けできます。画像は、[添付ファイルに使用するファイルクラス](#attachments)と同じものを使用して作成できます。
 
 ```php
 use Laravel\Ai\Classification;
@@ -2794,6 +2851,17 @@ $result = Classification::of('Inspect the product in this photo.', [
 ])
     ->question('damaged', new Boolean('Does the product have visible damage?'))
     ->classify(provider: 'openai');
+```
+
+特定の画像を質問の中で指す場合は、画像に文字列のキーを付けて渡します。SDKは各画像のキーをその画像の名前としてプロバイダーに送信します。
+
+```php
+$result = Classification::of('Inspect the products in these photos.', [
+    'front' => Image::fromPath($front),
+    'back' => Image::fromPath($back),
+])
+    ->question('damaged', new Boolean('Is the product in `front` or `back` damaged?'))
+    ->classify();
 ```
 
 <a name="yes-or-no-decisions"></a>
@@ -3745,14 +3813,19 @@ $store->assertAdded(fn (StorableFile $file) => $file->content() === 'Hello, Worl
 Laravel AI SDKは、以下を含むさまざまな[イベント](/docs/{{version}}/events)をディスパッチします。
 
 - `AddingFileToStore`
+- `AddingFileToStoreFailed`
 - `AgentFailed`
 - `AgentFailedOver`
 - `AgentPrompted`
 - `AgentStreamed`
+- `AudioFailed`
 - `AudioGenerated`
+- `ClassificationFailed`
 - `Classified`
 - `Classifying`
 - `CreatingStore`
+- `CreatingStoreFailed`
+- `EmbeddingsFailed`
 - `EmbeddingsGenerated`
 - `FileAddedToStore`
 - `FileDeleted`
@@ -3762,24 +3835,29 @@ Laravel AI SDKは、以下を含むさまざまな[イベント](/docs/{{version
 - `GeneratingEmbeddings`
 - `GeneratingImage`
 - `GeneratingTranscription`
+- `ImageFailed`
 - `ImageGenerated`
 - `InvokingTool`
 - `PromptingAgent`
 - `ProviderFailedOver`
 - `RemovingFileFromStore`
+- `RemovingFileFromStoreFailed`
 - `Reranked`
 - `Reranking`
+- `RerankingFailed`
 - `StartingStep`
 - `StepCompleted`
 - `StepFailed`
 - `StoreCreated`
 - `StoreDeleted`
 - `StoringFile`
+- `StoringFileFailed`
 - `StreamingAgent`
 - `ToolApprovalRequested`
 - `ToolApprovalResolved`
 - `ToolFailed`
 - `ToolInvoked`
+- `TranscriptionFailed`
 - `TranscriptionGenerated`
 
 これらのイベントをリスニングして、AI SDKの使用情報をログに記録したり保存したりできます。
