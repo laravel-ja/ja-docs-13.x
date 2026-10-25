@@ -169,7 +169,7 @@ LaravelのFlysystemの統合は、SFTPでもうまく動作しますが、フレ
     // 'hostFingerprint' => env('SFTP_HOST_FINGERPRINT'),
     // 'maxTries' => 4,
     // 'passphrase' => env('SFTP_PASSPHRASE'),
-    // 'port' => env('SFTP_PORT', 22),
+    // 'port' => (int) env('SFTP_PORT', 22),
     // 'root' => env('SFTP_ROOT', ''),
     // 'timeout' => 30,
     // 'useAgent' => true,
@@ -624,6 +624,9 @@ $path = Storage::putFileAs(
     'avatars', $request->file('avatar'), $request->user()->id
 );
 ```
+
+> [!WARNING]
+> `storeAs`や`putFileAs`のファイル名引数に、ユーザーから送信された入力をそのまま使ってはいけません。攻撃者が`shell.php`のような名前を指定すると、公開領域に置かれたファイルが、PHPとして実行されるおそれがあります。保存するファイル名には、`hashName()`かシステムが生成した識別子を使い、表示用に元のファイル名が必要な場合は別途保存してください。
 
 > [!WARNING]
 > 印刷できない無効なUnicode文字はファイルパスから自動的に削除されます。したがって、Laravelのファイルストレージメソッドに渡す前に、ファイルパスをサニタイズすることをお勧めします。ファイルパスは、`League\Flysystem\WhitespacePathNormalizer::normalizePath`メソッドを使用して正規化されます。

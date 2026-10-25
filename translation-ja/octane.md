@@ -54,6 +54,9 @@ php artisan octane:install
 
 [FrankenPHP](https://frankenphp.dev)はGoで書かれたPHPアプリケーションサーバです。Early hints、Brotli、Zstandard圧縮といった最新のウェブ機能をサポートしています。Octane をインストールし、FrankenPHP をサーバとして選択すると、Octaneが自動的にFrankenPHPのバイナリをダウンロードしてインストールします。
 
+> [!WARNING]
+> FrankenPHPの静的バイナリは、専用のPHPを同梱しています。そのため、システムにインストールしたPHPを更新しても、Octaneが使用するPHPバージョンは変わりません。同梱しているPHPのバージョンは、`./frankenphp version`コマンドで確認できます。PHPのセキュリティ更新を適用するには、プロジェクトのルートディレクトリにある、`frankenphp`バイナリを削除し、`php artisan octane:install --server=frankenphp` Artisanコマンドを実行して最新リリースをダウンロードしてください。その後、Octaneを再起動してください。FrankenPHPをシステム全体にインストールしている場合は、インストールしたときと同じ方法で更新してください。
+
 <a name="frankenphp-via-laravel-sail"></a>
 #### Laravel SailでのFrankenPHPの利用
 
