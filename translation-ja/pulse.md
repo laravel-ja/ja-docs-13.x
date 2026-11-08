@@ -67,6 +67,17 @@ Pulseの設定オプションの多くは、環境変数を使い制御できま
 php artisan vendor:publish --tag=pulse-config
 ```
 
+キャッシュ設定で`serializable_classes`配列を定義している場合は、デフォルトのPulseカードをサポートするために、これらのクラスをその配列に追加する必要があります。
+
+```php
+'serializable_classes' => [
+    // ...
+    Carbon\CarbonImmutable::class,
+    Illuminate\Support\Collection::class,
+    stdClass::class,
+],
+```
+
 <a name="dashboard"></a>
 ## ダッシュボード
 

@@ -1266,6 +1266,17 @@ $user = DB::table('users')
     ->first();
 ```
 
+<a name="sequence-ordering"></a>
+#### シーケンスによる並べ替え
+
+`inOrderOf` メソッドを使うと、文字列や列挙型などの値のシーケンスを指定して、クエリの結果を並べ替えられます。
+
+```php
+$orders = DB::table('orders')
+    ->inOrderOf('status', [OrderStatus::Shipped, OrderStatus::Delivered, OrderStatus::Cancelled])
+    ->get();
+```
+
 <a name="random-ordering"></a>
 #### ランダム順
 

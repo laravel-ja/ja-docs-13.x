@@ -1029,6 +1029,21 @@ foreach ($stream as $event) {
 );
 ```
 
+イベントは、`stream_start`、`text_delta`、`tool_call`、`tool_result`、`stream_end`といったイベントタイプ名でブロードキャストします。プロバイダが返すエラーは、常に`error`としてブロードキャストします。プロバイダー固有のエラーコードは、ペイロードの`type`キーで確認できます。キューに入れたブロードキャストの配信が失敗すると、`stream_failed`イベントをブロードキャストします。これにより、フロントエンドはレスポンスの待機を終了できます。これらは[カスタムのブロードキャスト名](/docs/{{version}}/broadcasting#broadcast-name)なので、[Laravel Echoでリッスンする](/docs/{{version}}/broadcasting#listening-for-events)際は、名前の先頭に `.` を付けてください。
+
+```js
+Echo.channel('channel-name')
+    .listen('.text_delta', (event) => {
+        // event.delta...
+    })
+    .listen('.error', (event) => {
+        // event.type, event.message...
+    })
+    .listen('.stream_failed', (event) => {
+        // ...
+    });
+```
+
 <a name="skipping-oversized-events"></a>
 #### 過大イベントのスキップ
 

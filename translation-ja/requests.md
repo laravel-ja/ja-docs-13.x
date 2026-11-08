@@ -454,6 +454,19 @@ $delay = $request->interval('delay', Unit::Minute);
 
 入力値が存在するものの形式が無効な場合は、`InvalidArgumentException`を投げます。したがって、`interval`メソッドを呼び出す前に入力をバリデーションすることをお勧めします。
 
+<a name="retrieving-uuid-input-values"></a>
+#### UUIDとULIDの入力値の取得
+
+UUIDまたはULIDを含む入力値は、`uuid`メソッドと`ulid`メソッドで取得できます。それぞれ`Ramsey\Uuid\UuidInterface`と`Symfony\Component\Uid\Ulid`のインスタンスを返します。リクエストに指定した名前の入力値が含まれていない場合は、`null`を返します。
+
+```php
+$orderId = $request->uuid('order_id');
+
+$eventId = $request->ulid('event_id');
+```
+
+入力値が存在していても、有効なUUIDまたはULIDでない場合は`InvalidArgumentException`を投げます。そのため、これらのメソッドを呼び出す前に入力値を検証しておくことをおすすめします。
+
 <a name="retrieving-enum-input-values"></a>
 #### Enum入力値の取得
 

@@ -1465,9 +1465,9 @@ Mail::assertNotOutgoing(function (OrderShipped $mail) use ($order) {
 メールを送信する代わりに、`log`メールドライバは検査のためにすべてのメールメッセージをログファイルに書き込みます。通常、このドライバはローカル開発中にのみ使用されます。環境ごとのアプリケーションの設定の詳細については、[設定ドキュメント](/docs/{{version}}/configuration#environment-configuration)を確認してください。
 
 <a name="mailtrap"></a>
-#### HELO／Mailtrap／Mailpit
+#### HELO／Mailtrapメールサンドボックス／Mailpit
 
-もしくは、[HELO](https://usehelo.com)や[Mailtrap](https://mailtrap.io)などのサービスと`smtp`ドライバを使用して、メールメッセージを「ダミー」メールボックスに送信可能です。本当の電子メールクライアントでそれらを表示できます。このアプローチには、Mailtrapのメッセージビューアで最終的な電子メールを実際に調べられるという利点があります。
+もしくは、[HELO](https://usehelo.com)や[Mailtrapメールサンドボックス](https://mailtrap.io/email-sandbox/)などのサービスと`smtp`ドライバを使用して、メールメッセージを「ダミー」メールボックスに送信可能です。本当の電子メールクライアントでそれらを表示できます。このアプローチには、Mailtrapメールサンドボックスのメッセージビューアで最終的な電子メールを実際に調べられるという利点があります。
 
 [Laravel Sail](/docs/{{version}}/sail)を使用している場合は、[Mailpit](https://github.com/axllent/mailpit)を使用してメッセージをプレビューできます。Sailの実行中は、`http://localhost:8025`でMailpitインターフェイスにアクセスできます。
 

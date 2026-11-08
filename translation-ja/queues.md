@@ -117,6 +117,8 @@ php artisan migrate
 
 `redis`キュードライバを使用するには、`config/database.php`設定ファイルでRedisデータベース接続を設定する必要があります。
 
+アプリケーションの複数のインスタンスが同じRedisサーバを共有する場合、各インスタンスは独自の[キープレフィックス](/docs/{{version}}/redis#key-prefixes)または Redisデータベースを使用してください。そうしないと、あるインスタンスのキューワーカが、別のインスタンスがディスパッチしたジョブを処理してしまう可能性があります。
+
 > [!WARNING]
 > `redis`キュードライバでは、`serializer`と`compression` Redisオプションをサポートしていません。
 

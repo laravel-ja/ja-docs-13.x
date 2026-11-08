@@ -34,6 +34,7 @@
     - [グローバルスコープ](#global-scopes)
     - [ローカルスコープ](#local-scopes)
     - [属性の保持](#pending-attributes)
+    - [Afterクエリコールバック](#after-query-callbacks)
 - [モデルの比較](#comparing-models)
 - [イベント](#events)
     - [クロージャの使用](#events-using-closures)
@@ -1730,6 +1731,22 @@ $draft->hidden; // true
 $query->withAttributes([
     'hidden' => true,
 ], asConditions: false);
+```
+
+<a name="after-query-callbacks"></a>
+### Afterクエリコールバック
+
+`afterQuery`メソッドを使うと、クエリの実行後に、その結果を受け取るクロージャを登録できます。これは[ローカルスコープ](#local-scopes)内で特に便利です。スコープ側で、取得したモデルを加工できるからです。
+
+```php
+#[Scope]
+protected function matching(Builder $query, string $term): void
+{
+    // 結果のコレクション内の各Postへ、ブログ記事の抜粋プロパティを追加
+    $query->whereFullText('body', $term)->afterQuery(function (Collection $posts) use ($term) {
+        $posts->each(fn (Post $post) => $post->excerpt = Str::excerpt($post->body, $term));
+    });
+}
 ```
 
 <a name="comparing-models"></a>
