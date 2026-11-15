@@ -942,7 +942,7 @@ $contents = (string) $this->view('welcome');
 <a name="sharing-errors"></a>
 #### エラーの共有
 
-一部のビューは、[Laravelが提供するグローバルエラーバッグ](/docs/{{version}}/validation#quick-displaying-the-validation-errors)で共有されるエラーに依存する場合があります。エラーバッグをエラーメッセージでハイドレイトするには、`withViewErrors`メソッドを使用できます。
+一部のビューは、[Laravelが提供するグローバルエラーバッグ](/docs/{{version}}/validation#quick-displaying-the-validation-errors)で共有されるエラーに依存する場合があります。エラーバッグをエラーメッセージでハイドレートするには、`withViewErrors`メソッドを使用できます。
 
 ```php
 $view = $this->withViewErrors([

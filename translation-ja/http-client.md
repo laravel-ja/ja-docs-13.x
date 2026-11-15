@@ -234,9 +234,9 @@ $response = Http::withDigestAuth('taylor@laravel.com', 'secret')->post(/* ... */
 ```
 
 <a name="bearer-tokens"></a>
-#### Bearerトークン
+#### ベアラートークン
 
-リクエストの`Authorization`ヘッダにBearerトークンをすばやく追加したい場合は、`withToken`メソッドを使用できます。
+リクエストの`Authorization`ヘッダにベアラートークンをすばやく追加したい場合は、`withToken`メソッドを使用できます。
 
 ```php
 $response = Http::withToken('token')->post(/* ... */);
