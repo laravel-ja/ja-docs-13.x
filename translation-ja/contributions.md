@@ -64,7 +64,6 @@ LaravelのGitHubイシュートラッカーは、Laravelのヘルプやサポー
 - [Laracastsフォーラム](https://laracasts.com/discuss)
 - [Laravel.ioフォーラム](https://laravel.io/forum)
 - [StackOverflow](https://stackoverflow.com/questions/tagged/laravel)
-- [Discord](https://discord.gg/laravel)
 - [Larachat](https://larachat.co)
 - [IRC](https://web.libera.chat/?nick=artisan&channels=#laravel)
 

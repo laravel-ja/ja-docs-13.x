@@ -1637,8 +1637,37 @@ public function retryUntil(): DateTime
 
 `retryUntil`と`tries`の両方を定義した場合、Laravelは`retryUntil`メソッドを優先します。
 
+または、ジョブクラスに`RetryFor`属性を指定して、相対的な再試行期間を定義することもできます。
+
+```php
+<?php
+
+namespace App\Jobs;
+
+use Illuminate\Contracts\Queue\ShouldQueue;
+use Illuminate\Foundation\Queue\Queueable;
+use Illuminate\Queue\Attributes\RetryFor;
+
+#[RetryFor(hours: 1)]
+class ProcessPodcast implements ShouldQueue
+{
+    use Queueable;
+}
+```
+
+最初の引数では、秒単位で期間を指定します。または、名前付き引数`minutes`や`hours`を指定することもできます。
+
+```php
+#[RetryFor(90)]
+#[RetryFor(minutes: 10)]
+#[RetryFor(hours: 4)]
+#[RetryFor(hours: 1, minutes: 30)]
+```
+
+ジョブクラスへ`retryUntil`メソッドまたはプロパティを定義した場合、`RetryFor`属性よりもそちらを優先します。
+
 > [!NOTE]
-> [キュー投入するイベントリスナ](/docs/{{version}}/events#queued-event-listeners)や[キュー投入する通知](/docs/{{version}}/notifications#queueing-notifications)でも、`Tries`属性や`retryUntil`メソッドを定義できます。
+> [キュー投入したイベントリスナ](/docs/{{version}}/events#queued-event-listeners)や[キュー投入した通知](/docs/{{version}}/notifications#queueing-notifications)にも、`Tries`属性、`RetryFor`属性、または`retryUntil`メソッドを定義できます。
 
 <a name="max-exceptions"></a>
 #### 最大例外数

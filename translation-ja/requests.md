@@ -203,7 +203,7 @@ if ($request->hasHeader('X-Header-Name')) {
 }
 ```
 
-便利なように、`bearerToken`メソッドを`Authorization`ヘッダからのベアラートークン取得で使用できます。そのようなヘッダが存在しない場合、空の文字列が返されます。
+`Authorization` ヘッダからベアラートークンを取得するには、便利な `bearerToken` メソッドを使用できます。トークンが存在しない場合は、`null`を返します。
 
 ```php
 $token = $request->bearerToken();

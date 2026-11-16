@@ -329,6 +329,96 @@ public function toSearchableArray(): array
 > [!WARNING]
 > カラムがフルテキストクエリ制約を使用するように指定する前に、そのカラムに[フルテキストインデックス](/docs/{{version}}/migrations#available-index-types)を確実に割り当ててください。
 
+<a name="postgresql-full-text-search"></a>
+#### PostgreSQLの全文検索
+
+PostgreSQLを使用する場合、Scoutは保存済みの`tsvector`カラムを検索し、インデックスと重み付けを利用した全文検索を実行できます。まず、マイグレーションで`searchable`メソッドを使用し、生成カラム`search_vector`とそのGINインデックスを追加します。
+
+```php
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+Schema::table('posts', function (Blueprint $table) {
+    $table->searchable(['title' => 'A', 'body' => 'D']);
+});
+```
+
+カラムの重みは、最も高い`A`から最も低い`D`まで指定できます。重みを指定せずに`['title', 'body']`のようにカラム名の配列を渡すこともできます。この場合、各カラムにデフォルトの重み`D`を割り当てます。PostgreSQLは、元のカラムが変更されると、生成カラムを自動的に更新します。
+
+次に、モデルの`toSearchableArray`メソッドに`SearchUsingFullText`属性を適用し、`vector`オプションを`true`に設定します。
+
+```php
+use Laravel\Scout\Attributes\SearchUsingFullText;
+
+/**
+ * モデルのインデックス可能なデータ配列の取得
+ *
+ * @return array<string, mixed>
+ */
+#[SearchUsingFullText(['search_vector'], ['vector' => true])]
+public function toSearchableArray(): array
+{
+    return ['search_vector' => null];
+}
+```
+
+カラム名だけを指定すれば十分です。Scoutは保存済みの値を直接検索します。ほかの属性に対する`LIKE`句が追加されると、PostgreSQLがGINインデックスを使用できなくなる可能性があるため、ベクトルカラムだけを返してください。
+
+`searchable`メソッドでは、テキスト検索設定、トライグラムインデックスを作成するカラム、カスタムのベクトルカラム名も指定できます。
+
+```php
+$table->searchable(
+    columns: ['title' => 'A', 'body' => 'D'],
+    language: 'english',
+    trigram: ['title'],
+    tsvector: 'search_vector',
+);
+```
+
+マイグレーションをロールバックする際に、生成カラムとそのインデックスを削除するには、同じトライグラムカラムとベクトルカラム名を指定して、`dropSearchable`メソッドを使用します。
+
+```php
+Schema::table('posts', function (Blueprint $table) {
+    $table->dropSearchable(trigram: ['title'], tsvector: 'search_vector');
+});
+```
+
+#### PostgreSQLの検索オプション
+
+`SearchUsingFullText` 属性の第２引数を使用すると、PostgreSQLの全文検索をカスタマイズできます。
+
+| オプション | 説明 | デフォルト |
+| --- | --- | --- |
+| `vector` | 全文検索対象のカラムが、保存済みの `tsvector` カラムかどうかを指定します。 | `false` |
+| `language` | `english` や `public.english_unaccent` などのテキスト検索設定を指定します。 | `english` |
+| `mode` | クエリの構文を指定します。`plain`、`phrase`、`websearch`、`raw` を指定できます。 | `plain` |
+| `rank` | ランキング関数を指定します。`ts_rank` または `ts_rank_cd` を指定できます。 | `ts_rank` |
+| `trigram` | タイプミスを許容した検索に使用するカラム名、またはカラム名の配列を指定します。 | なし |
+| `trigram_mode` | トライグラム検索を `fallback` として使用するか、`blend` によって全文検索の結果と組み合わせるかを指定します。 | `fallback` |
+
+`plain`モードはすべての検索語を含む結果を検索し、`phrase`モードは検索語が指定した順序で並ぶ結果を検索します。`websearch`モードは、引用符で囲んだフレーズや除外する語句など、Web検索形式の構文をサポートします。`raw`モードでは、PostgreSQLの`tsquery`構文を使用できます。保存済みのベクトルカラムを検索する場合、`language`には、そのカラムの生成時に使用したテキスト検索設定と同じものを指定する必要があります。
+
+タイプミスを許容した検索を有効にするには、マイグレーションと属性の両方でトライグラムカラムを指定します。
+
+```php
+#[SearchUsingFullText(['search_vector'], ['vector' => true, 'trigram' => ['title']])]
+public function toSearchableArray(): array
+{
+    return ['search_vector' => null];
+}
+```
+
+デフォルトでは、最初の検索で結果が見つからなかった場合に限り、Scoutはトライグラム検索を使って再検索します。`trigram_mode`を`blend`に設定すると、全文検索の結果にトライグラム検索の結果も加え、関連性のランキングにトライグラムの類似度を反映できます。
+
+> [!WARNING]
+> トライグラム検索を使用するには、接続先の検索パスで`pg_trgm`拡張機能を利用できる必要があります。トライグラムカラムを指定すると、`searchable`マイグレーションメソッドがこの拡張機能を作成します。そのため、マイグレーションを実行するデータベースユーザーには、拡張機能を作成する権限が必要です。
+
+個々の検索で`options`メソッドを使用すると、`mode`、`language`、`rank`、`trigram`、`trigram_mode`の各オプションを上書きできます。
+
+```php
+$posts = Post::search('"laravel scout"')->options(['mode' => 'websearch'])->get();
+```
+
 <a name="collection-engine"></a>
 ### コレクションエンジン
 
@@ -384,7 +474,7 @@ class Post extends Model
 <a name="configuring-the-model-id"></a>
 #### モデルIDの設定
 
-Scoutはデフォルトで、モデルの主キーを検索インデックスに保存するモデルの一意のID／キーとして使用します。サードパーティエンジンを使用する際に、この動作をカスタマイズする必要がある場合は、モデルの`getScoutKey`メソッドと`getScoutKeyName`メソッドをオーバーライドしてください。
+Scoutはデフォルトで、モデルの主キーを一意のID／キーとして使用し、検索インデックスに保存します。サードパーティ製のエンジンを使用する際に、この動作をカスタマイズする必要がある場合は、モデルの`getScoutKey`、`getScoutKeyName`、`getScoutKeyType`メソッドをオーバーライドできます。`getScoutKeyType`メソッドは、検索結果に一致するモデルをScoutがどのようにクエリするかを指定します。そのため、カスタムキーが整数型でない場合は、`string`を返す必要があります。
 
 ```php
 <?php
@@ -413,11 +503,19 @@ class User extends Model
     {
         return 'email';
     }
+
+    /**
+     * モデルのクエリに使用するキーの型を取得
+     */
+    public function getScoutKeyType(): string
+    {
+        return 'string';
+    }
 }
 ```
 
 > [!NOTE]
-> `getScoutKey`メソッドと`getScoutKeyName`メソッドは、常にモデルの主キーを使用するデータベースエンジンを使用する場合には効果がありません。
+> `getScoutKey`、`getScoutKeyName`、`getScoutKeyType`メソッドは、常にモデルの主キーを使用するデータベースエンジンを使用する場合には効果がありません。
 
 <a name="algolia-configuration"></a>
 ### Algolia

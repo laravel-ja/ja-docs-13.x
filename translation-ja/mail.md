@@ -875,6 +875,9 @@ Thanks,<br>
 > [!NOTE]
 > Markdownメールを書くときに余分なインデントを使用しないでください。Markdown標準に従って、Markdownパーサーはインデントされたコンテンツをコードブロックとしてレンダリングします。
 
+> [!WARNING]
+> Bladeの`{{ }}`エコー構文はHTMLをエスケープしますが、Markdownはエスケープしません。そのため、リンクや画像など、ユーザーが入力したデータに含まれるMarkdown構文もメール内に表示します。リンクや画像の構文をエスケープするには、`AppServiceProvider`の`boot`メソッドで`Illuminate\Mail\Markdown::withSecuredEncoding()`を呼び出してください。
+
 <a name="button-component"></a>
 #### ボタンコンポーネント
 

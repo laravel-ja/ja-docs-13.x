@@ -172,6 +172,8 @@ Laravelには、文字列値を操作する様々な関数があります。こ�
 [inlineMarkdown](#method-fluent-str-inline-markdown)
 [is](#method-fluent-str-is)
 [isAscii](#method-fluent-str-is-ascii)
+[isBlank](#method-fluent-str-is-blank)
+[isNotBlank](#method-fluent-str-is-not-blank)
 [isEmpty](#method-fluent-str-is-empty)
 [isNotEmpty](#method-fluent-str-is-not-empty)
 [isJson](#method-fluent-str-is-json)
@@ -2680,6 +2682,44 @@ $result = Str::of('Taylor')->isAscii();
 $result = Str::of('ü')->isAscii();
 
 // false
+```
+
+<a name="method-fluent-str-is-blank"></a>
+#### `isBlank` {.collection-method}
+
+`isBlank`メソッドは、指定した文字列が空白かどうかを判定します。文字列が空、または空白文字だけで構成されている場合、その文字列を空白と判定します。
+
+```php
+use Illuminate\Support\Str;
+
+$result = Str::of('   ')->isBlank();
+
+// true
+
+$result = Str::of('<p> </p>')->stripTags()->isBlank();
+
+// true
+
+$result = Str::of('0')->isBlank();
+
+// false
+```
+
+<a name="method-fluent-str-is-not-blank"></a>
+#### `isNotBlank` {.collection-method}
+
+`isNotBlank` メソッドは、指定した文字列が空白ではないことを判定します。
+
+```php
+use Illuminate\Support\Str;
+
+$result = Str::of('   ')->isNotBlank();
+
+// false
+
+$result = Str::of('Laravel')->isNotBlank();
+
+// true
 ```
 
 <a name="method-fluent-str-is-empty"></a>

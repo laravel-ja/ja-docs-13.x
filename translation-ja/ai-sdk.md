@@ -1703,7 +1703,7 @@ foreach ($stream as $event) {
 }
 ```
 
-`text`、`usage`、`toolResults`などのレスポンス値は予備イベントを無視します。[Vercelプロトコル](#stream-protocols)はこれらをネイティブのストリーミングツール出力として描画するため、`useChat` はカスタムコードなしで進行状況を表示し、AG-UIプロトコルはアクティビティのスナップショットとして報告します。完了したレスポンスのテキスト、論理的思考、参照、使用量には、サブエージェントのものが含まれます。
+`text`、`usage`、`toolResults` などのレスポンス値は、事前イベントを無視します。[Vercelプロトコル](#stream-protocols)では、これらの値をネイティブのストリーミングツール出力として扱うため、`useChat`は追加のコードを書かなくても進行状況を表示できます。一方、AG-UIプロトコルでは、これらの値をアクティビティスナップショットとして報告します。サブエージェントの最終テキストはツール呼び出しの結果となり、完了したレスポンスの`toolResults`から取得できます。完了したレスポンスの`text`、`reasoning`、`citations`、`usage`には、親エージェント自身の出力だけが含まれます。サブエージェントの使用量を追跡するには、`AgentStreamed`[イベント](#events)を監視し、イベントの`prompt->parentInvocationId`と親レスポンスの`invocationId`を比較します。
 
 <a name="middleware"></a>
 ### ミドルウェア
@@ -2363,7 +2363,7 @@ $response->firstImage();    // The first generated image...
 生成された画像は、アプリケーションの`config/filesystems.php`設定ファイルで設定しているデフォルトのディスクへ簡単に保存できます。
 
 ```php
-$image = Image::of('キッチンカウンターに置いてあるドーナツ');
+$image = Image::of('キッチンカウンターに置いてあるドーナツ')->generate();
 
 $path = $image->store();
 $path = $image->storeAs('image.jpg');
@@ -2581,7 +2581,6 @@ Image::fromUpload($request->file('photo'));
 
 Audio::fromPath('/home/laravel/clip.mp3');
 Audio::fromStorage('clip.mp3');
-Audio::fromUpload($request->file('clip.mp3'));
 
 Video::fromPath('/home/laravel/video.mp4');
 Video::fromStorage('video.mp4');
@@ -3426,7 +3425,9 @@ Image::assertGenerated(function (ImagePrompt $prompt) {
     return $prompt->contains('夕焼け') && $prompt->isLandscape();
 });
 
-Image::assertNotGenerated('存在しないプロンプト');
+Image::assertNotGenerated(
+    fn (ImagePrompt $prompt) => $prompt->contains('存在しないプロンプト')
+);
 
 Image::assertNothingGenerated();
 ```
@@ -3438,7 +3439,9 @@ Image::assertQueued(
     fn (QueuedImagePrompt $prompt) => $prompt->contains('夕焼け')
 );
 
-Image::assertNotQueued('存在しないプロンプト');
+Image::assertNotQueued(
+    fn (QueuedImagePrompt $prompt) => $prompt->contains('存在しないプロンプト')
+);
 
 Image::assertNothingQueued();
 ```
@@ -3481,7 +3484,9 @@ Audio::assertGenerated(function (AudioPrompt $prompt) {
     return $prompt->contains('こんにちは') && $prompt->isFemale();
 });
 
-Audio::assertNotGenerated('存在しないプロンプト');
+Audio::assertNotGenerated(
+    fn (AudioPrompt $prompt) => $prompt->contains('Missing prompt')
+);
 
 Audio::assertNothingGenerated();
 ```
@@ -3493,7 +3498,9 @@ Audio::assertQueued(
     fn (QueuedAudioPrompt $prompt) => $prompt->contains('こんにちは')
 );
 
-Audio::assertNotQueued('存在しないプロンプト');
+Audio::assertNotQueued(
+    fn (QueuedAudioPrompt $prompt) => $prompt->contains('存在しないプロンプト')
+);
 
 Audio::assertNothingQueued();
 ```

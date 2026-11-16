@@ -1656,6 +1656,7 @@ Schema::withoutForeignKeyConstraints(function () {
 | `Illuminate\Database\Events\MigrationsEnded`     | マイグレーションのバッチが終了した              |
  | `Illuminate\Database\Events\MigrationStarted`    | 単一マイグレーションが実行されようとしている     |
 | `Illuminate\Database\Events\MigrationEnded`      | 単一マイグレーションが終了した                 |
+| `Illuminate\Database\Events\MigrationFailed`     | 単一マイグレーションが失敗した                 |
  | `Illuminate\Database\Events\NoPendingMigrations` | 未適用のマイグレーションをみつけられなかった     |
 | `Illuminate\Database\Events\SchemaDumped`        | データベーススキマのダンプが終了した             |
  | `Illuminate\Database\Events\SchemaLoaded`        | 既存のデータベーススキマのダンプをロードした     |

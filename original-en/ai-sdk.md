@@ -1703,7 +1703,7 @@ foreach ($stream as $event) {
 }
 ```
 
-Response values such as `text`, `usage`, and `toolResults` ignore preliminary events. The [Vercel protocol](#stream-protocols) renders them as native streaming tool output, so `useChat` displays the progress without any custom code, while the AG-UI protocol reports them as activity snapshots. The completed response's text, reasoning, citations, and usage include those of the sub-agent.
+Response values such as `text`, `usage`, and `toolResults` ignore preliminary events. The [Vercel protocol](#stream-protocols) renders them as native streaming tool output, so `useChat` displays the progress without any custom code, while the AG-UI protocol reports them as activity snapshots. The sub-agent's final text becomes the tool call's result, which is available through the completed response's `toolResults`. The completed response's `text`, `reasoning`, `citations`, and `usage` only include the parent agent's own output. To track the usage of a sub-agent, you may listen for the `AgentStreamed` [event](#events) and compare the event's `prompt->parentInvocationId` with the parent response's `invocationId`.
 
 <a name="middleware"></a>
 ### Middleware
@@ -2363,7 +2363,7 @@ $response->firstImage();    // The first generated image...
 Generated images may be easily stored on the default disk configured in your application's `config/filesystems.php` configuration file:
 
 ```php
-$image = Image::of('A donut sitting on the kitchen counter');
+$image = Image::of('A donut sitting on the kitchen counter')->generate();
 
 $path = $image->store();
 $path = $image->storeAs('image.jpg');
@@ -2581,7 +2581,6 @@ Image::fromUpload($request->file('photo'));
 
 Audio::fromPath('/home/laravel/clip.mp3');
 Audio::fromStorage('clip.mp3');
-Audio::fromUpload($request->file('clip.mp3'));
 
 Video::fromPath('/home/laravel/video.mp4');
 Video::fromStorage('video.mp4');
@@ -3426,7 +3425,9 @@ Image::assertGenerated(function (ImagePrompt $prompt) {
     return $prompt->contains('sunset') && $prompt->isLandscape();
 });
 
-Image::assertNotGenerated('Missing prompt');
+Image::assertNotGenerated(
+    fn (ImagePrompt $prompt) => $prompt->contains('Missing prompt')
+);
 
 Image::assertNothingGenerated();
 ```
@@ -3438,7 +3439,9 @@ Image::assertQueued(
     fn (QueuedImagePrompt $prompt) => $prompt->contains('sunset')
 );
 
-Image::assertNotQueued('Missing prompt');
+Image::assertNotQueued(
+    fn (QueuedImagePrompt $prompt) => $prompt->contains('Missing prompt')
+);
 
 Image::assertNothingQueued();
 ```
@@ -3481,7 +3484,9 @@ Audio::assertGenerated(function (AudioPrompt $prompt) {
     return $prompt->contains('Hello') && $prompt->isFemale();
 });
 
-Audio::assertNotGenerated('Missing prompt');
+Audio::assertNotGenerated(
+    fn (AudioPrompt $prompt) => $prompt->contains('Missing prompt')
+);
 
 Audio::assertNothingGenerated();
 ```
@@ -3493,7 +3498,9 @@ Audio::assertQueued(
     fn (QueuedAudioPrompt $prompt) => $prompt->contains('Hello')
 );
 
-Audio::assertNotQueued('Missing prompt');
+Audio::assertNotQueued(
+    fn (QueuedAudioPrompt $prompt) => $prompt->contains('Missing prompt')
+);
 
 Audio::assertNothingQueued();
 ```

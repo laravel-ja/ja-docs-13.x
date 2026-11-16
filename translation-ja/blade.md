@@ -125,6 +125,18 @@ class AppServiceProvider extends ServiceProvider
 Hello, {!! $name !!}.
 ```
 
+または、文字列を`Illuminate\Support\HtmlString`のインスタンスでラップすることもできます。Bladeは、`{{ }}`文を使って表示した場合でも、これらのインスタンスをエスケープしません。
+
+```php
+use Illuminate\Support\HtmlString;
+
+$name = new HtmlString('<strong>Taylor</strong>');
+```
+
+```blade
+Hello, {{ $name }}.
+```
+
 > [!WARNING]
 > アプリケーションのユーザーによって提供されるコンテンツをエコーするときは十分に注意してください。ユーザーが入力したデータを表示するときはXSS攻撃を防ぐために、通常はエスケープする二重中括弧構文を使用してください。
 

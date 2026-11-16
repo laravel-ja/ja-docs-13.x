@@ -2,6 +2,7 @@
 
 - [イントロダクション](#introduction)
 - [サーバ要件](#server-requirements)
+    - [LaravelのPHP要件](#laravel-php-requirements)
 - [サーバ設定](#server-configuration)
     - [Nginx](#nginx)
     - [FrankenPHP](#frankenphp)
@@ -24,11 +25,23 @@ Laravelアプリケーションをプロダクションとしてデプロイす�
 <a name="server-requirements"></a>
 ## サーバ要件
 
-Laravelフレームワークにはいくつかのシステム要件があります。Webサーバへ確実に以下のPHP最低バージョンと拡張機能を用意してください。
+<a name="laravel-php-requirements"></a>
+### LaravelのPHP要件
+
+Laravel13を実行するには、PHP8.3以上が必要です。サーバへサポート対象のバージョンのPHPをインストールし、Laravelフレームワークが必要とするPHP拡張機能を有効にしておく必要があります。
+
+Laravel 13の最低PHP要件は次のとおりです。
 
 <div class="content-list" markdown="1">
 
 - PHP8.3以上
+
+</div>
+
+さらに、Laravelは以下のPHP拡張機能が必要です。
+
+<div class="content-list" markdown="1">
+
 - Ctype PHP拡張
 - cURL PHP拡張
 - DOM PHP拡張
@@ -44,6 +57,14 @@ Laravelフレームワークにはいくつかのシステム要件がありま�
 - XML PHP拡張
 
 </div>
+
+以下のコマンド実行で、サーバにインストールしているPHPバージョンを確認できます。
+
+```shell
+php -v
+```
+
+Laravel13を実行するには、PHP8.3以上が必要です。
 
 <a name="server-configuration"></a>
 ## サーバ設定

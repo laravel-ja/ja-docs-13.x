@@ -1837,6 +1837,8 @@ public function handle(Request $request): Response
 }
 ```
 
+MCPクライアントとサーバを安全に保護する方法については、MCPの[セキュリティに関するベストプラクティス](https://modelcontextprotocol.io/docs/2026-07-28/tutorials/security/security_best_practices)を参照してください。
+
 <a name="client"></a>
 ## MCPクライアント
 
@@ -2237,6 +2239,51 @@ $response->assertOk();
 ```php
 $response->assertSee('The current weather in New York City is 72°F and sunny.');
 ```
+
+[構造化コンテンツ](#structured-responses)を返すツールでは、件数、特定のパスにある値、レスポンスの構造をアサートできます。
+
+```php
+$response
+    ->assertStructuredContentCount(2, 'data')
+    ->assertStructuredContentPath('data.0.location', 'New York City')
+    ->assertStructuredContentPaths([
+        'data.0.temperature' => 72,
+        'data.1.temperature' => 68,
+    ])
+    ->assertStructuredContentStructure([
+        'data' => [
+            '*' => ['location', 'temperature'],
+        ],
+    ]);
+```
+
+パスには「ドット」記法を使用できます。また、`assertStructuredContentPath`メソッドにはクロージャも渡せます。クロージャを使うと、指定した条件を満たすかどうかで値を判定できます。
+
+```php
+$response->assertStructuredContentPath('data.0.temperature', fn (int $temperature): bool => $temperature > 70);
+```
+
+次の構造化コンテンツ用アサーションを使用できます。
+
+| メソッド | 説明 |
+| --- | --- |
+| `assertExactStructuredContent($data)` | 構造化コンテンツが指定した配列と完全に一致することをアサートします。 |
+| `assertSimilarStructuredContent($data)` | 順序を無視して、構造化コンテンツが指定した配列と一致することをアサートします。 |
+| `assertStructuredContentCount($count, $key = null)` | 指定したキーの位置にある項目数をアサートします。キーは省略できます。 |
+| `assertStructuredContentPath($path, $expect)` | 指定したパスにある値をアサートします。 |
+| `assertStructuredContentPaths($paths)` | 複数のパスと値の組み合わせをアサートします。 |
+| `assertStructuredContentPathCanonicalizing($path, $expect)` | 順序を無視して、指定したパスにある値をアサートします。 |
+| `assertStructuredContentPathsCanonicalizing($paths)` | 順序を無視して、複数のパスと値の組み合わせをアサートします。 |
+| `assertStructuredContentFragment($data)` | 指定したフラグメントが構造化コンテンツ内のどこかに含まれていることをアサートします。 |
+| `assertStructuredContentFragments($data)` | 指定した各フラグメントが構造化コンテンツに含まれていることをアサートします。 |
+| `assertStructuredContentMissing($data)` | 指定したフラグメントが構造化コンテンツに含まれていないことをアサートします。 |
+| `assertStructuredContentMissingExact($data)` | 指定したフラグメントと完全に一致するものが構造化コンテンツに含まれていないことをアサートします。 |
+| `assertStructuredContentMissingPath($path)` | 指定したパスが存在しないことをアサートします。 |
+| `assertStructuredContentMissingPaths($paths)` | 指定した複数のパスが存在しないことをアサートします。 |
+| `assertStructuredContentStructure($structure)` | 追加のキーを許容しながら、指定したキーが存在することをアサートします。 |
+| `assertExactStructuredContentStructure($structure)` | 指定したキーだけが存在することをアサートします。 |
+| `assertStructuredContentIsArray($key = null)` | 構造化コンテンツがJSON配列であることをアサートします。特定のキーを指定することもできます。 |
+| `assertStructuredContentIsObject($key = null)` | 構造化コンテンツがJSONオブジェクトであることをアサートします。特定のキーを指定することもできます。 |
 
 `assertHasErrors`メソッドを使用すると、レスポンスにエラーが含まれていることをアサートできます：
 

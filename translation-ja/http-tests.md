@@ -931,7 +931,7 @@ class ExampleTest extends TestCase
 }
 ```
 
-`TestView`クラスは、次のアサートメソッドを提供します。`assertSee`、`assertSeeInOrder`、`assertSeeText`、`assertSeeTextInOrder`、`assertDontSee`、`assertDontSeeText`
+`TestView`クラスには、次のアサーションメソッドを用意しています。`assertSee`、`assertSeeHtml`、`assertSeeHtmlInOrder`、`assertSeeInOrder`、`assertSeeText`、`assertSeeTextInOrder`、`assertDontSee`、`assertDontSeeHtml`、`assertDontSeeText`。
 
 必要に応じて、`TestView`インスタンスを文字列にキャストすることで、レンダリングされた素のビューコンテンツを取得できます。
 
@@ -1052,6 +1052,7 @@ Laravelの`Illuminate\Testing\TestResponse`クラスは、アプリケーショ�
 [assertCookieMissing](#assert-cookie-missing)
 [assertCreated](#assert-created)
 [assertDontSee](#assert-dont-see)
+[assertDontSeeHtml](#assert-dont-see-html)
 [assertDontSeeText](#assert-dont-see-text)
 [assertDownload](#assert-download)
 [assertExactJson](#assert-exact-json)
@@ -1099,6 +1100,8 @@ Laravelの`Illuminate\Testing\TestResponse`クラスは、アプリケーショ�
 [assertRedirectToSignedRoute](#assert-redirect-to-signed-route)
 [assertRequestTimeout](#assert-request-timeout)
 [assertSee](#assert-see)
+[assertSeeHtml](#assert-see-html)
+[assertSeeHtmlInOrder](#assert-see-html-in-order)
 [assertSeeInOrder](#assert-see-in-order)
 [assertSeeText](#assert-see-text)
 [assertSeeTextInOrder](#assert-see-text-in-order)
@@ -1216,6 +1219,15 @@ $response->assertCreated();
 
 ```php
 $response->assertDontSee($value, $escape = true);
+```
+
+<a name="assert-dont-see-html"></a>
+#### assertDontSeeHtml
+
+指定するHTML文字列が、アプリケーションのレスポンスに含まれていないことを宣言します。このアサートは、エスケープ引数を`false`に設定した`assertDontSee`のエイリアスです。
+
+```php
+$response->assertDontSeeHtml($value);
 ```
 
 <a name="assert-dont-see-text"></a>
@@ -1768,6 +1780,24 @@ $response->assertRequestTimeout();
 
 ```php
 $response->assertSee($value, $escape = true);
+```
+
+<a name="assert-see-html"></a>
+#### assertSeeHtml
+
+指定したHTML文字列またはHTML文字列の配列が、レスポンスに含まれていることを宣言します。このアサートは、エスケープ引数を`false`に設定した`assertSee`のエイリアスです。
+
+```php
+$response->assertSeeHtml($value);
+```
+
+<a name="assert-see-html-in-order"></a>
+#### assertSeeHtmlInOrder
+
+指定したHTML文字列が、レスポンス内に指定した順序で含まれていることを宣言します。このアサートは、エスケープ引数を`false`に設定した`assertSeeInOrder`のエイリアスです。
+
+```php
+$response->assertSeeHtmlInOrder(array $values);
 ```
 
 <a name="assert-see-in-order"></a>

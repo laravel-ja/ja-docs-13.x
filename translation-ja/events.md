@@ -796,6 +796,18 @@ public function retryUntil(): DateTimeInterface
 
 `retryUntil`と`tries`の両方を定義した場合、Laravelは`retryUntil`メソッドを優先します。
 
+または、リスナクラスで`RetryFor`属性を指定して、相対的な再試行期間を定義することもできます。
+
+```php
+use Illuminate\Queue\Attributes\RetryFor;
+
+#[RetryFor(minutes: 5)]
+class SendShipmentNotification implements ShouldQueue
+{
+    // ...
+}
+```
+
 <a name="specifying-queued-listener-backoff"></a>
 #### キュー投入済みリスナの再試行待ち秒数指定
 

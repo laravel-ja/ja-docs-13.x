@@ -325,7 +325,7 @@ class InvoicePaid extends Notification implements ShouldQueue, ShouldBeEncrypted
 }
 ```
 
-これらの属性を通知クラスに直接定義することに加え、キュー投入済み通知ジョブのバックオフ戦略と再試行タイムアウトを指定するために、`backoff`メソッドと`retryUntil`メソッドも定義できます。
+これらの属性を通知クラスに直接定義するだけでなく、`RetryFor`属性を定義するか、`backoff`メソッドと`retryUntil`メソッドを定義することで、キューに登録した通知ジョブのバックオフ戦略と再試行タイムアウトを指定することもできます。
 
 ```php
 use DateTime;

@@ -130,6 +130,26 @@ use App\Http\Middleware\EnsureTokenIsValid;
 
 `withMiddleware`クロージャへ渡す`$middleware`オブジェクトは、`Illuminate\Foundation\Configuration\Middleware`インスタンスで、アプリケーションのルートへ割り当てたミドルウェアを管理します。`append`メソッドは、ミドルウェアをグローバルミドルウェアリストの最後に追加します。ミドルウェアをリストの先頭に追加したい場合は、`prepend`メソッドを使うべきです。
 
+Laravelのデフォルトのグローバルミドルウェアスタック内の特定の位置でミドルウェアを実行する必要がある場合は、`insertBefore`メソッドと`insertAfter`メソッドを使用してください。どちらのメソッドも、最初の引数に位置の基準となるスタック内のミドルウェアを指定し、続く引数に挿入するミドルウェアを指定します。
+
+```php
+use App\Http\Middleware\SanitizeInput;
+use App\Http\Middleware\StripCrossOriginReferer;
+use Illuminate\Foundation\Http\Middleware\TrimStrings;
+use Illuminate\Http\Middleware\TrustProxies;
+
+->withMiddleware(function (Middleware $middleware): void {
+    $middleware->insertAfter(TrustProxies::class, StripCrossOriginReferer::class);
+
+    $middleware->insertBefore(TrimStrings::class, SanitizeInput::class);
+})
+```
+
+どちらのメソッドも、2番目の引数にミドルウェアの配列を渡すことができます。
+
+> [!WARNING]
+> 位置の基準として指定したミドルウェアがグローバルミドルウェアスタックに含まれていない場合、何のミドルウェアも挿入しません。
+
 <a name="manually-managing-laravels-default-global-middleware"></a>
 #### Laravelのデフォルトグローバルミドルウェアの手作業による管理
 
@@ -299,6 +319,15 @@ $middleware->web(replace: [
 $middleware->web(remove: [
     StartSession::class,
 ]);
+```
+
+ミドルウェアグループ内の特定の位置でミドルウェアを実行する必要がある場合は、`insertBeforeInGroup`メソッドと`insertAfterInGroup`メソッドを使用してください。
+
+```php
+use App\Http\Middleware\EnsureUserIsSubscribed;
+use Illuminate\Session\Middleware\StartSession;
+
+$middleware->insertAfterInGroup('web', StartSession::class, EnsureUserIsSubscribed::class);
 ```
 
 <a name="manually-managing-laravels-default-middleware-groups"></a>
