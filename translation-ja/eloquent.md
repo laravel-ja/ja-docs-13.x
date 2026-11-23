@@ -720,6 +720,27 @@ $flight = Flight::where('legs', '>', 3)->firstOr(function () {
 });
 ```
 
+<a name="retrieving-single-column-values"></a>
+#### 単一カラムの値の取得
+
+モデル全体が必要ない場合は、`value`メソッドを使用して、クエリに一致する最初のモデルから単一カラムの値を取得できます。一致するモデルが見つからない場合は、`null`を返します。
+
+```php
+$name = Flight::where('active', 1)->value('name');
+```
+
+`valueOrFail`メソッドは`value`と同様に動作しますが、結果が見つからない場合は`Illuminate\Database\Eloquent\ModelNotFoundException`を投げます。
+
+```php
+$name = Flight::where('active', 1)->valueOrFail('name');
+```
+
+`soleValue`メソッドは、クエリに一致するモデルがちょうど１件の場合にだけ、そのカラムの値を取得します。結果が見つからない場合は、`Illuminate\Database\Eloquent\ModelNotFoundException`を投げます。複数のモデルが一致する場合は、`Illuminate\Database\MultipleRecordsFoundException`を投げます。
+
+```php
+$name = Flight::where('number', 'FR 900')->soleValue('name');
+```
+
 <a name="not-found-exceptions"></a>
 #### Not Found例外
 
@@ -1158,7 +1179,7 @@ Flight::destroy(collect([1, 2, 3]));
 Flight::forceDestroy(1);
 ```
 
-> [!WARNING]
+> [!NOTE]
 > `destroy`メソッドは各モデルを個別にロードし、`delete`メソッドを呼び出して、`deleting`イベントと`deleted`イベントが各モデルに適切にディスパッチされるようにします。
 
 <a name="deleting-models-using-queries"></a>

@@ -312,9 +312,6 @@ Head::og(type: OgType::Article, title: $post->title)
 
 `ImageType::Svg`、`ImageType::Png`、`ImageType::Jpeg`、`ImageType::Webp`など、APIが画像の`type`を受け入れる場所であればどこでも、画像MIMEタイプを`ImageType` Enumケースとして渡せます。
 
-> [!NOTE]
-> ドキュメントの`title`と`description`は、欠落している`og:title`と`og:description`の値を自動的に補完します。
-
 他の属性がない単一のOpen Graph画像の場合は、`og`メソッドに`image`名前付き引数を渡せます。
 
 ```php
@@ -327,6 +324,32 @@ Head::og(
 ```
 
 `og(image: ...)`呼び出しと`ogImage(...)`呼び出しは、同じ内部画像リストに書き込むため、呼び出し場所でより表現力豊かな方を使用できます。プロダクトや記事のプロパティなどのカスタムOpen Graph拡張機能には、[`meta`](#custom-tags)メソッドを使用できます。
+
+> [!NOTE]
+> ドキュメントの`title`と`description`は、不足している`og:title`と`og:description`の値を自動的に補います。
+
+ページが`url`なしでOpen Graphタグをレンダする場合、Laravel Headはページの[正規URL](#defaults)を`og:url`の値として使用します。正規URLはリクエストごとに解決するため、デフォルトに両方を登録できます。
+
+```php
+use Laravel\Head\Enums\OgType;
+use Laravel\Head\Facades\Head;
+use Laravel\Head\HeadBuilder;
+
+Head::defaults(fn (HeadBuilder $head) => $head
+    ->canonical()
+    ->og(siteName: 'Laravel', type: OgType::Website));
+```
+
+`/pricing`へのリクエストでは、以下のようにレンダします。
+
+```html
+<link rel="canonical" href="https://example.com/pricing">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Laravel">
+<meta property="og:url" content="https://example.com/pricing">
+```
+
+正規URLを設定していない場合、`og:url`を省略します。`og`メソッドに明示的に渡した`url`を正規URLよりも常に優先します。
 
 <a name="twitter-cards"></a>
 ### X／Twitterカード

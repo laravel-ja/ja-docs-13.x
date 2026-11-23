@@ -1795,7 +1795,7 @@ $multiplied->all();
 // [2, 4, 6, 8, 10]
 ```
 
-> [!WARNING]
+> [!NOTE]
 > 他のコレクションと同様に`map`は新しいコレクションインスタンスを返します。呼び出し元のコレクションは変更しません。もしオリジナルコレクションを変更したい場合は[transform](#method-transform)メソッドを使います。
 
 <a name="method-mapinto"></a>
@@ -4126,7 +4126,7 @@ return $users->sum->votes;
 <a name="lazy-collection-introduction"></a>
 ### イントロダクション
 
-> [!WARNING]
+> [!NOTE]
 > Laravelのレイジーコレクションを学ぶ前に、[PHPジェネレータ](https://www.php.net/manual/ja/language.generators.overview.php)に慣れるために時間を取ってください。
 
 すでに強力な`Collection`クラスを補足するために、`LazyCollection`クラスはPHPの[PHPジェネレータ](https://www.php.net/manual/ja/language.generators.overview.php)を活用しています。巨大なデータセットをメモリ使用を抑えて利用する目的のためです。

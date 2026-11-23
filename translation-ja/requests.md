@@ -407,6 +407,23 @@ $perPage = $request->integer('per_page');
 $archived = $request->boolean('archived');
 ```
 
+<a name="retrieving-input-values-strictly"></a>
+#### 入力値の厳密な取得
+
+`string`、`integer`、`float`、`boolean`メソッドは、受け取った入力をその内容にかかわらずキャストします。たとえば、`integer`メソッドは`?count=abc`を`0`へキャストし、一方で`string`メソッドは`?name[]=taylor`により、「配列を文字列へ変換しています（"Array to string conversion"）エラー」を引き起こします。入力が期待する型でない場合にデフォルト値を受け取りたい場合は、これらのメソッドへ`strict: true`を渡せます。
+
+```php
+$count = $request->integer('count', 5, strict: true);
+
+$price = $request->float('price', strict: true);
+
+$name = $request->string('name', 'Guest', strict: true);
+
+$archived = $request->boolean('archived', strict: true);
+```
+
+`strict: true`を指定すると、`integer`メソッドと`float`メソッドは、入力が有効な整数または数値でない限りデフォルト値を返し、`string`メソッドは、入力が文字列または数値でない限りデフォルト値を返し、`boolean`メソッドは、入力が`1`、`true`、`on`、`yes`、`0`、`false`、`off`、`no`のいずれかでない限りデフォルト値を返します。
+
 <a name="retrieving-array-input-values"></a>
 #### 配列入力値の取得
 

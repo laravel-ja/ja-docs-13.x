@@ -34,7 +34,7 @@ $path = Image::fromStorage('avatars/photo.jpg', 'public')
     ->storePublicly('avatars', 'public');
 ```
 
-> [!WARNING]
+> [!NOTE]
 > 画像操作は、CPUとメモリを大量に消費する可能性があります。大規模な画像処理のワークロードは、アップロードを受け取るHTTPリクエスト中ではなく、[ジョブキュー](/docs/{{version}}/queues)で実行することを検討してください。
 
 <a name="installation"></a>

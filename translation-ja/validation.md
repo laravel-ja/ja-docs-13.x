@@ -32,6 +32,7 @@
     - [エラーメッセージインデックスとポジション](#error-message-indexes-and-positions)
 - [ファイルのバリデーション](#validating-files)
 - [パスワードのバリデーション](#validating-passwords)
+- [JSONスキーマからのルール導出](#deriving-rules-from-json-schemas)
 - [カスタムバリデーションルール](#custom-validation-rules)
     - [ルールオブジェクトの使用](#using-rule-objects)
     - [クロージャの使用](#using-closures)
@@ -210,7 +211,7 @@ Laravelの組み込み検証ルールには、それぞれエラーメッセー�
 
 さらに、このファイルを他の言語ディレクトリにコピーして、アプリケーション用に言語用メッセージを翻訳することもできます。Laravelの多言語化の詳細については、完全な[多言語化のドキュメント](/docs/{{version}}/localization)をチェックしてください。
 
-> [!WARNING]
+> [!NOTE]
 > Laravelアプリケーションのスケルトンは、デフォルトで`lang`ディレクトリを用意していません。Laravelの言語ファイルをカスタマイズしたい場合は、`lang:publish` Artisanコマンドでリソース公開してください。
 
 <a name="quick-xhr-requests-and-validation"></a>
@@ -956,7 +957,7 @@ Laravelの組み込み検証ルールには、それぞれエラーメッセー�
 
 さらに、このファイルを他の言語ディレクトリにコピーして、アプリケーション用に言語用メッセージを翻訳することもできます。Laravelの多言語化の詳細については、完全な[多言語化のドキュメント](/docs/{{version}}/localization)をチェックしてください。
 
-> [!WARNING]
+> [!NOTE]
 > Laravelアプリケーションのスケルトンは、デフォルトで`lang`ディレクトリを用意していません。Laravelの言語ファイルをカスタマイズしたい場合は、`lang:publish` Artisanコマンドでリソース公開してください。
 
 <a name="custom-messages-for-specific-attributes"></a>
@@ -984,7 +985,7 @@ Laravelの組み込みエラーメッセージの多くは、`:attribute`プレ�
 ],
 ```
 
-> [!WARNING]
+> [!NOTE]
 > Laravelアプリケーションのスケルトンは、デフォルトで`lang`ディレクトリを用意していません。Laravelの言語ファイルをカスタマイズしたい場合は、`lang:publish` Artisanコマンドでリソース公開してください。
 
 <a name="specifying-values-in-language-files"></a>
@@ -1014,7 +1015,7 @@ The credit card number field is required when payment type is cc.
 ],
 ```
 
-> [!WARNING]
+> [!NOTE]
 > Laravelアプリケーションのスケルトンは、デフォルトで`lang`ディレクトリを用意していません。Laravelの言語ファイルをカスタマイズしたい場合は、`lang:publish` Artisanコマンドでリソース公開してください。
 
 この値を定義したら、バリデーションルールは次のエラーメッセージを生成します。
@@ -3083,6 +3084,63 @@ Password::defaults(function () {
 
     // ...
 });
+```
+
+<a name="deriving-rules-from-json-schemas"></a>
+## JSONスキーマからのルール導出
+
+アプリケーションがLaravelの[JSONスキーマ](/docs/{{version}}/ai-sdk#tool-input-schemas)ビルダや生のJSONスキーマ定義（[Laravel MCP](/docs/{{version}}/mcp#tool-input-schemas)におけるツール入力など）を使ってデータスキーマを記述する場合、`JsonSchema::rules`メソッドを使い、オブジェクトスキーマからLaravelのバリデーションルールを自動的に導出できます。
+
+```php
+use Illuminate\JsonSchema\JsonSchema;
+use Illuminate\Support\Facades\Validator;
+
+$schema = JsonSchema::object(fn ($s) => [
+    'name' => $s->string()->max(50)->required(),
+    'age' => $s->integer()->min(18),
+    'role' => $s->string()->enum(['admin', 'user'])->required(),
+]);
+
+$validator = Validator::make($request->all(), JsonSchema::rules($schema));
+```
+
+`JsonSchema::rules`メソッドは、生のJSONスキーマ配列も受け付けます。
+
+```php
+use Illuminate\JsonSchema\JsonSchema;
+
+$rules = JsonSchema::rules([
+    'type' => 'object',
+    'properties' => [
+        'email' => ['type' => 'string', 'format' => 'email'],
+    ],
+    'required' => ['email'],
+]);
+
+// ['email' => ['required', 'string', 'email']]
+```
+
+導出したルールは、[フォームリクエスト](#creating-form-requests)の`rules`メソッド内を含め、Laravelがバリデーションルールを受け付けるあらゆる場所で使用できます。
+
+```php
+use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\JsonSchema\JsonSchema;
+
+class StoreUserRequest extends FormRequest
+{
+    /**
+     * リクエストに適用するバリデーションルールの取得
+     *
+     * @return array<string, \Illuminate\Contracts\Validation\ValidationRule|array<mixed>|string>
+     */
+    public function rules(): array
+    {
+        return JsonSchema::rules(JsonSchema::object(fn ($s) => [
+            'name' => $s->string()->max(50)->required(),
+            'email' => $s->string()->email()->required(),
+        ]));
+    }
+}
 ```
 
 <a name="custom-validation-rules"></a>

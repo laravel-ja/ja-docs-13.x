@@ -1007,44 +1007,6 @@ public function isSelected(string $option): bool
 </option>
 ```
 
-<a name="using-attributes-slots-within-component-class"></a>
-#### コンポーネントクラス内の属性とスロットへのアクセス
-
-Bladeコンポーネントを使用すると、クラスのrenderメソッド内のコンポーネント名、属性、およびスロットにアクセスすることもできます。ただし、このデータにアクセスするには、コンポーネントの`render`メソッドからクロージャを返す必要があります。
-
-```php
-use Closure;
-
-/**
- * コンポーネントを表すビュー／コンテンツ取得
- */
-public function render(): Closure
-{
-    return function () {
-        return '<div {{ $attributes }}>Components content</div>';
-    };
-}
-```
-
-コンポーネントの`render`メソッドが返すクロージャは、唯一の引数に`$data`配列を受け取ります。この配列は、コンポーネントに関する情報を提供するいくつかの要素を含みます。
-
-```php
-return function (array $data) {
-    // $data['componentName'];
-    // $data['attributes'];
-    // $data['slot'];
-
-    return '<div {{ $attributes }}>Components content</div>';
-};
-```
-
-> [!WARNING]
-> `data`配列の要素を`render`メソッドが返すBlade文字列へ直接埋め込んではいけません。そうしてしまうと、悪意のある属性コンテンツを介してリモートでコードが実行される可能性があります。
-
-`componentName`は、HTMLタグで`x-`プレフィックスの後に使用されている名前と同じです。したがって、`<x-alert/>`の`componentName`は`alert`になります。`attributes`要素には、HTMLタグに存在していたすべての属性が含まれます。`slot`要素は、コンポーネントのスロットの内容を含む`Illuminate\View\ComponentSlot`インスタンスです。
-
-クロージャは文字列を返す必要があります。返された文字列が既存のビューに対応している場合、そのビューがレンダリングされます。それ以外の場合、返される文字列はインラインBladeビューとして評価されます。
-
 <a name="additional-dependencies"></a>
 #### 追加の依存関係
 
@@ -1407,21 +1369,26 @@ VueのようなJavaScriptフレームワークを使用している方は「ス�
 <a name="inline-component-views"></a>
 ### インラインコンポーネントビュー
 
-非常に小さいコンポーネントの場合、コンポーネントクラスとビューテンプレートの両方を管理するのは面倒だと感じるかもしれません。そのため、コンポーネントのマークアップを`render`メソッドから直接返すことができます。
+非常に小さなコンポーネントでは、コンポーネントクラスとコンポーネントのビューテンプレートの両方を管理するのは煩わしく感じる場合があります。そのため、コンポーネントのマークアップを`Illuminate\View\RawTemplate`インスタンスでラップして、`render`メソッドから直接返すことができます。
 
 ```php
+use Illuminate\View\RawTemplate;
+
 /**
  * コンポーネントを表すビュー／コンテンツ取得
  */
-public function render(): string
+public function render(): RawTemplate
 {
-    return <<<'blade'
+    return new RawTemplate(<<<'blade'
         <div class="alert alert-danger">
             {{ $slot }}
         </div>
-    blade;
+    blade);
 }
 ```
+
+> [!WARNING]
+> `RawTemplate`はBladeとしてコンパイルして実行するため、注入したコンテンツによりリモートコード実行を許してしまう可能性があります。信頼できないデータからテンプレートを構築しないでください。代わりに、データをコンポーネントへ渡し、Bladeのエスケープ機能組み込み済みな`{{ }}`構文を使用して表示してください。
 
 <a name="generating-inline-view-components"></a>
 #### インラインビューコンポーネントの生成
@@ -1431,6 +1398,41 @@ public function render(): string
 ```shell
 php artisan make:component Alert --inline
 ```
+
+<a name="using-attributes-slots-within-component-class"></a>
+#### インラインビュー内での属性とスロットへのアクセス
+
+クラスの`render`メソッド内でコンポーネント名、属性、スロットが必要な場合は、代わりにクロージャを返すこともできます。このクロージャは、唯一の引数として`$data`配列を受け取ります。
+
+```php
+use Closure;
+use Illuminate\View\RawTemplate;
+
+/**
+ * コンポーネントを表すビュー／コンテンツを取得
+ */
+public function render(): Closure
+{
+    return function (array $data) {
+        // $data['componentName'];
+        // $data['attributes'];
+        // $data['slot'];
+
+        if ($data['slot']->isEmpty()) {
+            return new RawTemplate('<div {{ $attributes }}>No content provided.</div>');
+        }
+
+        return new RawTemplate('<div {{ $attributes }}>{{ $slot }}</div>');
+    };
+}
+```
+
+`componentName`は、`x-`プレフィックスの後にHTMLタグで使う名前と等しくなります。したがって、`<x-alert />`の`componentName`は`alert`になります。`attributes`要素には、HTMLタグに指定したすべての属性が含まれます。`slot`要素は、コンポーネントのスロットの内容を持つ`Illuminate\View\ComponentSlot`インスタンスです。
+
+クロージャは、ビュー名か`RawTemplate`インスタンスのどちらかを返す必要があります。
+
+> [!WARNING]
+> `$data`配列の要素は、コンポーネントへ渡した属性とスロットの内容を含むため、信頼できないものとして扱う必要があります。クロージャが返すテンプレートにそれらを決して埋め込まないでください。埋め込むと、リモートコード実行を許すおそれがあります。
 
 <a name="dynamic-components"></a>
 ### 動的コンポーネント
@@ -1446,7 +1448,7 @@ php artisan make:component Alert --inline
 <a name="manually-registering-components"></a>
 ### コンポーネントの手作業登録
 
-> [!WARNING]
+> [!NOTE]
 > コンポーネントの手作業登録に関する以下のドキュメントは、主にビューコンポーネントを含むLaravelのパッケージを作成している開発者に当てはまるものです。こうしたパッケージを書いていない場合は、コンポーネントに関する以下のドキュメントは、あなたに関係しないでしょう。
 
 独自のアプリケーション用コンポーネントを作成する場合、コンポーネントを`app/View/Components`ディレクトリと`resources/views/components`ディレクトリ内で自動的に検出します。
@@ -1952,6 +1954,9 @@ return Blade::render(
     deleteCachedView: true
 );
 ```
+
+> [!WARNING]
+> `render`メソッドに渡すテンプレート文字列はBladeとしてコンパイルし実行するため、注入したコンテンツがリモートコード実行を可能にするおそれがあります。信頼できないデータからテンプレートを構築しないでください。代わりに、メソッドの第２引数を使ってデータを渡し、Bladeのエスケープ済み`{{ }}`構文を使って表示します。
 
 <a name="rendering-blade-fragments"></a>
 ## Bladeフラグメントのレンダ

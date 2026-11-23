@@ -3748,6 +3748,7 @@ $uri = Uri::of('https://example.com')
 `Uri`クラスでは、URIの様々な構成要素を簡単に調査することもできます。
 
 ```php
+$origin = $uri->origin();
 $scheme = $uri->scheme();
 $authority = $uri->authority();
 $host = $uri->host();

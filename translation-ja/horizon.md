@@ -620,7 +620,7 @@ stopwaitsecs=3600
 
 Supervisorの設定を定義する際には、`stopwaitsecs`の値が、最も長く実行されるジョブが費やす秒数より確実に大きくしてください。そうしないと、Supervisorが処理を終える前にジョブを強制終了してしまう可能性があります。
 
-> [!WARNING]
+> [!NOTE]
 > 上記の設定例は、Ubuntuベースのサーバで有効ですが、Supervisor設定ファイルの場所とファイル拡張子は、他のサーバオペレーティングシステムで異なる場合があります。詳細は、お使いのサーバのマニュアルを参照してください。
 
 <a name="starting-supervisor"></a>
@@ -728,7 +728,7 @@ class SendRenderNotifications implements ShouldQueue
 <a name="notifications"></a>
 ## 通知
 
-> [!WARNING]
+> [!NOTE]
 > SlackまたはSMS通知を送信するようにHorizo​​nを設定する場合は、[関連する通知チャネルの前提条件](/docs/{{version}}/notifications)を確認する必要があります。
 
 キューの１つに長い待機時間があったときに通知を受け取りたい場合は、`Horizo​​n::routeMailNotificationsTo`、`Horizo​​n::routeSlackNotificationsTo`、および`Horizo​​n::routeSmsNotificationsTo`メソッドが使用できます。これらのメソッドは、アプリケーションの`App\Providers\Horizo​​nServiceProvider`の`boot`メソッドから呼び出せます。

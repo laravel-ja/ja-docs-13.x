@@ -1612,7 +1612,7 @@ $user->meters();
 <a name="subscription-taxes"></a>
 ### サブスクリプションの税率
 
-> [!WARNING]
+> [!NOTE]
 > 税率を手作業で計算する代わりに、[Stripe Taxを使って自動的に税金を計算](#tax-configuration)できます。
 
 ユーザーがサブスクリプションで支払う税率を指定するには、Billableなモデルに`taxRates`メソッドを実装し、Stripe税率IDを含む配列を返す必要があります。これらの税率は、[Stripeダッシュボード](https://dashboard.stripe.com/test/tax-rates)で定義します。
@@ -2445,7 +2445,7 @@ $checkout = $user->collectTaxIds()->checkout('price_tshirt');
 
 このメソッドを呼び出すと、顧客が会社として購入するかを示すための新しいチェックボックスが利用可能になります。会社として購入する場合は、課税IDを入力してもらいます。
 
-> [!WARNING]
+> [!NOTE]
 > アプリケーションのサービスプロバイダで[自動徴税](#tax-configuration)を設定済みであれば、この機能は自動的に有効になり、`collectTaxIds`メソッドを呼び出す必要はありません。
 
 <a name="guest-checkouts"></a>
@@ -2573,7 +2573,7 @@ $subscription->withPaymentConfirmationOptions([
 
 あなたのビジネスがヨーロッパに拠点を置いているか、顧客がヨーロッパにいる場合は、ＥＵの強力な顧客認証（ＳＣＡ）法令を遵守する必要があります。これらの法令は、支払い詐欺を防ぐために２０１９年９月に欧州連合によって課されました。幸いにして、StripeとCashierは、ＳＣＡ準拠のアプリケーションを構築する準備ができています。
 
-> [!WARNING]
+> [!NOTE]
 > 使用開始前に、[PSD2とSCAに関するStripeのガイド](https://stripe.com/guides/strong-customer-authentication)と[新しいSCA APIに関するドキュメント](https://stripe.com/docs/strong-customer-authentication)を確認してください。
 
 <a name="payments-requiring-additional-confirmation"></a>

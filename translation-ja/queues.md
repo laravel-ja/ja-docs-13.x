@@ -2015,6 +2015,30 @@ $this->release(10);
 $this->release(now()->plus(seconds: 10));
 ```
 
+ジョブが[バックオフ](#dealing-with-failed-jobs)を定義している場合、`releaseUsingBackoff`メソッドを使用し、そのバックオフが現在の試行に対して指定する遅延を用いてジョブをリリースできます。バックオフが配列で、ジョブの試行回数が配列の値の数を超える場合、最後の値を使用します。ジョブがバックオフを定義していない場合、即座に処理するためにジョブをリリースします。
+
+```php
+use Illuminate\Queue\Attributes\Backoff;
+
+#[Backoff([10, 30, 60])]
+class CheckPaymentStatus implements ShouldQueue
+{
+    /**
+     * ジョブの実行
+     */
+    public function handle(): void
+    {
+        if ($this->payment->isPending()) {
+            $this->releaseUsingBackoff();
+
+            return;
+        }
+
+        // ...
+    }
+}
+```
+
 <a name="manually-failing-a-job"></a>
 #### 手作業でジョブを失敗させる
 

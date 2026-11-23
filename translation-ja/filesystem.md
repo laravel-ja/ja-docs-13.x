@@ -548,6 +548,17 @@ Storage::disk('local')->moveToDisk(
 );
 ```
 
+宛先ディスク上のファイルについて、[可視性](#file-visibility)や、S3の`CacheControl`ヘッダのようなドライバ固有のオプションを指定する必要がある場合は、それらを第４引数として渡します。可視性だけを指定するための文字列か、オプションの配列を渡せます。
+
+```php
+Storage::disk('local')->moveToDisk('s3', 'tmp/avatar.jpg', 'avatars/1.jpg', 'public');
+
+Storage::disk('local')->copyToDisk('s3', 'tmp/report.pdf', 'reports/report.pdf', [
+    'visibility' => 'private',
+    'CacheControl' => 'max-age=31536000',
+]);
+```
+
 <a name="automatic-streaming"></a>
 ### 自動ストリーミング
 

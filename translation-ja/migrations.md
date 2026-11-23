@@ -1288,7 +1288,7 @@ return new class extends Migration
 };
 ```
 
-> [!WARNING]
+> [!NOTE]
 > デフォルト式のサポートは、データベースドライバ、データベースのバージョン、フィールドタイプに依存します。お使いのデータベースのドキュメントを参照してください。
 
 <a name="column-order"></a>

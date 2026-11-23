@@ -427,7 +427,7 @@ $value = Redis::eval(<<<'LUA'
 LUA, 2, 'first-counter', 'second-counter');
 ```
 
-> [!WARNING]
+> [!NOTE]
 > Redisスクリプトの詳細には、[Redisドキュメント](https://redis.io/commands/eval)を参照してください。
 
 <a name="pipelining-commands"></a>

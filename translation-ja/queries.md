@@ -115,6 +115,12 @@ $user = DB::table('users')->where('name', 'John')->firstOrFail();
 $email = DB::table('users')->where('name', 'John')->value('email');
 ```
 
+`soleValue`メソッドは、クエリに一致する行がちょうど1行の場合にのみ、そのカラムの値を取得します。一致する行が見つからない場合は、`Illuminate\Database\RecordsNotFoundException`を投げます。一致する行が複数ある場合は、`Illuminate\Database\MultipleRecordsFoundException`を投げます。
+
+```php
+$email = DB::table('users')->where('name', 'John')->soleValue('email');
+```
+
 `id`列の値で単一の行を取得するには、`find`メソッドを使用します。
 
 ```php
@@ -839,7 +845,7 @@ select * from comments where user_id in (
 )
 ```
 
-> [!WARNING]
+> [!NOTE]
 > クエリに整数バインディングの大きな配列を追加する場合は、`whereIntegerInRaw`または`whereIntegerNotInRaw`メソッドを使用してメモリ使用量を大幅に削減できます。
 
 **whereBetween／orWhereBetween**

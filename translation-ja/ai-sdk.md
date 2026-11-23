@@ -2205,7 +2205,7 @@ $response = (new FileAssistant)
     ]));
 ```
 
-> [!IMPORTANT]
+> [!WARNING]
 > 一時停止したターンは、一時停止した参加者ではなく、会話と保留中のツール呼び出しによって照合します。したがって、[完全な承認フロー](#complete-approval-flow)で示したように再開前に会話へのアクセスを承認するか、会話ストアの`conversationBelongsTo`メソッドを使用してアクセスを検証する必要があります。
 
 ブール値の`true`と`false`を承認と拒否の省略形として使用できます。保留中のすべてのツール呼び出しは決定を受け取る必要があります。不明、不足、または以前に解決済みのツール呼び出しIDは、`ApprovalMismatchException`を投げます。`approveRemaining`または`rejectRemaining`メソッドを使用して、明示的な決定がない呼び出しのデフォルトを提供できます。

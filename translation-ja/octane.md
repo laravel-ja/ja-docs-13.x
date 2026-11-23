@@ -526,7 +526,7 @@ $service->method($request->input('name'));
 
 グローバルな`request`ヘルパは、常にアプリケーションが現在処理しているリクエストを返すので、アプリケーション内で安全に使用できます。
 
-> [!WARNING]
+> [!NOTE]
 > コントローラのメソッドやルートクロージャで、`Illuminate\Http\Request`インスタンスをタイプヒントしても構いません。
 
 <a name="configuration-repository-injection"></a>

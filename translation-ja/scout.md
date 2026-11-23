@@ -468,8 +468,26 @@ class Post extends Model
 }
 ```
 
+あるいは、`SearchableAs`属性を使用してモデルのインデックスを指定できます。この属性を使用する場合でも、アプリケーションの`scout`設定ファイルで定義した`prefix`は、インデックス名の先頭へ引き続き付加します。
+
+```php
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Model;
+use Laravel\Scout\Attributes\SearchableAs;
+use Laravel\Scout\Searchable;
+
+#[SearchableAs('posts_index')]
+class Post extends Model
+{
+    use Searchable;
+}
+```
+
 > [!NOTE]
-> `searchableAs`メソッドは、常にモデルのデータベーステーブルを直接検索するデータベースエンジンを使用する場合には効果がありません。
+> `searchableAs`と`SearchableAs`メソッドは、常にモデルのデータベーステーブルを直接検索するデータベースエンジンを使用する場合には効果がありません。
 
 <a name="configuring-the-model-id"></a>
 #### モデルIDの設定
@@ -513,9 +531,6 @@ class User extends Model
     }
 }
 ```
-
-> [!NOTE]
-> `getScoutKey`、`getScoutKeyName`、`getScoutKeyType`メソッドは、常にモデルの主キーを使用するデータベースエンジンを使用する場合には効果がありません。
 
 <a name="algolia-configuration"></a>
 ### Algolia
@@ -911,7 +926,7 @@ protected function makeAllSearchableUsing(Builder $query): Builder
 ```
 
 > [!WARNING]
-> キューを使用してモデルを一括インポートする場合、`makeAllSearchableUsing`メソッドは適さないでしょう。モデルコレクションをジョブで処理する際に、リレーションが[復元されない](/docs/{{バージョン}}/queues#handling-relationships)からです。
+> キューを使用してモデルを一括インポートする場合、`makeAllSearchableUsing`メソッドで事前に読み込んだリレーションは、ジョブの処理時に[全体を再取得する](/docs/{{version}}/queues#handling-relationships)ため、それらに適用した制約を失います。リレーションに制約を付ける必要がある場合は、代わりに、ジョブ内で実行する[`makeSearchableUsing`](#modifying-records-before-importing)メソッドで事前に読み込んでください。
 
 <a name="adding-records"></a>
 ### レコード追加

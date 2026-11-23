@@ -206,6 +206,15 @@ Laravelでは、[Pest](https://pestphp.com)や[PHPUnit](https://phpunit.de)の�
 $this->assertDatabaseCount('users', 5);
 ```
 
+複数のテーブルとその想定レコード数の配列を渡し、一度に複数のテーブルのレコード数をアサートすることもできます。テーブル名の代わりにモデルクラス名も使用できます。
+
+```php
+$this->assertDatabaseCount([
+    'users' => 5,
+    Post::class => 10,
+]);
+```
+
 <a name="assert-database-empty"></a>
 #### assertDatabaseEmpty
 
