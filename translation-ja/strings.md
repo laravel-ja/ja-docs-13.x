@@ -1265,7 +1265,7 @@ $label = Str::plural('car', 1000, prependCount: true);
 <a name="method-str-plural-studly"></a>
 #### `Str::pluralStudly()` {.collection-method}
 
-`Str::pluralStudly`メソッドは、アッパーキャメルケースでフォーマットされた文字列の単数形の単語を複数形に変換します。この関数は、[Laravelの複数形化機能がサポートする全言語](/docs/{{version}}/localization#pluralization-language)をサポートしています。
+`Str::pluralStudly`メソッドは、パスカルケースでフォーマットされた文字列の単数形の単語を複数形に変換します。この関数は、[Laravelの複数形化機能がサポートする全言語](/docs/{{version}}/localization#pluralization-language)をサポートしています。
 
 ```php
 use Illuminate\Support\Str;
@@ -1613,7 +1613,7 @@ $result = Str::startsWith('This is my name', ['This', 'That', 'There']);
 <a name="method-studly-case"></a>
 #### `Str::studly()` {.collection-method}
 
-`Str::studly`メソッドは文字列をアッパーキャメルケース（`StudlyCase`）に変換します。
+`Str::studly`メソッドは文字列をパスカルケース（`StudlyCase`）に変換します。
 
 ```php
 use Illuminate\Support\Str;
@@ -3511,7 +3511,7 @@ $result = Str::of('<a href="https://laravel.com">Taylor <b>Otwell</b></a>')->str
 <a name="method-fluent-str-studly"></a>
 #### `studly` {.collection-method}
 
-`studly`メソッドは、文字列をアッパーキャメルケース（`StudlyCase`）へ変換します。
+`studly`メソッドは、文字列をパスカルケース（`StudlyCase`）へ変換します。
 
 ```php
 use Illuminate\Support\Str;

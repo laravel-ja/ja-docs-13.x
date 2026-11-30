@@ -33,6 +33,7 @@
 - [コレクションモデルのシリアライゼーションによるEagerロード済みリレーションの復元](#collection-model-serialization-restores-eager-loaded-relations)
 - [`Container::call`とNullableクラスのデフォルト値](#containercall-and-nullable-class-defaults)
 - [ドメインルート登録の優先順位](#domain-route-registration-precedence)
+- [ネストしたWhere条件におけるグローバルスコープの削除](#global-scope-removal-in-nested-where-conditions)
 - [`JobAttempted`イベントのエクセプションペイロード](#jobattempted-event-exception-payload)
 - [マネージャの`extend`コールバックのバインディング](#manager-extend-callback-binding)
 - [`JOIN`、`ORDER BY`、`LIMIT`を伴うMySQLの`DELETE`クエリ](#mysql-delete-queries-with-join-order-by-and-limit)
@@ -486,6 +487,27 @@ pagination::simple-bootstrap-3
 ```
 
 アプリケーションが古いペジネーションビュー名を直接参照している場合は、それらの参照をアップデートしてください。
+
+<a name="eloquent-global-scopes"></a>
+### Eloquentグローバルスコープ
+
+<a name="global-scope-removal-in-nested-where-conditions"></a>
+#### ネストしたWhere条件におけるグローバルスコープの削除
+
+**影響の可能性： 低い**
+
+ネストした`where`クロージャの中で削除したグローバルスコープは、クエリ全体に適用するようになります。以前のバージョンでは、Laravelはこれを黙って無視し、外側のクエリにスコープを適用し続けます。この変更は、`withoutGlobalScope`、`withoutGlobalScopes`、`onlyTrashed`のようにグローバルスコープを削除するローカルスコープを呼び出す`where`、`orWhere`、`whereNot`、`orWhereNot`へ渡すクロージャに影響します。
+
+```php
+User::where(function ($query) {
+    $query->withoutGlobalScope('active');
+})->get();
+
+// Laravel <= 12.x: 「active」スコープを引き続き適用します
+// Laravel >= 13.x: クエリ全体から「active」スコープを削除します
+```
+
+スコープを外側のクエリに適用しなくなるため、これらのクエリは以前は除外していたレコードを返す場合があります。アプリケーションが旧来の動作に依存している場合は、ネストしたクロージャからスコープの削除を取り除いてください。スコープを削除する意図だった場合は、代わりに外側のビルダで呼び出してください。たとえば、`User::withoutGlobalScope('active')->where(...)`のようにします。
 
 <a name="miscellaneous"></a>
 ### その他

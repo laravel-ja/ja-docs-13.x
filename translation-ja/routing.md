@@ -341,7 +341,7 @@ Route::get('/user/{id}/{name}', function (string $id, string $name) {
 })->where(['id' => '[0-9]+', 'name' => '[a-z]+']);
 ```
 
-使いやすいように、一般的に使用される正規表現パターンには、ルートにパターン制約をすばやく追加できるようにヘルパメソッドを用意しています。
+便利なように、`whereNumber`、`whereAlpha`、`whereAlphaNumeric`、`whereUuid`、`whereUlid`、`whereIn`メソッドは、ルートへ一般的なパターン制約を追加します。
 
 ```php
 Route::get('/user/{id}/{name}', function (string $id, string $name) {

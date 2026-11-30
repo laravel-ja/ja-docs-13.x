@@ -40,8 +40,10 @@
     - [アプリツールの可視性](#app-tool-visibility)
     - [アプリ設定](#app-configuration)
     - [Boostによるアプリ構築](#building-apps-with-boost)
+- [スキル](#skills)
 - [メタデータ](#metadata)
 - [アイコン](#icons)
+- [クライアント互換性](#client-capabilities)
 - [認証](#authentication)
     - [OAuth 2.1](#oauth)
     - [Sanctum](#sanctum)
@@ -762,6 +764,46 @@ class CurrentWeatherTool extends Tool
 ```
 
 Webベースのサーバを使用する場合、ストリーミングレスポンスは自動的にSSE（Server-Sent Events）ストリームを開き、yieldされた各メッセージをイベントとしてクライアントに送信します。
+
+標準のMCP進捗通知（`notifications/progress`を送信するには、ジェネレータから`Response::progress`を生成（yield）します。現在の進捗値とともに、省略可能な`total`引数と`message`引数を指定できます。
+
+```php
+<?php
+
+namespace App\Mcp\Tools;
+
+use Generator;
+use Laravel\Mcp\Request;
+use Laravel\Mcp\Response;
+use Laravel\Mcp\Server\Tool;
+
+class ImportFilesTool extends Tool
+{
+    /**
+     * ツールリクエストを処理
+     *
+     * @return \Generator<int, \Laravel\Mcp\Response>
+     */
+    public function handle(Request $request): Generator
+    {
+        $files = $request->array('files');
+
+        foreach ($files as $index => $file) {
+            yield Response::progress(
+                $index + 1,
+                total: count($files),
+                message: "Importing {$file}...",
+            );
+
+            $this->import($file);
+        }
+
+        yield Response::text('All files imported.');
+    }
+}
+```
+
+サーバは、リクエストの`_meta.progressToken`を各進捗通知に自動的に付加します。クライアントがリクエストに`progressToken`を含めていない場合、サーバは進捗通知を送信しません。
 
 <a name="prompts"></a>
 ## プロンプト
@@ -1599,6 +1641,73 @@ Laravel MCPには、MCPアプリを構築するための専用の[Boost](/docs/{
 
 完全なクライアントサイドAPIやスキーマの詳細を含む、完全なプロトコルリファレンスについては、公式の[MCP Appsドキュメント](https://modelcontextprotocol.io/extensions/apps/overview)を参照してください。
 
+<a name="skills"></a>
+## スキル
+
+Laravel MCPは、[MCPスキル拡張機能](https://skills.extensions.modelcontextprotocol.io/specification/beta/skills)（`io.modelcontextprotocol/skills`を通じて[エージェントスキル](https://agentskills.io/specification)を提供しています。クライアントは`skills/list`と`skills/get`を通じてスキルを検出し、`resources/read`を通じてそのファイルを読み取ります。
+
+各スキルは、YAMLフロントマター（ディレクトリ名と一致する`name`と`description`）を持つ`SKILL.md`ファイルと、任意のサポートファイルを含むディレクトリに配置します。
+
+```markdown
+---
+name: release-checklist
+description: Prepare a release using the bundled checklist.
+---
+
+# Release Checklist
+
+Read [the checklist](references/checklist.md) before preparing a release.
+```
+
+`$skills`プロパティを使って、サーバにスキルのディレクトリを直接登録できます。相対パスは`resource_path()`から解決し、`$skills`を定義すると、スキル拡張と`resources`ケイパビリティを自動的にアドバタイズします。
+
+```php
+use App\Mcp\Skills\ReleaseChecklist;
+use Laravel\Mcp\Server;
+
+class ProjectServer extends Server
+{
+    protected array $skills = [
+        'skills/house-style',
+        ReleaseChecklist::class,
+    ];
+}
+```
+
+スキルに条件付き登録やカスタムURIが必要な場合は、`make:mcp-skill` Artisanコマンドを使って`Skill`クラスと`SKILL.md`ファイルをスカフォールドします。
+
+```shell
+php artisan make:mcp-skill ReleaseChecklist
+```
+
+`shouldRegister`メソッド（コンテナを通じて解決します）を定義すると、そのメソッドが`false`を返した場合に、すべてのスキルエンドポイントとリソースエンドポイントからそのスキルを非表示にできます。また、`#[Uri]`属性を使ってURIをカスタマイズできます（デフォルトは`skill://{name}/SKILL.md`です）。
+
+```php
+<?php
+
+namespace App\Mcp\Skills;
+
+use Laravel\Mcp\Request;
+use Laravel\Mcp\Server\Attributes\Uri;
+use Laravel\Mcp\Server\Skill;
+
+#[Uri('skill://engineering/release-checklist/SKILL.md')]
+class ReleaseChecklist extends Skill
+{
+    public function path(): string
+    {
+        return 'skills/release-checklist';
+    }
+
+    public function shouldRegister(Request $request): bool
+    {
+        return $request->user()?->can('prepare-releases') ?? false;
+    }
+}
+```
+
+`resources/list`では`SKILL.md`だけ取得できます。一方、ディレクトリ内のすべてのサポートファイルは`resources/read`を通じて読み取れます。ドットファイルとシンボリックリンクはスキップし、各スキルにつき512ファイル、16 MiBまでに制限します。
+
 <a name="metadata"></a>
 ## メタデータ
 
@@ -1704,6 +1813,30 @@ class CurrentWeatherTool extends Tool
 - 相対パスは、Laravelの`asset`ヘルパを使用してURLに解決します。
 
 </div>
+
+<a name="client-capabilities"></a>
+## クライアント互換性
+
+MCPクライアントは初期化時に自身のケイパビリティ（対応機能）を通知し、リクエストに含めます。任意のツール、プロンプト、リソースハンドラ内では、`Laravel\Mcp\Request`インスタンスの`clientSupports`メソッドを使い、ネストしたケイパビリティには「ドット」記法を使って、接続中のクライアントがケイパビリティを宣言したかどうかを確認できます。
+
+```php
+use Laravel\Mcp\Request;
+use Laravel\Mcp\Response;
+
+/**
+ * ツールリクエストの処理
+ */
+public function handle(Request $request): Response
+{
+    if ($request->clientSupports('sampling.tools')) {
+        // ...
+    }
+
+    return Response::text('Done.');
+}
+```
+
+配列として宣言したケイパビリティオブジェクト（`['sampling' => ['tools' => []]]`のような空のオブジェクトを含む）は、`true`と評価します。ブール値のケイパビリティフラグは宣言した通りに返します。そのため、`['roots' => ['listChanged' => true]]`は`roots.listChanged`に対して`true`を返し、`['sampling' => ['enabled' => false]]`は`sampling.enabled`に対して`false`を返します。
 
 <a name="authentication"></a>
 ## 認証
@@ -2226,6 +2359,14 @@ $response = WeatherServer::resource(...);
 $response = WeatherServer::actingAs($user)->tool(...);
 ```
 
+特定の[クライアントケイパビリティ](#client-capabilities)をアドバタイズするクライアントをシミュレートするには、ツール、プロンプト、リソース、補完を呼び出す前に`withClientCapabilities`メソッドをチェーンします。デフォルトでは、テストクライアントはケイパビリティを宣言しません。
+
+```php
+$response = WeatherServer::withClientCapabilities([
+    'sampling' => ['tools' => []],
+])->tool(CurrentWeatherTool::class);
+```
+
 レスポンスを受け取ったら、さまざまなアサーションメソッドを使用して、レスポンスの内容とステータスを検証できます。
 
 `assertOk`メソッドを使用すると、レスポンスが成功したことをアサートできます。これはレスポンスにエラーがないことをチェックします：
@@ -2301,6 +2442,16 @@ $response->assertHasErrors([
 $response->assertHasNoErrors();
 ```
 
+JSON-RPCエラーレスポンスが特定のエラーコードと、オプションのエラー `data`を含むことをアサートするには、`assertErrorCode`メソッドを使用します。
+
+```php
+$response->assertErrorCode(-32602);
+
+$response->assertErrorCode(-32021, [
+    'requiredCapabilities' => ['sampling' => []],
+]);
+```
+
 `assertName()`、`assertTitle()`、`assertDescription()`メソッドを使用すると、レスポンスに特定のメタデータが含まれていることをアサートできます：
 
 ```php
@@ -2323,6 +2474,14 @@ $response->assertSentNotification('processing/progress', [
 ]);
 
 $response->assertNotificationCount(5);
+```
+
+`Response::progress`を生成するストリーミングツールでは、`assertSentProgress`メソッドを使用して、送信した進捗通知をアサートできます。
+
+```php
+$response
+    ->assertSentProgress(1, total: 2, message: 'Importing report.csv...')
+    ->assertSentProgress(2, total: 2);
 ```
 
 最後に、生のレスポンス内容を調査したい場合は、`dd`または`dump`メソッドを使用して、デバッグ目的でレスポンスを出力できます：

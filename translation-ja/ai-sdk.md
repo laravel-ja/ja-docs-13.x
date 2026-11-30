@@ -310,7 +310,7 @@ AI SDKは、その機能全体でさまざまなプロバイダをサポート�
 | STT | OpenAI, OpenAI互換, ElevenLabs, Groq, Mistral, Gemini, OpenRouter |
 | 埋め込み | OpenAI, OpenAI Compatible, Gemini, Azure, Bedrock, Cohere, Mistral, Jina, VoyageAI, Ollama, OpenRouter |
 | リランク | Cohere, Jina, VoyageAI, Bedrock, OpenRouter |
-| 等級付け | OpenAI, OpenAI互換, TypeSafe, OpenRouter |
+| 等級付け | OpenAI, OpenAI互換, Gemini, TypeSafe, OpenRouter |
 | ファイル | OpenAI, Anthropic, Gemini, Azure, OpenRouter |
 
 </div>
@@ -464,7 +464,17 @@ foreach ($response->steps as $step) {
 }
 ```
 
-> **注意：** レスポンスのストリーミング時、（HTTPクライアントの代わりに、AWS SDK経由でAPI呼び出しを実行する）Bedrockプロバイダを使用する場合、および`withRawResponse`で明示的に提示しない限りフェイクレスポンスでは、`raw`プロパティは`null`になります。
+画像、文字起こし、埋め込み、リランキング、等級付け、ファイルの各レスポンスは、同じ`raw`プロパティを公開します。たとえば、OpenRouterがリクエストについて報告するコストを読み取れます。
+
+```php
+use Laravel\Ai\Embeddings;
+
+$response = Embeddings::for(['Hello world'])->generate(provider: 'openrouter');
+
+$response->raw?->json('usage.cost');
+```
+
+> **注意：** `raw`プロパティは、レスポンスをストリーミングしている場合、Bedrockプロバイダを使用している場合（API呼び出しをHTTPクライアントではなくAWS SDK経由で実行します）、埋め込みがすべて[キャッシュ](#caching-embeddings)から提供された場合、シリアライズしたレスポンスの場合、およびフェイクしたレスポンスの場合（`withRawResponse`で明示的に提供した場合を除きます）に`null`になります。
 
 <a name="conversation-context"></a>
 ### 会話コンテキスト
@@ -1225,6 +1235,17 @@ class SupportAgent implements Agent, HasTools
 ```
 
 Laravelが自動的に最大ステップ数を算出する場合、この属性は修復した呼び出しのためにステップを１つ追加します。明示的な`MaxSteps`の制限は変更しません。
+
+<a name="handling-tool-failures"></a>
+#### ツール失敗の処理
+
+ツールが例外を投げても、エージェントの実行は継続します。例外はアプリケーションの例外ハンドラへ報告され、`ToolFailed` [イベント](#events)がディスパッチされます。そしてモデルは、その失敗をツールの結果として受け取り、何が問題だったかを説明したり、別のアプローチを試したりできます。例えば、ツールが「Order 1234 can no longer be refunded.」というメッセージを持つ例外を投げた場合、モデルは次を受け取ります。
+
+```text
+The tool call failed: Order 1234 can no longer be refunded.
+```
+
+失敗した結果はレスポンスの`toolResults`で利用でき、ストリーミングレスポンスはそれを失敗した`tool_result`イベントとして出力します。ツールとして使う[サブエージェント](#sub-agents)も、例外を投げた場合に同じ方法で処理します。
 
 <a name="similarity-search"></a>
 #### 類似性検索
@@ -2034,7 +2055,7 @@ $audio = Audio::of('I love coding with Laravel.')
 <a name="custom-http-headers"></a>
 #### カスタムHTTPヘッダ
 
-アプリケーションの `config/ai.php`設定ファイル内でプロバイダ用に構成したヘッダは、そのプロバイダが行うすべてのリクエストと一緒に送信します。AIゲートウェイが使用するメタデータなど、リクエスト単位でヘッダを送信するには、画像、音声、文字起こし、エンベディング、リランクの各ビルダや[ファイルアップロード](#files)で利用できる、`withHeaders`メソッドを使用します。
+アプリケーションの `config/ai.php`設定ファイル内でプロバイダ用に構成したヘッダは、そのプロバイダが行うすべてのリクエストと一緒に送信します。AIゲートウェイが使用するメタデータなど、リクエスト単位でヘッダを送信するには、画像、音声、文字起こし、埋め込み、リランクの各ビルダや[ファイルアップロード](#files)で利用できる、`withHeaders`メソッドを使用します。
 
 ```php
 use Laravel\Ai\Embeddings;
@@ -2045,7 +2066,7 @@ $embeddings = Embeddings::for($chunks)
     ->generate();
 ```
 
-ヘッダは、現在使用しているプロバイダを受け取るクロージャとして渡すこともできます。ヘッダはリクエストボディに含まれず、[エンベディングキャッシュキー](#caching-embeddings)に影響を与えません。
+ヘッダは、現在使用しているプロバイダを受け取るクロージャとして渡すこともできます。ヘッダはリクエストボディに含まれず、[埋め込みキャッシュキー](#caching-embeddings)に影響を与えません。
 
 <a name="prompt-caching"></a>
 ### プロンプトキャッシュ
@@ -2853,7 +2874,7 @@ $result->meta->provider;
 <a name="classifying-images"></a>
 ### 画像の等級付け
 
-OpenAI、OpenAI互換、TypeSafe、OpenRouterを使用する場合、`of`メソッドの第２引数として画像を渡すことで、指定したコンテンツと一緒に画像を等級付けできます。画像は、[添付ファイルに使用するファイルクラス](#attachments)と同じものを使用して作成できます。
+OpenAI、OpenAI互換、Gemini、TypeSafe、OpenRouterを使用する場合、`of`メソッドの第２引数として画像を渡すことで、指定したコンテンツと一緒に画像を等級付けできます。画像は、[添付ファイルに使用するファイルクラス](#attachments)と同じものを使用して作成できます。
 
 ```php
 use Laravel\Ai\Classification;

@@ -509,6 +509,44 @@ use App\Enums\Product;
 $products = $request->enums('products', Product::class);
 ```
 
+<a name="retrieving-model-input-values"></a>
+#### モデルの入力値の取得
+
+[フォームリクエスト](/docs/{{version}}/validation#form-request-validation)を使う場合、リクエストの入力に含まれる識別子を使ってEloquentモデルを取得できます。`model`メソッドは、入力が空の場合や一致するレコードが存在しない場合に`null`を返し、一方で`modelOrFail`メソッドは`Illuminate\Database\Eloquent\ModelNotFoundException`を投げます。入力値が識別子の配列の場合は、`models`メソッドを使って一致するレコードのEloquentコレクションを取得してください。
+
+```php
+use App\Models\User;
+
+$user = $request->model('user_id', User::class);
+
+$user = $request->modelOrFail('user_id', User::class);
+
+$users = $request->models('user_ids', User::class);
+```
+
+モデルクラスを省略すると、Laravelは入力キーから`_id`や`_ids`のサフィックスを取り除き、残りの名前を単数形の「パスカル」ケース形式に変換して、モデルを推測します。モデルはアプリケーションの`Models`名前空間から解決し、そのようなモデルが存在しない場合はアプリケーションのルート名前空間にフォールバックします。
+
+```php
+$user = $request->model('user_id'); // App\Models\User
+
+$users = $request->models('user_ids'); // Collection<App\Models\User>
+```
+
+モデルを取得するために使うクエリに制約を加えるクロージャを渡すこともできます。クロージャはEloquentクエリビルダのインスタンスを受け取り、リクエスト入力からの識別子を適用する前に、その条件をグループ化します。クロージャは第２引数として渡すことも、明示的なモデルクラスの後に第３引数として渡すこともできます。
+
+```php
+use App\Models\User;
+use Illuminate\Database\Eloquent\Builder;
+
+$user = $request->model('user_id', function (Builder $query) use ($request) {
+    $query->where('team_id', $request->user()->team_id);
+});
+
+$author = $request->modelOrFail('author_id', User::class, function (Builder $query) use ($request) {
+    $query->where('team_id', $request->user()->team_id);
+});
+```
+
 <a name="retrieving-input-via-dynamic-properties"></a>
 #### 動的プロパティを介した入力の取得
 
@@ -915,5 +953,21 @@ Amazon AWSまたは別の「クラウド」ロードバランサープロバイ�
 ```php
 ->withMiddleware(function (Middleware $middleware): void {
     $middleware->trustHosts(at: fn () => config('app.trusted_hosts'));
+})
+```
+
+アプリケーション自身のホストだけを信頼すればよい場合は、`at`引数を省略できます。その場合、Laravelはアプリケーションの`app.url`設定値で定義するホストと、そのすべてのサブドメインを信頼します。
+
+```php
+->withMiddleware(function (Middleware $middleware): void {
+    $middleware->trustHosts(subdomains: true);
+})
+```
+
+サブドメインを除き、アプリケーションの`app.url`設定値で定義するホストだけを信頼したい場合は、`subdomains`引数に`false`を渡します。
+
+```php
+->withMiddleware(function (Middleware $middleware): void {
+    $middleware->trustHosts(subdomains: false);
 })
 ```

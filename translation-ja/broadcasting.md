@@ -197,8 +197,11 @@ php artisan install:broadcasting --ably
 Ablyサポートを手作業でインストールするには、Composerパッケージマネージャを使用して、Ably PHP SDKをインストールする必要があります。
 
 ```shell
-composer require ably/ably-php
+composer require ably/pubsub-server
 ```
+
+> [!NOTE]
+> `ably/pubsub-server`パッケージは`ably/ably-php`パッケージを置き換えます。アプリケーションが現在`ably/ably-php`を使用している場合は、`ably/pubsub-server`へ置き換える必要があります。Ablyの設定に`environment`オプションや`restHost`オプションが含まれている場合は、`ably/pubsub-server`はこれらのオプションを無視するため、`endpoint`オプションへ置き換える必要があります。詳細は、Ablyの[アップグレードガイド](https://github.com/ably/ably-pubsub-php/blob/main/UPDATING.md)を参照してください。
 
 次に、`config/broadcasting.php`設定ファイルでAblyの接続資格情報を設定する必要があります。Ablyの設定例はすでにこのファイルに用意されているため、キーを手軽に指定できます。通常、この値は`ABLY_KEY`[環境変数](/docs/{{version}}/configuration#environment-configuration)により設定する必要があります。
 
