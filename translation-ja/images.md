@@ -381,23 +381,24 @@ class VipsDriver implements Driver
 }
 ```
 
-> [!NOTE]
-> カスタム画像ドライバの実装方法をより深く理解するために、フレームワークに組み込まれている`Illuminate\Image\Drivers\InterventionDriver`クラスを確認するとよいでしょう。
+カスタムドライバを実装したら、`Image`ファサードの`extend`メソッドを使用して登録できます。通常、これはサービスプロバイダの`boot`メソッドで行います。アプリケーションでキューイワーカを使用している場合は、ジョブ間でスコープ付きインスタンスがフラッシュされた後に再適用されるよう、`Image::resolved()`を使用してカスタムドライバを登録してください:
 
-カスタムドライバを実装したら、`Image`ファサードの`extend`メソッドを使用して登録できます。通常、これはサービスプロバイダの`boot`メソッドで行います。
 
 ```php
 use App\Images\VipsDriver;
 use Illuminate\Contracts\Foundation\Application;
 use Illuminate\Support\Facades\Image;
+use Illuminate\Image\ImageManager;
 
 /**
  * 全アプリケーションサービスの初期起動処理
  */
 public function boot(): void
 {
-    Image::extend('vips', function (Application $app) {
-        return new VipsDriver;
+    Image::resolved(function (ImageManager $images) {
+        $images->extend('vips', function (Application $app) {
+            return new VipsDriver;
+        });
     });
 }
 ```
@@ -438,15 +439,18 @@ class Pixelate implements Transformation
 }
 ```
 
-次に、`Image`ファサードの`transformUsing`メソッドを使用して、変換とドライバのハンドラを登録します。通常、これはサービスプロバイダの`boot`メソッドで行います。
+次に、`Image`ファサードの`transformUsing`メソッドを使用して、変換とドライバのハンドラを登録します。通常、これはサービスプロバイダの`boot`メソッドで行います。アプリケーションでキューイワーカを使用している場合は、ジョブ間でスコープ付きインスタンスがフラッシュされた後に再適用されるよう、`Image::resolved()`を使用して変換ハンドラを登録してください:
 
 ```php
 use App\Images\Transformations\Pixelate;
+use Illuminate\Image\ImageManager;
 use Illuminate\Support\Facades\Image;
 use Intervention\Image\Interfaces\ImageInterface;
 
-Image::transformUsing('gd', Pixelate::class, function (ImageInterface $image, Pixelate$transformation) {
-    return $image->pixelate($transformation->size);
+Image::resolved(function (ImageManager $images) {
+    $images->transformUsing('gd', Pixelate::class, function (ImageInterface $image, Pixelate $transformation) {
+        return $image->pixelate($transformation->size);
+    });
 });
 ```
 

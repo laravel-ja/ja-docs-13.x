@@ -4,4 +4,4 @@ You can find the online version of the Laravel documentation at [https://laravel
 
 ## Contribution Guidelines
 
-If you are submitting documentation for the **current stable release**, submit it to the corresponding branch. For example, documentation for Laravel 12 would be submitted to the `12.x` branch. Documentation intended for the next release of Laravel should be submitted to the `master` branch.
+**現在の安定版リリース**のドキュメントを提出する場合は、対応するブランチへ提出してください。例えば、Laravel 13のドキュメントは`13.x`ブランチへ提出します。次回のLaravelリリースを対象とするドキュメントは`master`ブランチへ提出してください。

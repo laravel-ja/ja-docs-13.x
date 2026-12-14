@@ -47,6 +47,9 @@ Laravelクエリビルダは、PDOパラメータバインディングを使用�
 > [!WARNING]
 > PDOはカラム名のバインドをサポートしていません。したがって、"order by"カラムを含む、クエリが参照するカラム名をユーザー入力で指定できないようにする必要があります。
 
+> [!WARNING]
+> where節の値はクエリパラメータとしてバインドされるだけです。`whereNot`、`whereRelation`、`wherePivot`のように、オペレータと値の両方を受け付けるメソッドにユーザー入力を渡す場合は、オペレータを常に明示的に指定してください。例えば、`whereNot('email', $email)`の代わりに`whereNot('email', '=', $email)`を使用してください。オペレータを省略した場合、これらのメソッドは`<>`のような値をオペレータとして解釈する場合があります。
+
 <a name="running-database-queries"></a>
 ## データベースクエリの実行
 
@@ -615,6 +618,14 @@ $products = DB::table('products')
         $query->where('clearance', true)
             ->orWhere('price', '<', 10);
         })
+    ->get();
+```
+
+`whereNot`メソッドと`orWhereNot`メソッドは、カラム、オペレータ、および値も受け付けます:
+
+```php
+$users = DB::table('users')
+    ->whereNot('email', '=', $email)
     ->get();
 ```
 

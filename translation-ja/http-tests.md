@@ -1086,7 +1086,9 @@ Laravelの`Illuminate\Testing\TestResponse`クラスは、アプリケーショ�
 [assertContent](#assert-content)
 [assertNoContent](#assert-no-content)
 [assertStreamed](#assert-streamed)
+[assertNotStreamed](#assert-not-streamed)
 [assertStreamedContent](#assert-streamed-content)
+[assertStreamedJsonContent](#assert-streamed-json-content)
 [assertNotFound](#assert-not-found)
 [assertOk](#assert-ok)
 [assertPaymentRequired](#assert-payment-required)
@@ -1096,6 +1098,7 @@ Laravelの`Illuminate\Testing\TestResponse`クラスは、アプリケーショ�
 [assertRedirectBackWithErrors](#assert-redirect-back-with-errors)
 [assertRedirectBackWithoutErrors](#assert-redirect-back-without-errors)
 [assertRedirectContains](#assert-redirect-contains)
+[assertRedirectToAction](#assert-redirect-to-action)
 [assertRedirectToRoute](#assert-redirect-to-route)
 [assertRedirectToSignedRoute](#assert-redirect-to-signed-route)
 [assertRequestTimeout](#assert-request-timeout)
@@ -1652,7 +1655,18 @@ $response->assertNoContent($status = 204);
 
 レスポンスがストリームレスポンスであることを宣言します。
 
-    $response->assertStreamed();
+```php
+$response->assertStreamed();
+```
+
+<a name="assert-not-streamed"></a>
+#### assertNotStreamed
+
+レスポンスがストリームレスポンスでないことを宣言します。
+
+```php
+$response->assertNotStreamed();
+```
 
 <a name="assert-streamed-content"></a>
 #### assertStreamedContent
@@ -1661,6 +1675,15 @@ $response->assertNoContent($status = 204);
 
 ```php
 $response->assertStreamedContent($value);
+```
+
+<a name="assert-streamed-json-content"></a>
+#### assertStreamedJsonContent
+
+指定したデータがストリームしたJSONレスポンスの内容に一致することを宣言します。
+
+```php
+$response->assertStreamedJsonContent($value);
 ```
 
 <a name="assert-not-found"></a>
@@ -1744,6 +1767,15 @@ $response->assertRedirectBackWithoutErrors();
 
 ```php
 $response->assertRedirectContains($string);
+```
+
+<a name="assert-redirect-to-action"></a>
+#### assertRedirectToAction
+
+レスポンスが指定した[コントローラアクション](/docs/{{version}}/controllers)へのリダイレクトであることを宣言します。
+
+```php
+$response->assertRedirectToAction($name, parameters: []);
 ```
 
 <a name="assert-redirect-to-route"></a>

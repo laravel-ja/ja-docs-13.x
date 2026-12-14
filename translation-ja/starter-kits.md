@@ -7,6 +7,7 @@
     - [Svelte](#svelte)
     - [Vue](#vue)
     - [Livewire](#livewire)
+    - [Agent Kit](#agent-kit)
 - [スターターキットのカスタマイズ](#starter-kit-customization)
     - [React](#react-customization)
     - [Svelte](#svelte-customization)
@@ -34,13 +35,17 @@
 <a name="creating-an-application"></a>
 ## スターターキットを使ったアプリケーションの作成
 
-スターターキットを使用して新しいLaravelアプリケーションを作成するには、まず[PHPとLaravel CLIツールをインストール](/docs/{{version}}/installation#installing-php)してください。すでにPHPとComposerがインストールされている場合は、Composer経由でLaravelインストーラCLIツールをインストールしてください。
+スターターキットのいずれかを使用して新しいLaravelアプリケーションを作成するには、まず[PHPとLaravel CLIをインストール](/docs/{{version}}/installation#installing-php)してください。すでにPHPとComposerがインストール済みの場合は、Laravel CLIを直接インストールできます:
 
-```shell
-composer global require laravel/installer
+```shell tab=macOS / Linux
+curl -fsSL https://laravel.com/install.sh | sh
 ```
 
-次に、LaravelインストーラCLIを使用して、新しいLaravelアプリケーションを作成します。Laravelインストーラは、希望するスターターキットを選択するよう促します。
+```powershell tab=Windows PowerShell
+powershell -ExecutionPolicy Bypass -c "irm https://laravel.com/install.ps1 | iex"
+```
+
+次に、Laravel CLIを使用して新しいLaravelアプリケーションを作成します。CLIは、言語と希望するスターターキットを選択するよう求めます:
 
 ```shell
 laravel new my-app
@@ -94,6 +99,15 @@ Vueスターターキットは、Vue Composition API、TypeScript、Tailwind、[
 Livewireは、PHPだけでダイナミックでリアクティブなフロントエンドUIを構築するパワフルな手法です。主にBladeテンプレートを使用し、React、Svelte、VueのようなJavaScript駆動のSPAフレームワークのシンプルな代替を探しているチームに最適です。
 
 Livewireスターターキットは、Livewire、Tailwind、[Flux UI](https://fluxui.dev)コンポーネントライブラリを利用しています。
+
+<a name="agent-kit"></a>
+### Agent Kit
+
+[Agent Kit](/docs/{{version}}/agent-kit)は、Slack、Telegram、GitHubで動作するAIエージェントを構築するためのスターターキットです。他のスターターキットとは異なり、Webフロントエンドやユーザー認証は含まれていません。Composerを使用してAgent Kitアプリケーションを作成できます:
+
+```shell
+composer create-project laravel/agent-kit my-agent
+```
 
 <a name="starter-kit-customization"></a>
 ## スターターキットのカスタマイズ

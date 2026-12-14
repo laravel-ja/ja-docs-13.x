@@ -47,6 +47,7 @@
     - [会話での保存済みファイルの使用](#using-stored-files-in-conversations)
 - [ベクトルストア](#vector-stores)
     - [ストアへのファイル追加](#adding-files-to-stores)
+    - [ストアのドキュメントの列挙](#listing-store-documents)
 - [消費量](#usage)
 - [フェイルオーバ](#failover)
 - [テスト](#testing)
@@ -65,6 +66,8 @@
 ## 導入
 
 [Laravel AI SDK](https://github.com/laravel/ai)は、OpenAI、Anthropic、GeminiなどのAIプロバイダとやり取りするための、統一された表現力豊かなAPIを提供します。AI SDKを使用すると、ツールや構造化出力を備えたインテリジェントなエージェントの構築、画像の生成、音声の合成と文字起こし、ベクトル埋め込みの作成などを、すべてLaravelフレンドリーな一貫したインターフェイスで行えます。
+
+エージェントをSlack、Telegram、GitHub、またはWebチャットに接続するには、[Laravel Converse](/docs/{{version}}/converse)を使用してください。すべての設定が済んだ状態で新しいエージェントを開始するには、[Agent Kit](/docs/{{version}}/agent-kit)を使用してください。
 
 <a name="installation"></a>
 ## インストール
@@ -967,7 +970,9 @@ return (new SalesCoach)
 <a name="frontend-integration"></a>
 #### フロントエンド統合
 
-Vercelの`useChat`やCopilotKitのようなライブラリで構築するチャットインターフェイスは、メッセージ、ツール呼び出し、承認プロンプトを予めレンダするため、アプリケーションではこれらが送信するリクエストのみを処理するだけです。各リクエストには、会話履歴、最新のユーザーメッセージ、ツール承認レスポンスが含まれます。
+アプリケーションのページにチャットインターフェイスを追加するには、[Laravel ConverseのWebチャット](/docs/{{version}}/converse#web-chat)を使用してください。
+
+Vercelの`useChat`やCopilotKitのようなライブラリを使用して独自のインターフェイスを構築している場合は、アプリケーションではそれらが送信するリクエストのみを処理するだけで済みます。各リクエストには、会話履歴、最新のユーザーメッセージ、およびツール承認レスポンスが含まれます。
 
 `Vercel::chat`メソッドと`AgentUserInteraction::chat`メソッドは、そのようなリクエストをエージェントの`stream`メソッドに直接渡せるオブジェクトに変換します。
 
@@ -3192,6 +3197,42 @@ $store->remove('file_id');
 $store->remove('file_abc123', deleteFile: true);
 ```
 
+<a name="listing-store-documents"></a>
+### ストアのドキュメントの列挙
+
+**サポートしているプロバイダ：** OpenAI、Azure、Gemini
+
+ストア内のドキュメントを列挙するには、`documents`メソッドを使用します。このメソッドは[レイジーコレクション](/docs/{{version}}/collections#lazy-collections)を返すため、ドキュメントの各ページは、コレクションを反復処理する際にプロバイダへリクエストされた場合にのみ取得されます:
+
+```php
+use Laravel\Ai\Stores;
+
+$store = Stores::get('store_id');
+
+foreach ($store->documents() as $document) {
+    $document->id;
+    $document->fileId;
+    $document->status;
+    $document->metadata;
+}
+```
+
+`status`プロパティは、`Laravel\Ai\Enums\StoreDocumentStatus`の`Completed`、`Pending`、`Failed`のいずれかのenum値、またはプロバイダがステータスを報告しない場合は`null`です。プロバイダがドキュメントの処理を完了したかどうかを判定するには、`completed`メソッドを使用できます。ファイルを追加した際に付加されたメタデータは、配列として返されます。
+
+ドキュメントのIDは、作成元のファイルのIDとは必ずしも一致しないため、`remove`メソッドにはドキュメント自体、またはその`id`を渡してください。Geminiは元のファイルのIDを返さないため、Geminiストアでは`fileId`プロパティは`null`になります。
+
+ドキュメントを削除するとプロバイダから返されるページが変わるため、削除したいドキュメントは、`collect`メソッドを使用して削除前に収集してください:
+
+```php
+use Laravel\Ai\Enums\StoreDocumentStatus;
+use Laravel\Ai\Responses\Data\StoreDocument;
+
+$store->documents()
+    ->filter(fn (StoreDocument $document) => $document->status === StoreDocumentStatus::Failed)
+    ->collect()
+    ->each(fn (StoreDocument $document) => $store->remove($document));
+```
+
 <a name="usage"></a>
 ## 消費量
 
@@ -3848,6 +3889,21 @@ $store->add(Document::fromString('Hello, World!', 'text/plain')->as('hello.txt')
 
 $store->assertAdded(fn (StorableFile $file) => $file->name() === 'hello.txt');
 $store->assertAdded(fn (StorableFile $file) => $file->content() === 'Hello, World!');
+```
+
+ストアの操作がfakeにされている場合、ストアに追加されたファイルはストアの`documents`メソッドで返され、削除されたファイルは返されません。`withDocuments`メソッドを使用して、ドキュメント付きのfakeストアをシードすることもできます。このメソッドはファイルID、または`StoreDocument`インスタンスを受け付けます:
+
+```php
+use Laravel\Ai\Enums\StoreDocumentStatus;
+use Laravel\Ai\Responses\Data\StoreDocument;
+use Laravel\Ai\Stores;
+
+Stores::fake()->withDocuments('store_id', [
+    'file_id',
+    new StoreDocument('document_id', status: StoreDocumentStatus::Pending),
+]);
+
+$documents = Stores::get('store_id')->documents();
 ```
 
 <a name="events"></a>

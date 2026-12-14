@@ -77,9 +77,12 @@
     - [シリアライズ](/docs/{{version}}/eloquent-serialization)
     - [ファクトリ](/docs/{{version}}/eloquent-factories)
 - ## AI
+    - [はじめに](/docs/{{version}}/ai-getting-started)
     - [AI SDK](/docs/{{version}}/ai-sdk)
+    - [Converse](/docs/{{version}}/converse)
     - [MCP](/docs/{{version}}/mcp)
     - [Boost](/docs/{{version}}/boost)
+    - [Agent Kit](/docs/{{version}}/agent-kit)
 - ## テスト
     - [テストの準備](/docs/{{version}}/testing)
     - [HTTPテスト](/docs/{{version}}/http-tests)

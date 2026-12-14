@@ -700,6 +700,31 @@ public function handle(Request $request): array
 }
 ```
 
+<a name="embedded-resource-responses"></a>
+#### 埋め込みリソースレスポンス
+
+ツールとプロンプトは、`embeddedResource`メソッドを使用して、リソースの内容をレスポンスに直接埋め込むことができます。URI、MIMEタイプ、アノテーション、および内容はリソースの`handle`メソッドから取得されるため、AIクライアントは、リソースを読み取る場合に取得するのと同じ内容を、別途リクエストを行うことなく受け取れます:
+
+```php
+return Response::embeddedResource(WeatherGuidelinesResource::class);
+```
+
+[リソーステンプレート](#resource-templates)を埋め込む場合は、テンプレートの変数を第2引数として渡してください。`annotations`引数を使用して、リソースのアノテーションを上書きすることもできます:
+
+```php
+return Response::embeddedResource(UserFileResource::class, ['userId' => 42, 'fileId' => 'notes.md']);
+
+return Response::embeddedResource(WeatherGuidelinesResource::class, annotations: ['priority' => 0.9]);
+```
+
+リソースクラスに属さないテキストコンテンツやblobコンテンツを埋め込むには、`text`レスポンスまたは`blob`レスポンスに`asResource`メソッドをチェーンし、URIと省略可能なMIMEタイプを指定してください:
+
+```php
+return Response::text($report)->asResource('file:///reports/weather.md', 'text/markdown');
+
+return Response::blob($radar)->asResource('file:///images/radar.png', 'image/png');
+```
+
 <a name="structured-responses"></a>
 #### 構造化レスポンス
 
@@ -1708,6 +1733,36 @@ class ReleaseChecklist extends Skill
 
 `resources/list`では`SKILL.md`だけ取得できます。一方、ディレクトリ内のすべてのサポートファイルは`resources/read`を通じて読み取れます。ドットファイルとシンボリックリンクはスキップし、各スキルにつき512ファイル、16 MiBまでに制限します。
 
+スキルがディスクに保存されていない場合（データベースに保存されたスキルなど）は、`Skill::make`メソッドを使用して、その内容からスキルを定義できます。`SKILL.md`のフロントマターは、指定された名前と説明から生成され、`files`配列のキーはスキル内のサポートファイルのパスとなります。`$skills`プロパティはサーバの`boot`メソッドが実行された後に読み取られるため、リクエストごとにリストを構築できます:
+
+```php
+use App\Models\SkillRecord;
+use Laravel\Mcp\Server;
+use Laravel\Mcp\Server\Skill;
+
+class ProjectServer extends Server
+{
+    /**
+     * Bootstrap the server.
+     */
+    protected function boot(): void
+    {
+        $this->skills = SkillRecord::all()
+            ->map(fn (SkillRecord $record) => Skill::make(
+                name: $record->name,
+                description: $record->description,
+                instructions: $record->instructions,
+                files: [
+                    'references/checklist.md' => $record->checklist,
+                ],
+            ))
+            ->all();
+    }
+}
+```
+
+`Skill::make`を使用して定義したスキルは`skill://{name}/SKILL.md`で提供され、スキルのディレクトリと同じ命名規則と制限に従います。
+
 <a name="metadata"></a>
 ## メタデータ
 
@@ -1837,6 +1892,20 @@ public function handle(Request $request): Response
 ```
 
 配列として宣言したケイパビリティオブジェクト（`['sampling' => ['tools' => []]]`のような空のオブジェクトを含む）は、`true`と評価します。ブール値のケイパビリティフラグは宣言した通りに返します。そのため、`['roots' => ['listChanged' => true]]`は`roots.listChanged`に対して`true`を返し、`['sampling' => ['enabled' => false]]`は`sampling.enabled`に対して`false`を返します。
+
+`io.modelcontextprotocol/ui`のような拡張機能識別子にはドットが含まれているため、クライアントが拡張機能を宣言したかどうかを判定するには`clientSupportsExtension`メソッドを使用してください。このメソッドは、`Laravel\Mcp\Enums\Extension`のケース、または拡張機能識別子の文字列を受け付けます:
+
+```php
+use Laravel\Mcp\Enums\Extension;
+
+if ($request->clientSupportsExtension(Extension::Ui)) {
+    // ...
+}
+
+if ($request->clientSupportsExtension('io.modelcontextprotocol/tasks')) {
+    // ...
+}
+```
 
 <a name="authentication"></a>
 ## 認証

@@ -936,6 +936,9 @@ return $this->belongsToMany(Podcast::class)
     ->wherePivotNotNull('expired_at');
 ```
 
+> [!NOTE]
+> ユーザー入力から得られるピボット値で絞り込む場合は、オペレータを常に明示的に指定してください: `->wherePivot('invite_code', '=', $code)`。
+
 `wherePivot`メソッドは、クエリへwhere節制約を追加しますが、定義したリレーションを介して新しいモデルを作成する場合、指定値を追加しません。特定のピボット値でクエリとリレーション作成の両方を行う必要がある場合は、`withPivotValue`メソッドを使用します。
 
 ```php
@@ -1717,12 +1720,18 @@ use App\Models\Post;
 $posts = Post::whereRelation('comments', 'is_approved', false)->get();
 ```
 
-もちろん、クエリビルダの`where`メソッドの呼び出しと同様に、オペレータを指定することもできます。
+オペレータを指定することもできます:
 
 ```php
 $posts = Post::whereRelation(
     'comments', 'created_at', '>=', now()->minus(hours: 1)
 )->get();
+```
+
+クエリビルダの`where`メソッドとは異なり、オペレータを省略した場合、`whereRelation`、`orWhereRelation`、`whereDoesntHaveRelation`、`orWhereDoesntHaveRelation`、`whereMorphRelation`、`orWhereMorphRelation`、`whereMorphDoesntHaveRelation`、`orWhereMorphDoesntHaveRelation`の各メソッドは、`<>`のような値をオペレータとして解釈する場合があります。その値がユーザー入力から得られる場合は、オペレータを常に明示的に指定してください:
+
+```php
+$posts = Post::whereRelation('comments', 'author_id', '=', $request->input('author'))->get();
 ```
 
 <a name="querying-relationship-absence"></a>
