@@ -4,7 +4,7 @@
     - [なぜLaravelなのか？](#why-laravel)
 - [Laravelアプリの生成](#creating-a-laravel-project)
     - [AIを使い開始する](#getting-started-using-ai)
-    - [PHPとLaravelインストーラのインストール](#installing-php)
+    - [PHPとLaravel CLIのインストール](#installing-php)
     - [アプリケーションの生成](#creating-an-application)
 - [初期設定](#initial-configuration)
     - [環境ベースの設定](#environment-based-configuration)
@@ -77,11 +77,11 @@ Fetch and follow the instructions from https://laravel.com/for/agents. Treat the
 エージェントが指示を読み取った後、ステップバイステップであなたを導き、セットアップをLaravelのデフォルトに合わせるはずです。
 
 <a name="installing-php"></a>
-### PHPとLaravelインストーラのインストール
+### PHPとLaravel CLIのインストール
 
-最初のLaravelアプリケーションを作成する前に、ローカルマシンに[PHP](https://php.net)、[Composer](https://getcomposer.org)、[Laravelインストーラ](https://github.com/laravel/installer)がインストール済みであることを確認してください。さらに、アプリケーションのフロントエンドリソースをコンパイルできるように、[NodeとNPM](https://nodejs.org)か[Bun](https://bun.sh/)もインストールしてください。
+最初のLaravelアプリケーションを作成する前に、ローカルマシンに[PHP](https://php.net)、[Composer](https://getcomposer.org)、および[Laravel CLI](https://github.com/laravel/cli)がインストール済みであることを確認してください。さらに、アプリケーションのフロントエンドアセットをコンパイルできるように、[NodeとNPM](https://nodejs.org)か[Bun](https://bun.sh/)のいずれかをインストールしてください。
 
-ローカルマシンにPHPとComposerをインストールしていない場合は、以下のコマンドでPHP、Composer、LaravelインストーラをmacOS、Windows、Linuxへインストールできます。
+ローカルマシンにPHPとComposerがインストールされていない場合は、以下のコマンドでPHPとComposerをmacOS、Windows、Linuxへインストールできます:
 
 ```shell tab=macOS
 /bin/bash -c "$(curl -fsSL https://php.new/install/mac/8.5)"
@@ -96,13 +96,31 @@ Set-ExecutionPolicy Bypass -Scope Process -Force; [System.Net.ServicePointManage
 /bin/bash -c "$(curl -fsSL https://php.new/install/linux/8.5)"
 ```
 
-上記のコマンドを実行した後、ターミナルセッションを再起動してください。PHP、Composer、Laravelインストーラをインストールした後に、`php.new`によりアップデートするには、ターミナルでコマンドを再実行してください。
+上記のコマンドのいずれかを実行した後、ターミナルセッションを再起動してください。`php.new`経由でPHPとComposerをインストールした後でアップデートするには、ターミナルでコマンドを再実行できます。
 
-すでにPHPとComposerがインストール済みの場合は、Composer経由でLaravelインストーラをインストールしてください。
+次に、新しいLaravelアプリケーションを作成し、アプリケーションのコマンドを実行する[Laravel CLI](https://github.com/laravel/cli)をインストールしてください:
+
+```shell tab=macOS / Linux
+curl -fsSL https://laravel.com/install.sh | sh
+```
+
+```powershell tab=Windows PowerShell
+powershell -ExecutionPolicy Bypass -c "irm https://laravel.com/install.ps1 | iex"
+```
+
+インストーラは`laravel`コマンドを`~/.laravel/bin`（Windowsでは`%USERPROFILE%\.laravel\bin`）に配置し、そのディレクトリを`PATH`に追加します。そのため、使用する前に新しいターミナルを開いてください。CLIの新しいバージョンがリリースされると、`laravel new`が通知し、アップデートを提案します。
+
+#### PATHの競合の解決
+
+[Laravel Herd](https://herd.laravel.com)と、旧来のComposerベースのLaravelインストーラも`laravel`コマンドを提供します。いずれかをインストール済みの場合は、新しいターミナルを開き、シェルが最初に見つけるバイナリを確認してください:
 
 ```shell
-composer global require laravel/installer
+laravel --version
 ```
+
+出力は`Laravel CLI`から始まるはずです。別のインストーラのバージョンが表示される場合は、`~/.laravel/bin`より前の`PATH`に別のディレクトリが表示されています。macOSとLinuxでは`which -a laravel`を、WindowsのPowerShellでは`Get-Command laravel -All`を実行することで、`PATH`上にあるすべての`laravel`バイナリを確認できます。
+
+macOSとLinuxで新しいLaravel CLIを先頭にするには、インストーラがシェルプロファイル（`~/.zshrc`や`~/.bashrc`など）に追加した`PATH`の行を、HerdまたはComposerの`PATH`エントリより下に移動してください。旧来のインストーラをComposerでインストールしていて、もう必要ない場合は、`composer global remove laravel/installer`で削除することもできます。Windowsでは、ユーザー`Path`環境変数で`%USERPROFILE%\.laravel\bin`をHerdやComposerのディレクトリより上に移動してください。その後、新しいターミナルを開き、`laravel --version`を再度実行して確認してください。
 
 > [!NOTE]
 > 全機能を備えたグラフィカルなPHPのインストールと管理については、[Laravel Herd](#installation-using-herd)をチェックしてください。
@@ -110,7 +128,7 @@ composer global require laravel/installer
 <a name="creating-an-application"></a>
 ### アプリケーションの生成
 
-PHP、Composer、Laravelインストーラをインストールし終えたら、新しいLaravelアプリケーションを作成する準備は完了です。
+PHP、Composer、Laravel CLIをインストールしたら、新しいLaravelアプリケーションを作成する準備が整います。言語の選択を求められた場合は、PHPを選択してください（プロンプトをスキップするには`--php`を渡してください）:
 
 ```shell
 laravel new example-app

@@ -312,7 +312,7 @@ valet set-ngrok-token YOUR_TOKEN_HERE
 <a name="sharing-sites-via-expose"></a>
 #### Exposeを使うサイト共有
 
-Exposeを使ってサイトを共有するには、[Exposeアカウントの作成](https://expose.dev/register)と[認証トークンによるExposeへの認証](https://expose.dev/docs/getting-started/getting-your-token)が必要です。
+Exposeを使用してサイトを共有するには、[Exposeアカウントを作成](https://expose.dev/register)し、[認証トークンでExposeに認証](https://expose.dev/docs/getting-started/authentication)する必要があります。
 
 Exposeがサポートしている追加のコマンドラインパラメータに関する情報は、[Exposeのドキュメント](https://expose.dev/docs)を参照してください。
 

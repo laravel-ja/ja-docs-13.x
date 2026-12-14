@@ -3089,7 +3089,7 @@ Password::defaults(function () {
 <a name="deriving-rules-from-json-schemas"></a>
 ## JSONスキーマからのルール導出
 
-アプリケーションがLaravelの[JSONスキーマ](/docs/{{version}}/ai-sdk#tool-input-schemas)ビルダや生のJSONスキーマ定義（[Laravel MCP](/docs/{{version}}/mcp#tool-input-schemas)におけるツール入力など）を使ってデータスキーマを記述する場合、`JsonSchema::rules`メソッドを使い、オブジェクトスキーマからLaravelのバリデーションルールを自動的に導出できます。
+アプリケーションで、Laravelの[JSONスキーマ](/docs/{{version}}/ai-sdk#tools)ビルダや生のJSONスキーマ定義（[Laravel MCP](/docs/{{version}}/mcp#tool-input-schemas)におけるツール入力など）を使用してデータスキーマを記述している場合は、`JsonSchema::rules`メソッドを使用して、オブジェクトスキーマからLaravelのバリデーションルールを自動的に導出できます:
 
 ```php
 use Illuminate\JsonSchema\JsonSchema;
