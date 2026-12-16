@@ -1,23 +1,54 @@
-#! /bin/bash
+#!/usr/bin/env bash
+#
+# 用語の禁止表記（別表記）を検査する。pre-commit から呼ばれる。
+#
+# 用語ファイルの行形式: 統一用語 : 禁止表現1, 禁止表現2, …
+#   - 空白を含む複数語の禁止表現も、語間の空白・ハイフン・コロン・スラッシュを
+#     許容して一致する（旧版は空白を除去していたため複数語が永久に一致しなかった）
+#   - 大小文字は区別しない（文頭の大文字も検出する）
+#   - コード（フェンス・インデント行・行頭<・インラインコード・リンクURL・{{…}}）は対象外
+#   - 日本語（KIND=ja）は語境界を付けずに部分一致で見る（語間空白が無いため）
+#
+# 実行: bash scripts/check-synonyms.sh（リポジトリ直下で）
 
-tmpfile=$(mktemp)
+set -uo pipefail
+cd "$(dirname "$0")/.." || exit 2
+export LC_ALL=C.UTF-8
 
-cat 日本語用語統一.txt | tr -d ' ' | gawk -f scripts/find-synonyms.awk > $tmpfile
+TERMS="日本語用語統一.txt"
+TDIR="translation-ja"
+KIND="ja"     # space（pt/es/en の語順言語）か ja
 
-# echo 以下の文字列と正規表現が含まれているか確認します。
+if [ ! -f "$TERMS" ]; then
+    echo "用語ファイルがありません: $TERMS" >&2
+    exit 2
+fi
+if [ ! -d "$TDIR" ]; then
+    echo "訳文ディレクトリがありません: $TDIR" >&2
+    exit 2
+fi
 
-# cat $tmpfile
+pattern_file="$(mktemp)"
+filtered="$(mktemp)"
+trap 'rm -f "$pattern_file" "$filtered"' EXIT
 
-if grep -n -f $tmpfile translation-ja/*.md
-then
-    echo
-    echo 類似表現が含まれています。
+gawk -v kind="$KIND" -f scripts/find-synonyms.awk "$TERMS" > "$pattern_file" || exit 2
 
-    rm $tmpfile
-
+pattern="$(cat "$pattern_file")"
+if [ -z "$pattern" ]; then
+    echo "用語の禁止表現が 0 件です。$TERMS に「統一用語 : 禁止表現」の行を追加してください。" >&2
     exit 1
 fi
 
-rm $tmpfile
+gawk -f scripts/prose-lines.awk "$TDIR"/*.md > "$filtered"
 
+if hits="$(grep -n -i -P -e "$pattern" "$filtered")"; then
+    echo "$hits"
+    echo
+    echo "禁止表記（別表記）が含まれています。$TERMS の統一用語へ直してください。"
+    exit 1
+fi
+
+rules="$(grep -v '^[[:space:]]*#' "$TERMS" | grep -c ':' || true)"
+echo "用語の禁止表記: なし（$TERMS の ${rules} ルール）"
 exit 0
