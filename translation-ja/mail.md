@@ -1028,6 +1028,9 @@ Mail::to($request->user())
     ->later(now()->plus(minutes: 10), new OrderShipped($order));
 ```
 
+> [!WARNING]
+> Amazon SQSキューサービスには、最大遅延時間は15分です。
+
 <a name="pushing-to-specific-queues"></a>
 #### 特定のキューへの投入
 

@@ -605,6 +605,16 @@ $response->userMessageId;
 $response->assistantMessageId;
 ```
 
+デフォルトでは、AI SDKは追加のAIリクエストを行うことで新しい会話ごとのタイトルを生成します。AIが生成する会話タイトルを無効にしたい場合は、アプリケーションの`config/ai.php`設定ファイルで`ai.conversations.generate_title`設定オプションを`false`に設定できます:
+
+```php
+'conversations' => [
+    'generate_title' => false,
+],
+```
+
+AIが生成する会話タイトルが無効になっている場合、代わりに最初のプロンプトを短縮したものが会話のタイトルとして使用されます。
+
 <a name="conversation-participants"></a>
 #### 会話の参加者
 
@@ -3330,7 +3340,6 @@ $response = (new SalesCoach)->prompt(
 
 ```php
 use App\Ai\Agents\SalesCoach;
-use Laravel\Ai\Prompts\AgentPrompt;
 
 // すべてのプロンプトに対して、固定のレスポンスを自動的に生成
 SalesCoach::fake();
@@ -3342,8 +3351,8 @@ SalesCoach::fake([
 ]);
 
 // 入ってきたプロンプトに基づいて、プロンプトレスポンスを動的に処理
-SalesCoach::fake(function (AgentPrompt $prompt) {
-    return 'レスポンス内容: '.$prompt->prompt;
+SalesCoach::fake(function (string $prompt) {
+    return 'Response for: '.$prompt;
 });
 ```
 

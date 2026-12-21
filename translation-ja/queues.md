@@ -3002,6 +3002,9 @@ class ProcessPodcast implements ShouldQueue
 }
 ```
 
+> [!NOTE]
+> Amazon SQSを使用する場合、ジョブのバックオフ時間は最大12時間になる可能性があります。
+
 <a name="cleaning-up-after-failed-jobs"></a>
 ### ジョブ失敗後の片付け
 
@@ -3562,6 +3565,16 @@ Bus::assertBatched(function (PendingBatch $batch) {
         fn (ProcessCsvRow $job) => $job->row === 3,
     ]);
 });
+```
+
+特定のジョブがバッチ内でディスパッチされたことだけをアサートする必要がある場合は、`assertBatchedJob`メソッドを使用できます。このメソッドは、チェーン内のジョブを含む、ディスパッチされたすべてのバッチ内のジョブを検索します。`assertDispatched`メソッドと同様に、ジョブが指定された回数だけバッチに含まれたことをアサートする整数、期待するプロパティ値の配列、またはジョブインスタンスを受け取るクロージャを渡すことができます:
+
+```php
+Bus::assertBatchedJob(ProcessCsvRow::class, 3);
+
+Bus::assertBatchedJob(ProcessCsvRow::class, ['row' => 1]);
+
+Bus::assertBatchedJob(fn (ProcessCsvRow $job) => $job->row === 2);
 ```
 
 `assertBatchCount`メソッドを使い、指定数のバッチを投入したことをアサートできます。
