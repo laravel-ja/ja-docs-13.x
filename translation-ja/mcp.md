@@ -341,7 +341,7 @@ class WeatherServer extends Server
 <a name="tool-name-title-description"></a>
 #### ツール名、タイトル、説明
 
-デフォルトで、ツールの名前とタイトルはクラス名から派生します。例えば、`CurrentWeatherTool`の名前は`current-weather`になり、タイトルは`Current Weather Tool`になります。これらの値は、`Name`属性と`Title`属性を使用してカスタマイズできます。
+デフォルトでは、ツールの名前とタイトルはクラス名から生成されます。たとえば、`CurrentWeatherTool`の名前は`current-weather-tool`、タイトルは`Current Weather Tool`になります。これらの値は、`Name`属性と`Title`属性を使用してカスタマイズできます:
 
 ```php
 use Laravel\Mcp\Server\Attributes\Name;
@@ -870,7 +870,7 @@ class WeatherServer extends Server
 <a name="prompt-name-title-and-description"></a>
 #### プロンプトの名前、タイトル、説明
 
-デフォルトで、プロンプトの名前とタイトルはクラス名から派生します。例えば、`DescribeWeatherPrompt`の名前は`describe-weather`になり、タイトルは`Describe Weather Prompt`になります。これらの値は、`Name`属性と`Title`属性を使用してカスタマイズできます。
+デフォルトでは、プロンプトの名前とタイトルはクラス名から生成されます。たとえば、`DescribeWeatherPrompt`の名前は`describe-weather-prompt`、タイトルは`Describe Weather Prompt`になります。これらの値は、`Name`属性と`Title`属性を使用してカスタマイズできます:
 
 ```php
 use Laravel\Mcp\Server\Attributes\Name;
@@ -1134,7 +1134,7 @@ class WeatherServer extends Server
 <a name="resource-name-title-and-description"></a>
 #### リソース名、タイトル、説明
 
-リソースの名前とタイトルはデフォルトで、クラス名から派生します。例えば、`WeatherGuidelinesResource`の名前は`weather-guidelines`になり、タイトルは`Weather Guidelines Resource`になります。これらの値は、`Name`属性と`Title`属性を使用してカスタマイズできます。
+デフォルトでは、リソースの名前とタイトルはクラス名から生成されます。たとえば、`WeatherGuidelinesResource`の名前は`weather-guidelines-resource`、タイトルは`Weather Guidelines Resource`になります。これらの値は、`Name`属性と`Title`属性を使用してカスタマイズできます:
 
 ```php
 use Laravel\Mcp\Server\Attributes\Name;
@@ -1271,7 +1271,7 @@ class UserProfileResource extends Resource implements HasUriTemplate
 
 各リソースは一意のURIで識別され、AIクライアントがリソースの形式を理解するのに役立つMIMEタイプが関連付けられています。
 
-デフォルトでは、リソースのURIはリソース名に基づいて生成されるため、`WeatherGuidelinesResource`のURIは`weather://resources/weather-guidelines`になります。デフォルトのMIMEタイプは`text/plain`です。
+デフォルトでは、リソースのURIはリソース名に基づいて生成されるため、`WeatherGuidelinesResource`のURIは`file://resources/weather-guidelines-resource`になります。デフォルトのMIMEタイプは`text/plain`です。
 
 これらの値は、`Uri`属性と`MimeType`属性を使用してカスタマイズできます。
 
@@ -2524,7 +2524,7 @@ $response->assertErrorCode(-32021, [
 `assertName()`、`assertTitle()`、`assertDescription()`メソッドを使用すると、レスポンスに特定のメタデータが含まれていることをアサートできます：
 
 ```php
-$response->assertName('current-weather');
+$response->assertName('current-weather-tool');
 $response->assertTitle('Current Weather Tool');
 $response->assertDescription('Fetches the current weather forecast for a specified location.');
 ```

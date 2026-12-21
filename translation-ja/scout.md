@@ -118,6 +118,21 @@ Scout::removeFromSearchUsing(RemoveFromSearchUniquely::class);
 
 これらのジョブは、Laravel [ユニークジョブクラス](/docs/{{version}}/queues#unique-jobs を使用して、一致するジョブがすでにキューに存在している間、同じ検索可能モデルレコードに対して重複したインデックス作成操作をキューへディスパッチするのを回避します。
 
+<a name="job-attempts-and-backoff"></a>
+#### ジョブの試行回数とバックオフ
+
+検索エンジンが一時的に利用できなくなったり応答が遅くなったりすると、Scoutのインデックス作成ジョブが失敗することがあります。検索エンジンが回復する時間を確保するため、`config/scout.php`設定ファイルに`jobs`オプションを追加して、`MakeSearchable`および`RemoveFromSearch`ジョブの[最大試行回数](/docs/{{version}}/queues#max-attempts)、[バックオフ](/docs/{{version}}/queues#dealing-with-failed-jobs)、[最大例外数](/docs/{{version}}/queues#max-exceptions)を設定できます:
+
+```php
+'jobs' => [
+    'tries' => 3,
+    'backoff' => [1, 5, 10],
+    'max_exceptions' => 2,
+],
+```
+
+`Scout::makeSearchableUsing`または`Scout::removeFromSearchUsing`メソッドを使用してカスタムジョブクラスを登録している場合、それらのクラスで定義された`tries`、`backoff`、`maxExceptions`の値がこれらのオプションより優先されます。
+
 <a name="driver-prerequisites"></a>
 ## ドライバ動作要件
 
@@ -231,6 +246,47 @@ class Post extends Model
 }
 ```
 
+あるいは、`SearchUsing`属性を使用してモデルの検索可能フィールドを列挙することもできます。Scoutはこれらのフィールドからモデルの検索可能配列を構築するため、`toSearchableArray`メソッドを定義する必要はありません。関連モデルの属性はドット記法で、JSONカラム内の値は`->`オペレータで含めることができます:
+
+```php
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Model;
+use Laravel\Scout\Attributes\SearchUsing;
+use Laravel\Scout\Searchable;
+
+#[SearchUsing(['title', 'body', 'meta->subtitle', 'author.name', 'tags.name'])]
+class Post extends Model
+{
+    use Searchable;
+}
+```
+
+このモデルの検索可能配列には、投稿の`title`と`body`、`meta`JSONカラム内の`subtitle`、投稿者の名前、タグ名のリストが含まれます。Scoutはモデルがインデックス化される前に`author`と`tags`リレーションをイーガーロードします。[データベースエンジン](#database-engine)を使用する場合、関連フィールドは関連モデルのテーブルに対する"where exists"クエリを使用して検索されます。
+
+`SearchUsing`属性は継承されるため、`Post`を継承するモデルも同じフィールドを使用して検索されます。
+
+関連フィールドとJSONフィールドはネストされたオブジェクトとしてインデックス化されるため、上記の検索可能配列には`name`キーを持つ`author`オブジェクトが含まれます。代わりにフィールドをネストしない名前でインデックス化したい場合は、文字列キーを使用してエイリアスを付与します:
+
+```php
+#[SearchUsing(['title', 'body', 'subtitle' => 'meta->subtitle', 'author' => 'author.name', 'tags' => 'tags.name'])]
+class Post extends Model
+{
+    use Searchable;
+}
+```
+
+エイリアスが付与されたフィールドはそのエイリアス名でインデックス化されるため、このモデルの検索可能配列には`subtitle`、`author`、`tags`キーが含まれます。エイリアスはすべてのエンジンで[where句](#where-clauses)に使用でき、`SearchUsingPrefix`属性など、フィールドのパスを指定できる箇所でも使用できます。データベースエンジンまたはコレクションエンジンを使用する場合、Scoutはエイリアスに対するwhere句を、関連モデルまたはJSONカラムに対するクエリに変換します:
+
+```php
+$posts = Post::search('Laravel')->where('author', 'Taylor Otwell')->get();
+```
+
+> [!NOTE]
+> サードパーティエンジンはモデルの検索可能配列内のフィールドでのみフィルタできるため、フィルタに使用するフィールドはすべて`SearchUsing`属性に列挙する必要があります。
+
 <a name="configuring-search-engines-per-model"></a>
 #### モデルエンジンの設定
 
@@ -325,6 +381,24 @@ public function toSearchableArray(): array
     ];
 }
 ```
+
+これらの属性は、[SearchUsing](#configuring-searchable-data)属性と同様にモデルクラスにも割り当てることができます。`toSearchableArray`メソッドに同じ属性が割り当てられている場合、メソッドの属性が優先されます:
+
+```php
+use Laravel\Scout\Attributes\SearchUsing;
+use Laravel\Scout\Attributes\SearchUsingFullText;
+use Laravel\Scout\Attributes\SearchUsingPrefix;
+
+#[SearchUsing(['id', 'name', 'email', 'bio', 'company.name'])]
+#[SearchUsingPrefix(['id', 'email', 'company.name'])]
+#[SearchUsingFullText(['bio'])]
+class User extends Model
+{
+    use Searchable;
+}
+```
+
+`company.name`のような関連フィールドを検索する場合、Scoutは関連モデルの検索戦略を使用します。たとえば、`Company`モデルが`name`カラムに`SearchUsingFullText`属性を割り当てている場合、`company.name`フィールドはフルテキストインデックスを使用して検索されます。関連フィールドに`SearchUsingPrefix`属性を直接割り当てることもできます。
 
 > [!WARNING]
 > カラムがフルテキストクエリ制約を使用するように指定する前に、そのカラムに[フルテキストインデックス](/docs/{{version}}/migrations#available-index-types)を確実に割り当ててください。

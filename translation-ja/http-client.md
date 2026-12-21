@@ -284,9 +284,10 @@ $response = Http::retry(3, function (int $attempt, Exception $exception) {
 $response = Http::retry([100, 200])->post(/* ... */);
 ```
 
-必要であれば、`retry`メソッドに第３引数を渡せます。第３引数には、実際に再試行を行うかどうかを決定するCallableを指定します。例えば、最初のリクエストで`ConnectionException`が発生した場合にのみ、リクエストを再試行したいとしましょう。
+必要に応じて、`retry`メソッドに第３引数を渡すことができます。第３引数は、実際に再試行するかどうかを判定するコールバックである必要があります。たとえば、最初のリクエストで`ConnectionException`が発生した場合にのみ、リクエストを再試行したい場合があります。
 
 ```php
+use Illuminate\Http\Client\ConnectionException;
 use Illuminate\Http\Client\PendingRequest;
 use Throwable;
 

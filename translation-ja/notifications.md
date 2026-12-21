@@ -210,6 +210,9 @@ public function withDelay(object $notifiable): array
 }
 ```
 
+> [!WARNING]
+> Amazon SQS キューサービスの最大遅延時間は 15 分です。
+
 <a name="customizing-the-notification-queue-connection"></a>
 #### 通知キュー接続のカスタマイズ
 
