@@ -145,7 +145,7 @@ php artisan vendor:publish --tag=pulse-dashboard
 <a name="dashboard-resolving-users"></a>
 ### ユーザーの解決
 
-アプリケーション使用状況カードなど、ユーザーに関する情報を表示するカードの場合、PulseはユーザーのIDのみ記録します。ダッシュボードをレンダする際、Pulseはデフォルトの`Authenticatable`モデルから、`name`フィールドと`email`フィールドを解決し、Gravatarウェブサービスを使用してアバターを表示します。
+アプリケーション使用状況カードなど、ユーザーに関する情報を表示するカードの場合、PulseはユーザーのIDのみ記録します。ダッシュボードをレンダする際、Pulseはデフォルトの`Authenticatable`モデルから、`name`フィールドと`email`フィールドを解決し、GravatarWebサービスを使用してアバターを表示します。
 
 アプリケーションの`App\Providers\AppServiceProvider`クラス内の、`Pulse::user`メソッドを呼び出せば、フィールドとアバターをカスタマイズできます。
 

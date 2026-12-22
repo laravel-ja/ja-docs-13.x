@@ -46,7 +46,7 @@ Route::get('/greeting', function () {
 <a name="the-default-route-files"></a>
 ### デフォルトルートファイル
 
-すべてのLaravelルートは、`routes`ディレクトリにあるルートファイルで定義されます。これらのファイルは、アプリケーションの`bootstrap/app.php`ファイルで指定されている設定を使い、Laravelが自動的にロードします。`routes/web.php`ファイルはウェブインターフェイス用のルートを定義します。これらのルートは、セッション状態やCSRF保護などの機能を提供している`web`[ミドルウェアグループ](/docs/{{version}}/middleware#laravels-default-middleware-groups)を指定してあります。
+すべてのLaravelルートは、`routes`ディレクトリにあるルートファイルで定義されます。これらのファイルは、アプリケーションの`bootstrap/app.php`ファイルで指定されている設定を使い、Laravelが自動的にロードします。`routes/web.php`ファイルはWebインターフェイス用のルートを定義します。これらのルートは、セッション状態やCSRF保護などの機能を提供している`web`[ミドルウェアグループ](/docs/{{version}}/middleware#laravels-default-middleware-groups)を指定してあります。
 
 ほとんどのアプリケーションでは、`routes/web.php`ファイルでルートを定義することから始めます。`routes/web.php`で定義したルートは、ブラウザでその定義したルートのURLを入力することでアクセスできます。たとえば、ブラウザで`http：//example.com/user`に移動すると、次のルートにアクセスできます。
 

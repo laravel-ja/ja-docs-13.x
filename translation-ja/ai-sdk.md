@@ -1550,7 +1550,7 @@ Web検索ツールを設定して、検索数を制限したり、結果を特�
 ```
 
 > [!NOTE]
-> Groqは、GPT-OSSモデルでのみウェブ検索をサポートしており、`max`、`allow`、`location`メソッドを無視します。
+> Groqは、GPT-OSSモデルでのみWeb検索をサポートしており、`max`、`allow`、`location`メソッドを無視します。
 
 <a name="web-fetch"></a>
 #### Webフェッチ

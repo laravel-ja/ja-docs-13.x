@@ -237,7 +237,7 @@ pecl install uv
 <a name="web-server"></a>
 ### Webサーバ
 
-ほとんどの場合、Reverbはサーバ上のウェブに関係ないポートで実行します。そのため、Reverbへのトラフィックをルーティングするために、リバースプロキシを設定する必要があります。Reverbがホスト`0.0.0.0`と、ポート`8080`で動作していて、サーバがNginxウェブサーバと仮定する場合、以下のNginxサイト設定を使用し、リバースプロキシをReverbサーバへ定義できます。
+ほとんどの場合、Reverbはサーバ上のWebに関係ないポートで実行します。そのため、Reverbへのトラフィックをルーティングするために、リバースプロキシを設定する必要があります。Reverbがホスト`0.0.0.0`と、ポート`8080`で動作していて、サーバがNginxWebサーバと仮定する場合、以下のNginxサイト設定を使用し、リバースプロキシをReverbサーバへ定義できます。
 
 ```nginx
 server {
@@ -261,9 +261,9 @@ server {
 ```
 
 > [!WARNING]
-> Reverbは`/app`でWebSocket接続をリッスンし、`/apps`でAPIリクエストを処理します。Reverbリクエストを処理するウェブサーバで確実に、これら両方のURIを処理してください。サーバの管理に[Laravel Forge](https://forge.laravel.com)を使用している場合、Reverbサーバはデフォルトで正しく設定されます。
+> Reverbは`/app`でWebSocket接続をリッスンし、`/apps`でAPIリクエストを処理します。Reverbリクエストを処理するWebサーバで確実に、これら両方のURIを処理してください。サーバの管理に[Laravel Forge](https://forge.laravel.com)を使用している場合、Reverbサーバはデフォルトで正しく設定されます。
 
-通常、Webサーバはサーバの過負荷を防ぐため、許可する接続数を制限するように設定します。Nginxウェブサーバで許可する接続数を１０，０００へ増やすには、`nginx.conf`ファイルの`worker_rlimit_nofile`と`worker_connections`の値を更新する必要があります。
+通常、Webサーバはサーバの過負荷を防ぐため、許可する接続数を制限するように設定します。NginxWebサーバで許可する接続数を１０，０００へ増やすには、`nginx.conf`ファイルの`worker_rlimit_nofile`と`worker_connections`の値を更新する必要があります。
 
 ```nginx
 user forge;

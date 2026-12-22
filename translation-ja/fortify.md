@@ -228,7 +228,7 @@ IPアドレスだけによる制限など、アプリケーションによって
 この設定オプションは、アプリケーションの`config/fortify.php`設定ファイルで利用できます。
 
 > [!NOTE]
-> 絞り込み、[２要素認証](/docs/{{version}}/fortify#two-factor-authentication)、外部のウェブ・アプリケーション・ファイアウォール(WAF)を混合して利用することは、アプリケーションの正規ユーザーのための最も強固な防御の提供となるでしょう。
+> 絞り込み、[２要素認証](/docs/{{version}}/fortify#two-factor-authentication)、外部のWeb・アプリケーション・ファイアウォール(WAF)を混合して利用することは、アプリケーションの正規ユーザーのための最も強固な防御の提供となるでしょう。
 
 <a name="customizing-authentication-redirects"></a>
 ### リダイレクトのカスタマイズ

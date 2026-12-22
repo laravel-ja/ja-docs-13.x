@@ -224,7 +224,7 @@ Gate::define('edit-settings', function (User $user) {
 });
 ```
 
-`404`レスポンスによるリソースの隠蔽はウェブアプリケーションでは常套手段なため、使いやすいように`denyAsNotFound`メソッドを提供しています。
+`404`レスポンスによるリソースの隠蔽はWebアプリケーションでは常套手段なため、使いやすいように`denyAsNotFound`メソッドを提供しています。
 
 ```php
 use App\Models\User;
@@ -462,7 +462,7 @@ public function update(User $user, Post $post): Response
 }
 ```
 
-`404`レスポンスによるリソースの隠蔽はウェブアプリケーションでは常套手段なため、使いやすいように`denyAsNotFound`メソッドを提供しています。
+`404`レスポンスによるリソースの隠蔽はWebアプリケーションでは常套手段なため、使いやすいように`denyAsNotFound`メソッドを提供しています。
 
 ```php
 use App\Models\Post;

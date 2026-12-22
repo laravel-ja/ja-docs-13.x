@@ -113,7 +113,7 @@ Cashierのマイグレーションは、`users`テーブルにいくつかのカ
 php artisan vendor:publish --tag="cashier-config"
 ```
 
-最後に、CashierがすべてのStripeイベントを適切に処理できるように、[Cashierのウェブフック処理を設定](#handling-stripe-webhooks)するのを忘れないでください。
+最後に、CashierがすべてのStripeイベントを適切に処理できるように、[CashierのWebフック処理を設定](#handling-stripe-webhooks)するのを忘れないでください。
 
 > [!WARNING]
 > Stripeは、Stripe識別子の格納に使用するカラムでは、大文字と小文字を区別することを推奨しています。したがって、MySQLを使用する場合は、`stripe_id`列の列照合順序を確実に`utf8_bin`へ設定する必要があります。これに関する詳細は、[Stripeドキュメント](https://stripe.com/docs/upgrades#what-c​​hanges-does-stripe-consider-to-be-backwards-compatible)にあります。

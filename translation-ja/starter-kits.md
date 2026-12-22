@@ -59,7 +59,7 @@ npm install && npm run build
 composer run dev
 ```
 
-Laravel開発サーバを起動すると、ウェブブラウザで[http://localhost:8000](http://localhost:8000)からアプリケーションへアクセスできるようになります。
+Laravel開発サーバを起動すると、Webブラウザで[http://localhost:8000](http://localhost:8000)からアプリケーションへアクセスできるようになります。
 
 <a name="available-starter-kits"></a>
 ## 利用可能なスターターキット

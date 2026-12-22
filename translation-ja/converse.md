@@ -3,7 +3,7 @@
 - [イントロダクション](#introduction)
 - [インストール](#installation)
 - [設定](#configuration)
-    - [ウェブフック](#webhooks)
+    - [Webフック](#webhooks)
     - [キュー](#queues)
     - [レート制限](#rate-limits)
     - [データベース、キャッシュ、ストレージ](#database-and-cache)
@@ -43,9 +43,9 @@
     - [リンクボタン](#link-buttons)
     - [プラットフォームの生ペイロード](#raw-platform-payloads)
 - [添付ファイル](#attachments)
-- [ウェブチャット](#web-chat)
+- [Webチャット](#web-chat)
     - [チャットの描画](#rendering-the-chat)
-    - [ウェブターンの実行](#running-web-turns)
+    - [Webターンの実行](#running-web-turns)
     - [メッセージのペジネーション](#paginating-messages)
     - [新しいスレッドの開始](#starting-new-threads)
     - [ブラウザからのメッセージ送信](#sending-messages-from-the-browser)
@@ -53,18 +53,18 @@
     - [ブラウザでのツールの承認](#approving-tools-in-the-browser)
     - [チャットへのリアクション](#reacting-to-the-chat)
     - [エラーの処理](#handling-errors)
-    - [ウェブユーザーの識別](#identifying-web-users)
+    - [Webユーザーの識別](#identifying-web-users)
     - [ゲストの許可](#allowing-guests)
     - [独自のチャットの構築](#building-your-own-chat)
 - [カスタムドライバ](#custom-drivers)
 - [スレッドのプルーニング](#pruning-threads)
 - [テスト](#testing)
-    - [ウェブチャットのテスト](#testing-web-chats)
+    - [Webチャットのテスト](#testing-web-chats)
 
 <a name="introduction"></a>
 ## イントロダクション
 
-[Laravel Converse](https://github.com/laravel/converse)は、Slack、Telegram、GitHub、Microsoft Teams、およびアプリケーション独自のウェブページを介して通信するチャットボットを構築するための統一APIを提供します。ボットは一度だけ記述すればよく、各プラットフォームのウェブフック、スレッド、メッセージ形式はConverseが処理します。
+[Laravel Converse](https://github.com/laravel/converse)は、Slack、Telegram、GitHub、Microsoft Teams、およびアプリケーション独自のWebページを介して通信するチャットボットを構築するための統一APIを提供します。ボットは一度だけ記述すればよく、各プラットフォームのWebフック、スレッド、メッセージ形式はConverseが処理します。
 
 たとえば、チームのSlackチャネルで質問に答え、新しいGitHub issueに返信し、アプリケーションのヘルプページで顧客とチャットするサポートボットを構築できます。Converseは[Laravel AI SDK](/docs/{{version}}/ai-sdk)とも連携するため、AIエージェントがボットのメッセージに答え、その一方でConverseが会話メモリ、入力中インジケーター、[ツール](#agent-tools)、[ツールの承認](#tool-approvals)を管理します。
 
@@ -87,14 +87,14 @@ php artisan converse:install
 
 このコマンドは、`config/converse.php`、`routes/bot.php`、ConverseおよびAI SDKのマイグレーションを公開します。また、`app/Ai/Agents`に`Assistant`エージェントを生成し、`assistant`ボットとして登録し、データベースマイグレーションの実行を提案します。
 
-インストール中に、コマンドはウェブチャットを構築する予定かどうかを尋ねます。「はい」と答えると、`assistant`ボットが`web`コネクションに登録され、VueまたはReactを使用するInertiaアプリケーションでは、[ウェブチャットガイド](#web-chat)で説明されているチャットページがスカフォールドされます。「いいえ」と答えると、`assistant`はプラットフォームコネクションなしの状態になります（`routes/bot.php`に追加するまで）。このプロンプトは`--without-web`を渡すことでスキップできます。
+インストール中に、コマンドはWebチャットを構築する予定かどうかを尋ねます。「はい」と答えると、`assistant`ボットが`web`コネクションに登録され、VueまたはReactを使用するInertiaアプリケーションでは、[Webチャットガイド](#web-chat)で説明されているチャットページがスカフォールドされます。「いいえ」と答えると、`assistant`はプラットフォームコネクションなしの状態になります（`routes/bot.php`に追加するまで）。このプロンプトは`--without-web`を渡すことでスキップできます。
 
 `Assistant`エージェントはAI SDKのデフォルトプロバイダを使用します。そのため、`OPENAI_API_KEY`などのプロバイダの認証情報を`.env`に追加してください。別のプロバイダを設定するには、[AI SDK設定ガイド](/docs/{{version}}/ai-sdk#configuration)をご確認ください。
 
 Converseをインストールしたら、`php artisan converse:chat assistant`でターミナルから直接`assistant`ボットをテストできます。ターミナルチャットのオプションについて詳しくは、[ターミナルでのチャット](#chatting-from-the-terminal)をご確認ください。
 
 > [!WARNING]
-> Converseはチャットプラットフォームやウェブチャットからのメッセージをキューで処理します。そのため、ボットが返信するのは[キューワーカ](/docs/{{version}}/queues#running-the-queue-worker)が実行されている間だけです。
+> ConverseはチャットプラットフォームやWebチャットからのメッセージをキューで処理します。そのため、ボットが返信するのは[キューワーカ](/docs/{{version}}/queues#running-the-queue-worker)が実行されている間だけです。
 
 <a name="configuration"></a>
 ## 設定
@@ -137,20 +137,20 @@ Converseは設定を`config/converse.php`に保持します。その`connections
 ],
 ```
 
-各コネクションは1つのアカウントを表すため、同じドライバを使って複数のコネクションを定義できます。たとえば、別々のSlackワークスペース用に2つのSlackコネクションを用意するなどです。`web`コネクションのオプションについて詳しくは、[ウェブターンの実行](#running-web-turns)をご確認ください。
+各コネクションは1つのアカウントを表すため、同じドライバを使って複数のコネクションを定義できます。たとえば、別々のSlackワークスペース用に2つのSlackコネクションを用意するなどです。`web`コネクションのオプションについて詳しくは、[Webターンの実行](#running-web-turns)をご確認ください。
 
 <a name="webhooks"></a>
-### ウェブフック
+### Webフック
 
-各ボットは、そのコネクションのウェブフックを次のURLで受け取ります：
+各ボットは、そのコネクションのWebフックを次のURLで受け取ります：
 
 ```text
 {APP_URL}/converse/{bot}/{connection}
 ```
 
-たとえば、`support`という名前のボットはSlackのウェブフックを`/converse/support/slack`で受け取ります。Converseは受信したすべてのウェブフックを即座に検証して応答し、その後イベントをキューで処理します。
+たとえば、`support`という名前のボットはSlackのWebフックを`/converse/support/slack`で受け取ります。Converseは受信したすべてのWebフックを即座に検証して応答し、その後イベントをキューで処理します。
 
-ボットがウェブフックを受け付けるのは、`routes/bot.php`で[そのボットに登録されている](#defining-bots)コネクションに対してのみです。Converseは、登録されていないコネクションに送信されたウェブフックに対して（プラットフォームの検証リクエストも含め）`404`ステータスコードを返します。プラットフォームを設定する前に、そのコネクションにボットを登録してください。
+ボットがWebフックを受け付けるのは、`routes/bot.php`で[そのボットに登録されている](#defining-bots)コネクションに対してのみです。Converseは、登録されていないコネクションに送信されたWebフックに対して（プラットフォームの検証リクエストも含め）`404`ステータスコードを返します。プラットフォームを設定する前に、そのコネクションにボットを登録してください。
 
 <a name="queues"></a>
 ### キュー
@@ -168,7 +168,7 @@ CONVERSE_QUEUE_NAME=converse
 CONVERSE_TURN_TIMEOUT=180
 ```
 
-このタイムアウトはウェブチャットのターンにも適用されます。[ウェブターンの実行](#running-web-turns)で説明しています。
+このタイムアウトはWebチャットのターンにも適用されます。[Webターンの実行](#running-web-turns)で説明しています。
 
 <a name="rate-limits"></a>
 ### レート制限
@@ -208,14 +208,14 @@ CONVERSE_DB_CONNECTION=pgsql
 CONVERSE_CACHE_STORE=redis
 ```
 
-Converseは[ユーザーが送信したファイル](#attachments)をアプリケーションのデフォルトファイルシステムディスクに保存します。キューワーカがメッセージ処理中に各ファイルを保存し、ウェブサーバが後でそれをブラウザに提供する可能性があるため、両プロセスは同じディスクに到達できなければなりません。キューワーカがウェブサーバとは別のサーバで実行される場合（[Laravel Cloud](https://cloud.laravel.com)のような環境）は、添付ファイルをS3バケットなどのオブジェクトストレージに保存してください。
+Converseは[ユーザーが送信したファイル](#attachments)をアプリケーションのデフォルトファイルシステムディスクに保存します。キューワーカがメッセージ処理中に各ファイルを保存し、Webサーバが後でそれをブラウザに提供する可能性があるため、両プロセスは同じディスクに到達できなければなりません。キューワーカがWebサーバとは別のサーバで実行される場合（[Laravel Cloud](https://cloud.laravel.com)のような環境）は、添付ファイルをS3バケットなどのオブジェクトストレージに保存してください。
 
 <a name="platforms"></a>
 ## プラットフォーム
 
-ConverseにはSlack、Telegram、GitHub、Microsoft Teams用のドライバが同梱されています。各プラットフォームにはそれぞれの認証情報が必要で、ウェブフックは（[Laravel Cloud](https://cloud.laravel.com)のドメインや、[Laravel Herd](https://herd.laravel.com)、[Expose](https://expose.dev)、[Ngrok](https://ngrok.com/)からのトンネルなど）公開HTTPS URLに送信されます。
+ConverseにはSlack、Telegram、GitHub、Microsoft Teams用のドライバが同梱されています。各プラットフォームにはそれぞれの認証情報が必要で、Webフックは（[Laravel Cloud](https://cloud.laravel.com)のドメインや、[Laravel Herd](https://herd.laravel.com)、[Expose](https://expose.dev)、[Ngrok](https://ngrok.com/)からのトンネルなど）公開HTTPS URLに送信されます。
 
-`converse:setup` Artisanコマンドを実行すると、プラットフォームに接続し、その認証情報をローカルの`.env`ファイルに書き込むことができます。ウェブフックURLがデプロイ済み環境を指す場合は、それらの変数を本番環境にもコピーしてください。URLが変わるたびに`converse:setup`を再実行でき、複数のボットがコネクションを共有する場合は`--bot`を渡せます。
+`converse:setup` Artisanコマンドを実行すると、プラットフォームに接続し、その認証情報をローカルの`.env`ファイルに書き込むことができます。WebフックURLがデプロイ済み環境を指す場合は、それらの変数を本番環境にもコピーしてください。URLが変わるたびに`converse:setup`を再実行でき、複数のボットがコネクションを共有する場合は`--bot`を渡せます。
 
 <a name="slack"></a>
 ### Slack
@@ -226,14 +226,14 @@ Slackボットを接続する最も速い方法は`converse:setup`です。ま�
 php artisan converse:setup slack
 ```
 
-このコマンドは、[api.slack.com/apps](https://api.slack.com/apps)の**Your App Configuration Tokens**で生成できるアプリ設定トークンを使ってSlack Appを作成します。Converseはそのトークンを保存しません。アプリをインストールしてボットトークンを貼り付けると、コマンドは`SLACK_BOT_TOKEN`と`SLACK_WEBHOOK_SECRET`を`.env`に書き込み、アプリの送信先をウェブフックURLに設定します。Slackはこれを直ちに検証します。
+このコマンドは、[api.slack.com/apps](https://api.slack.com/apps)の**Your App Configuration Tokens**で生成できるアプリ設定トークンを使ってSlack Appを作成します。Converseはそのトークンを保存しません。アプリをインストールしてボットトークンを貼り付けると、コマンドは`SLACK_BOT_TOKEN`と`SLACK_WEBHOOK_SECRET`を`.env`に書き込み、アプリの送信先をWebフックURLに設定します。Slackはこれを直ちに検証します。
 
 <a name="configuring-slack-manually"></a>
 #### Slackを手作業で設定する
 
 Slack Appを自作する場合は、アプリケーションが公開HTTPS URLから到達可能で、ボットがまず[`slack`コネクションに登録](#webhooks)されていることを確認してください。Slackはアプリ作成直後に検証リクエストを送信するためです。ローカル開発中は、[Cloudflare Tunnel](https://developers.cloudflare.com/tunnel/)、[Expose](https://expose.dev)、[Ngrok](https://ngrok.com/)などのトンネルでアプリケーションを公開してください。
 
-[api.slack.com/apps](https://api.slack.com/apps)を開き、**Create New App**をクリックし、**From a manifest**を選んでワークスペースを選択してください。以下のマニフェストを貼り付け、`support`をボット名に、各URLをボットの[ウェブフックURL](#webhooks)に置き換えてください：
+[api.slack.com/apps](https://api.slack.com/apps)を開き、**Create New App**をクリックし、**From a manifest**を選んでワークスペースを選択してください。以下のマニフェストを貼り付け、`support`をボット名に、各URLをボットの[WebフックURL](#webhooks)に置き換えてください：
 
 ```json
 {
@@ -337,12 +337,12 @@ Telegramボットを接続する最も速い方法は`converse:setup`です。�
 php artisan converse:setup telegram
 ```
 
-このコマンドは[@BotFather](https://t.me/botfather)でのボット作成を案内し、`TELEGRAM_BOT_TOKEN`、`TELEGRAM_BOT_USERNAME`、`TELEGRAM_WEBHOOK_SECRET`を`.env`に書き込み、ボットのウェブフックURLをTelegramに登録します。
+このコマンドは[@BotFather](https://t.me/botfather)でのボット作成を案内し、`TELEGRAM_BOT_TOKEN`、`TELEGRAM_BOT_USERNAME`、`TELEGRAM_WEBHOOK_SECRET`を`.env`に書き込み、ボットのWebフックURLをTelegramに登録します。
 
 <a name="configuring-telegram-manually"></a>
 #### Telegramを手作業で設定する
 
-ボットを自分で設定する場合は、[@BotFather](https://t.me/botfather)に`/newbot`を送信してください。ボットのトークン、`@`を除いたユーザー名、ランダムなウェブフックシークレットを`.env`に追加してください。Telegramではシークレットに文字、数字、アンダースコア、ハイフンを使用できます：
+ボットを自分で設定する場合は、[@BotFather](https://t.me/botfather)に`/newbot`を送信してください。ボットのトークン、`@`を除いたユーザー名、ランダムなWebフックシークレットを`.env`に追加してください。Telegramではシークレットに文字、数字、アンダースコア、ハイフンを使用できます：
 
 ```ini
 TELEGRAM_BOT_TOKEN=123456789:your-bot-token
@@ -350,7 +350,7 @@ TELEGRAM_BOT_USERNAME=support_bot
 TELEGRAM_WEBHOOK_SECRET=your-random-secret
 ```
 
-次に、ボットトークン、ウェブフックURL、シークレットを置き換えて、ボットのウェブフックURLとシークレットをTelegramに登録してください：
+次に、ボットトークン、WebフックURL、シークレットを置き換えて、ボットのWebフックURLとシークレットをTelegramに登録してください：
 
 ```shell
 curl -X POST "https://api.telegram.org/bot<your-bot-token>/setWebhook" \
@@ -374,7 +374,7 @@ GitHubボットを接続する最も速い方法は`converse:setup`です。ま�
 php artisan converse:setup github
 ```
 
-このコマンドは、ボットに必要な権限、イベント、ウェブフックURLが事前入力されたGitHubページを開きます。GitHubで確認すると、コマンドは`GITHUB_APP_ID`、`GITHUB_PRIVATE_KEY`、`GITHUB_WEBHOOK_SECRET`、`GITHUB_CLIENT_ID`、`GITHUB_CLIENT_SECRET`を`.env`に書き込み、アプリをインストールするためのリンクを表示します。
+このコマンドは、ボットに必要な権限、イベント、WebフックURLが事前入力されたGitHubページを開きます。GitHubで確認すると、コマンドは`GITHUB_APP_ID`、`GITHUB_PRIVATE_KEY`、`GITHUB_WEBHOOK_SECRET`、`GITHUB_CLIENT_ID`、`GITHUB_CLIENT_SECRET`を`.env`に書き込み、アプリをインストールするためのリンクを表示します。
 
 <a name="configuring-github-manually"></a>
 #### GitHubを手作業で設定する
@@ -383,15 +383,15 @@ GitHub Appを自作する場合は、ユーザーまたは組織の**Settings > 
 
 <div class="content-list" markdown="1">
 
-- **Webhook URL**：ボットの[ウェブフックURL](#webhooks)（例：`https://example.com/converse/support/github`）。
-- **Webhook secret**：Converseが各ウェブフックを検証するために使用するランダムな文字列。
+- **Webhook URL**：ボットの[WebフックURL](#webhooks)（例：`https://example.com/converse/support/github`）。
+- **Webhook secret**：Converseが各Webフックを検証するために使用するランダムな文字列。
 - **Repository permissions**：**Issues**と**Pull requests**は「Read and write」、**Metadata**は「Read-only」。
 - **Subscribe to events**：**Issues**、**Issue comment**、**Pull request**、**Pull request review comment**。
 - **Where can this GitHub App be installed?**：自分のアカウント以外にも提供する場合は「Any account」。
 
 </div>
 
-アプリを作成したら、その「App ID」をコピーし、**Generate a private key**をクリックしてください。ボットが対象とするリポジトリにアプリをインストールし、App ID、秘密鍵、ウェブフックシークレットを`.env`に追加してください。キーは複数行にわたせるよう、二重引用符で囲むか、キーファイルを指す`file://` URLを渡してください：
+アプリを作成したら、その「App ID」をコピーし、**Generate a private key**をクリックしてください。ボットが対象とするリポジトリにアプリをインストールし、App ID、秘密鍵、Webフックシークレットを`.env`に追加してください。キーは複数行にわたせるよう、二重引用符で囲むか、キーファイルを指す`file://` URLを渡してください：
 
 ```ini
 GITHUB_APP_ID=123456
@@ -438,12 +438,12 @@ Teamsボットを接続する最も速い方法は`converse:setup`です。ま�
 php artisan converse:setup teams
 ```
 
-カスタムTeamsアプリをアップロードできるMicrosoft 365アカウントが必要です。このコマンドはボットのメッセージングエンドポイントを設定できないため、ウェブフックURLを表示し、[Teams Developer Portal](https://dev.teams.microsoft.com/bots)でのボット作成を案内します。ボットID、クライアントシークレット、テナントIDを貼り付けると、コマンドはMicrosoft Entraでそれらを確認し、`TEAMS_CLIENT_ID`、`TEAMS_CLIENT_SECRET`、`TEAMS_TENANT_ID`を`.env`に書き込みます。
+カスタムTeamsアプリをアップロードできるMicrosoft 365アカウントが必要です。このコマンドはボットのメッセージングエンドポイントを設定できないため、WebフックURLを表示し、[Teams Developer Portal](https://dev.teams.microsoft.com/bots)でのボット作成を案内します。ボットID、クライアントシークレット、テナントIDを貼り付けると、コマンドはMicrosoft Entraでそれらを確認し、`TEAMS_CLIENT_ID`、`TEAMS_CLIENT_SECRET`、`TEAMS_TENANT_ID`を`.env`に書き込みます。
 
 <a name="configuring-microsoft-teams-manually"></a>
 #### Microsoft Teamsを手作業で設定する
 
-ボットを自分で設定する場合は、[Teams Developer Portal](https://dev.teams.microsoft.com/bots)の**Tools > Bot management**を開いて新しいボットを作成してください。**Configure**で**HTTPS endpoint**を選択し、ボットの[ウェブフックURL](#webhooks)（例：`https://example.com/converse/support/teams`）を入力してください。**Client secrets**でシークレットを追加し、その値をコピーしてください。その後、ボットID、シークレット、Microsoft EntraテナントIDを`.env`に追加してください：
+ボットを自分で設定する場合は、[Teams Developer Portal](https://dev.teams.microsoft.com/bots)の**Tools > Bot management**を開いて新しいボットを作成してください。**Configure**で**HTTPS endpoint**を選択し、ボットの[WebフックURL](#webhooks)（例：`https://example.com/converse/support/teams`）を入力してください。**Client secrets**でシークレットを追加し、その値をコピーしてください。その後、ボットID、シークレット、Microsoft EntraテナントIDを`.env`に追加してください：
 
 ```ini
 TEAMS_CLIENT_ID=00000000-0000-0000-0000-000000000000
@@ -714,7 +714,7 @@ Converse::agent('assistant', fn (?User $participant) => new Assistant($participa
 ```
 
 > [!WARNING]
-> ウェブターンはキュー上で実行され、ユーザーは認証されていないため、エージェントとそのツール内では`auth()->user()`が`null`を返します。代わりに`$participant`をエージェントに渡してください。`$participant`は[ゲスト](#allowing-guests)については`null`であり、ターミナルで`--user`付きチャットをしない限り、他のコネクションでもnullです。
+> Webターンはキュー上で実行され、ユーザーは認証されていないため、エージェントとそのツール内では`auth()->user()`が`null`を返します。代わりに`$participant`をエージェントに渡してください。`$participant`は[ゲスト](#allowing-guests)については`null`であり、ターミナルで`--user`付きチャットをしない限り、他のコネクションでもnullです。
 
 <a name="agent-tools"></a>
 ### エージェントツール
@@ -733,7 +733,7 @@ Converseは、現在のスレッドとやり取りするための組み込みツ
 
 </div>
 
-Converseは現在のスレッドでサポートされているツールのみを登録します。たとえば、リアクションツールはプラットフォームが[リアクション](#capabilities)をサポートする場合にのみ登録され、`ListUsers`、`GetChannel`、`Subscribe`、`Unsubscribe`はダイレクトメッセージでは登録されません。ウェブチャットは単一ユーザーでチャネルがないため、`web`コネクションのエージェントはデフォルトツールを一切受け取りません。
+Converseは現在のスレッドでサポートされているツールのみを登録します。たとえば、リアクションツールはプラットフォームが[リアクション](#capabilities)をサポートする場合にのみ登録され、`ListUsers`、`GetChannel`、`Subscribe`、`Unsubscribe`はダイレクトメッセージでは登録されません。Webチャットは単一ユーザーでチャネルがないため、`web`コネクションのエージェントはデフォルトツールを一切受け取りません。
 
 エージェントボットについて特定のデフォルトツールを無効にするには、`routes/bot.php`で`withoutTools`を呼び出してください：
 
@@ -1025,7 +1025,7 @@ Converseは`Laravel\Converse\Contracts`にこれらのハンドラコントラ�
 
 Converseはこのテーブルの最初に一致するメソッドしか呼び出しません。メッセージが複数のコントラクトに一致する場合でも同様です。また、ボット自身がトリガーしたイベントは常に無視します。
 
-`make:bot`で生成されたハンドラは`HandlesMentions`のみを実装します。[ターミナルチャット](#chatting-from-the-terminal)や[ウェブチャット](#web-chat)では、すべてのメッセージがダイレクトメッセージであるため、Converseはそれらのメッセージを`handleMention`にルーティングし、生成されたハンドラがそのまま使えます。
+`make:bot`で生成されたハンドラは`HandlesMentions`のみを実装します。[ターミナルチャット](#chatting-from-the-terminal)や[Webチャット](#web-chat)では、すべてのメッセージがダイレクトメッセージであるため、Converseはそれらのメッセージを`handleMention`にルーティングし、生成されたハンドラがそのまま使えます。
 
 <a name="bot-events"></a>
 ### ボットイベント
@@ -1106,7 +1106,7 @@ public function handleMessage(Message $message): void
 }
 ```
 
-エージェントボットのクロージャはウェブチャットの[`$participant`](#agent-bots)と受信`$message`の両方を受け取れるため、1つのボット定義で、すべてのコネクションにわたってアプリケーションのユーザーを解決できます：
+エージェントボットのクロージャはWebチャットの[`$participant`](#agent-bots)と受信`$message`の両方を受け取れるため、1つのボット定義で、すべてのコネクションにわたってアプリケーションのユーザーを解決できます：
 
 ```php
 use App\Ai\Agents\SupportAgent;
@@ -1132,7 +1132,7 @@ Converse::agent('support', SupportAgent::class)
     ->middleware(RequireLinkedAccount::class);
 ```
 
-このミドルウェアは連携済みアカウントを持たない人からのイベントを破棄し、代わりにリンクを送信します。リンクを開いた人はそのプラットフォームアカウントの所有者になるため、ミドルウェアは送信者本人だけが見られる場所にのみリンクを送ります：ユーザーが書いた元のダイレクトメッセージ、一時メッセージとしてのSlack、Telegramではダイレクトメッセージです。ボットがTelegramユーザーに先にメッセージを送れない場合は、ダイレクトメッセージを送るよう求めます。ユーザーが連携するまで、ボットは同じリンクを提供し続けます。他のボットやTelegramチャネルからのイベントは連携できないため、ミドルウェアはリンクを送らずに破棄します。ミドルウェアはウェブチャットやターミナルには適用されません。そこでは[コネクションのガードとゲスト設定](#web-chat)が誰がチャットできるかを決め、`account`メソッドは`null`を返します。
+このミドルウェアは連携済みアカウントを持たない人からのイベントを破棄し、代わりにリンクを送信します。リンクを開いた人はそのプラットフォームアカウントの所有者になるため、ミドルウェアは送信者本人だけが見られる場所にのみリンクを送ります：ユーザーが書いた元のダイレクトメッセージ、一時メッセージとしてのSlack、Telegramではダイレクトメッセージです。ボットがTelegramユーザーに先にメッセージを送れない場合は、ダイレクトメッセージを送るよう求めます。ユーザーが連携するまで、ボットは同じリンクを提供し続けます。他のボットやTelegramチャネルからのイベントは連携できないため、ミドルウェアはリンクを送らずに破棄します。ミドルウェアはWebチャットやターミナルには適用されません。そこでは[コネクションのガードとゲスト設定](#web-chat)が誰がチャットできるかを決め、`account`メソッドは`null`を返します。
 
 リンクは`web`ミドルウェアと`auth`ミドルウェアの背後にある、アプリケーション内の確認ページを開きます。[Laravel Fortify](/docs/{{version}}/fortify)と同様に、Converseはこのページを同梱しません。そのため、`linkAccountView`メソッドを使って描画方法をConverseに指示すべきです（通常はアプリケーションの`AppServiceProvider`の`boot`メソッドで）。クロージャはプラットフォームアカウントを表す`PendingLink`を受け取ります：
 
@@ -1170,7 +1170,7 @@ GITHUB_CLIENT_ID=Iv1.0123456789abcdef
 GITHUB_CLIENT_SECRET=your-client-secret
 ```
 
-GitHubログインは変わることがあり、新しいユーザーが他人が放棄したログインを引き継ぐこともあります。このため、Converseは各GitHubアカウントを数値IDで連携します。その数値IDは各コメントのウェブフックから読み取られます。そのため、リンクがログインを新しい所有者へと辿ることは決してありません。
+GitHubログインは変わることがあり、新しいユーザーが他人が放棄したログインを引き継ぐこともあります。このため、Converseは各GitHubアカウントを数値IDで連携します。その数値IDは各コメントのWebフックから読み取られます。そのため、リンクがログインを新しい所有者へと辿ることは決してありません。
 
 <a name="linking-accounts-from-your-application"></a>
 #### アプリケーションからのアカウント連携
@@ -1684,7 +1684,7 @@ foreach ($message->unavailableAttachments() as $attachment) {
 GitHubはボットに添付ファイルを送信しないため、GitHubでは`attachments`は常に空のコレクションを返します。
 
 > [!WARNING]
-> ユーザーがこれらのファイルをアップロードするため、Converseは公開ディスクへの保存を拒否します。キューワーカがウェブサーバとは別のサーバで実行される場合は、両プロセスがファイルにアクセスできるよう、S3などの[オブジェクトストレージ](#database-and-cache)を使用してください。
+> ユーザーがこれらのファイルをアップロードするため、Converseは公開ディスクへの保存を拒否します。キューワーカがWebサーバとは別のサーバで実行される場合は、両プロセスがファイルにアクセスできるよう、S3などの[オブジェクトストレージ](#database-and-cache)を使用してください。
 
 ボットからファイルを送信するには、`Attachment`インスタンスと任意のキャプションを`sendAttachment`に渡してください：
 
@@ -1699,18 +1699,18 @@ $thread->sendAttachment(Attachment::fromContents($csv, 'export.csv', 'text/csv')
 ```
 
 <a name="web-chat"></a>
-## ウェブチャット
+## Webチャット
 
-Converseはアプリケーションのウェブページ内に直接チャットを動かすこともできます。ウェブチャットは、`web`コネクションに登録されたボットと、`@laravel/converse-react`または`@laravel/converse-vue`の`Chat`コンポーネントをペアにします。
+ConverseはアプリケーションのWebページ内に直接チャットを動かすこともできます。Webチャットは、`web`コネクションに登録されたボットと、`@laravel/converse-react`または`@laravel/converse-vue`の`Chat`コンポーネントをペアにします。
 
-`converse:install`中のウェブチャットプロンプトに「はい」と答えると、すべてがスカフォールドされます：`assistant`が`web`コネクションに登録され、ウェブチャットマイグレーションが公開され、チャットページとそのコンポーネントが公開され、`/chat`ルートが追加され、フロントエンドパッケージのインストールとビルドが提案されます。
+`converse:install`中のWebチャットプロンプトに「はい」と答えると、すべてがスカフォールドされます：`assistant`が`web`コネクションに登録され、Webチャットマイグレーションが公開され、チャットページとそのコンポーネントが公開され、`/chat`ルートが追加され、フロントエンドパッケージのインストールとビルドが提案されます。
 
 インストーラはチャットページを`resources/js/pages`に、そのコンポーネントを`resources/js/components/converse`に公開します。そこでは自由にカスタマイズできます。`converse:install`の再実行で`--force`を渡さない限り、公開済みファイルが上書きされることは決してありません。
 
 <a name="rendering-the-chat"></a>
 ### チャットの描画
 
-ウェブチャットを手作業で配線するには、まずウェブチャットマイグレーションを公開して実行してください。各ウェブターンとそのイベントを保存するテーブルを作成します：
+Webチャットを手作業で配線するには、まずWebチャットマイグレーションを公開して実行してください。各Webターンとそのイベントを保存するテーブルを作成します：
 
 ```shell
 php artisan vendor:publish --tag=converse-web-migrations
@@ -1730,9 +1730,9 @@ Converse::agent('assistant', Assistant::class)
 
 `web`コネクション上のエージェントはAI SDKの`RemembersConversations`トレイトを使用しなければなりません。Converseはエージェントが保存した会話からブラウザのメッセージトランスクリプトを読み取るためです。
 
-ハンドラボットも`web`コネクションで機能します。すべてのウェブメッセージはダイレクトメッセージとして届き、`HandlesDirectMessages`も`HandlesMessages`も実装しないハンドラはそれらを`handleMention`で受け取ります。
+ハンドラボットも`web`コネクションで機能します。すべてのWebメッセージはダイレクトメッセージとして届き、`HandlesDirectMessages`も`HandlesMessages`も実装しないハンドラはそれらを`handleMention`で受け取ります。
 
-`web`コネクションは、メッセージ送信、イベントストリーミング、添付ファイルのダウンロード、ターンのキャンセル用のルートを登録します。これらのルートは`config/converse.php`の`middleware`の下に一覧されたすべてのミドルウェアを適用します（デフォルトは`['web']`）。[ボットミドルウェア](#middleware)もウェブターンで実行されます。
+`web`コネクションは、メッセージ送信、イベントストリーミング、添付ファイルのダウンロード、ターンのキャンセル用のルートを登録します。これらのルートは`config/converse.php`の`middleware`の下に一覧されたすべてのミドルウェアを適用します（デフォルトは`['web']`）。[ボットミドルウェア](#middleware)もWebターンで実行されます。
 
 次に、`Converse::chat`でチャットpropsをInertiaページに渡してください。そのpropsには、認証済みユーザーとボットとの最新のスレッド、およびボットのエンドポイントのURLが含まれます。サインイン済みユーザーがチャットを所有するよう、ページルートを`auth`ミドルウェアで保護してください。[ゲストを許可](#allowing-guests)しない限り、認証済みユーザーなしで`Converse::chat`を呼び出すと`AuthenticationException`を投げ、ボットのルートは`401`で応答します：
 
@@ -1959,7 +1959,7 @@ import { promptAttribute } from "@laravel/converse-vue";
 コンパクトなサイドバーチャットなど、プロンプトのアンカーを完全に無効にするには、`Chat`の`anchorPrompts` propに`false`を渡してください。
 
 <a name="running-web-turns"></a>
-### ウェブターンの実行
+### Webターンの実行
 
 `web`コネクションは`config/converse.php`で設定します：
 
@@ -1973,7 +1973,7 @@ import { promptAttribute } from "@laravel/converse-vue";
 ],
 ```
 
-デフォルトでは、Converseは各ウェブターンをキューにディスパッチします。そのため、[キューワーカ](/docs/{{version}}/queues#running-the-queue-worker)が実行されていなければなりません。各ターンは最大`CONVERSE_TURN_TIMEOUT`秒まで実行できます（コネクションごとに`run_timeout`で上書きしない限り）。
+デフォルトでは、Converseは各Webターンをキューにディスパッチします。そのため、[キューワーカ](/docs/{{version}}/queues#running-the-queue-worker)が実行されていなければなりません。各ターンは最大`CONVERSE_TURN_TIMEOUT`秒まで実行できます（コネクションごとに`run_timeout`で上書きしない限り）。
 
 > [!WARNING]
 > キューコネクションの[`retry_after`](/docs/{{version}}/queues#job-expiration)値はこのタイムアウトより大きくなければなりません。そうでない場合、ユーザーがメッセージを送信したときにConverseは例外を投げます。
@@ -2186,7 +2186,7 @@ import { Form } from "@inertiajs/vue3";
 
 ユーザーが手作業で返信を停止できるようにするには、`cancel`を呼び出してください。すでにストリーミングされた部分的な回答は画面に表示されたままになります。
 
-ウェブチャットはターン実行中にのみサーバから更新を読み取るため、別のブラウザタブやデバイスから送信されたメッセージは通常、次の送信または再ロードで表示されます。更新を早めに取得するには、`Chat`へのrefを通して`sync`を呼び出してください（[ブロードキャストイベント](/docs/{{version}}/broadcasting)が届いたときなど）：
+Webチャットはターン実行中にのみサーバから更新を読み取るため、別のブラウザタブやデバイスから送信されたメッセージは通常、次の送信または再ロードで表示されます。更新を早めに取得するには、`Chat`へのrefを通して`sync`を呼び出してください（[ブロードキャストイベント](/docs/{{version}}/broadcasting)が届いたときなど）：
 
 ```tsx tab=React
 import { Chat, type ChatPayload, type ChatRef } from "@laravel/converse-react";
@@ -2355,11 +2355,11 @@ send("Here is the receipt.", { files: [file] });
 
 添付ファイルは送信直後にユーザーのメッセージ上に`file`パートとして即座に表示されます。その`url`プロパティは、新しく送信されたファイルについてはブラウザオブジェクトURLを、保存されたファイルについては署名済みダウンロードURLを保持します。署名済みURLはスレッドの所有者のみにアクセス可能であり、デフォルトでは1日後に（または`config/converse.php`の`attachments`配列で`url_ttl`秒後に）期限切れになります。ブラウザは画像、音声、動画をインライン表示し、その他のファイルタイプはダウンロードします。
 
-Converseは[他のプラットフォームからの添付ファイル](#attachments)と並行して、ブラウザアップロードを添付ファイルディスクに保存します。ハンドラは`$message->attachments()`で読み取り、[エージェント](#ai-agents)はプロンプト添付ファイルとして受け取ります。キューワーカが各ファイルを書き込み、ウェブサーバがそれをブラウザに提供し戻すため、別々のサーバで実行される場合は[S3などのオブジェクトストレージ](#database-and-cache)を設定してください。
+Converseは[他のプラットフォームからの添付ファイル](#attachments)と並行して、ブラウザアップロードを添付ファイルディスクに保存します。ハンドラは`$message->attachments()`で読み取り、[エージェント](#ai-agents)はプロンプト添付ファイルとして受け取ります。キューワーカが各ファイルを書き込み、Webサーバがそれをブラウザに提供し戻すため、別々のサーバで実行される場合は[S3などのオブジェクトストレージ](#database-and-cache)を設定してください。
 
 サーバも[添付ファイルの制限](#attachments)を強制し、無効なアップロードを`422`レスポンスで拒否します。`validationErrors`は`files.0`、`files.1`などの下にファイルごとのエラーを、`files`の下にファイル数の超過などのアップロード全体のエラーを一覧します。通常のメッセージのみがファイルを持つことができるため、[承認レスポンス](#approving-tools-in-the-browser)やスラッシュコマンドへのファイル添付も`422`レスポンスで検証に失敗します。
 
-ブラウザはファイル付きメッセージをマルチパートリクエストとして送信します。PHPは`upload_max_filesize`より大きいファイルを破棄し、PHPの`post_max_size`と、Nginxの`client_max_body_size`などのウェブサーバのボディ制限は、過大なリクエストを`413`で拒否します。それらのサーバ制限が、`config/converse.php`で許可する最大ファイルサイズとメッセージサイズ以上であることを確認してください。
+ブラウザはファイル付きメッセージをマルチパートリクエストとして送信します。PHPは`upload_max_filesize`より大きいファイルを破棄し、PHPの`post_max_size`と、Nginxの`client_max_body_size`などのWebサーバのボディ制限は、過大なリクエストを`413`で拒否します。それらのサーバ制限が、`config/converse.php`で許可する最大ファイルサイズとメッセージサイズ以上であることを確認してください。
 
 <a name="approving-tools-in-the-browser"></a>
 ### ブラウザでのツールの承認
@@ -2435,7 +2435,7 @@ await respond({
 });
 ```
 
-ウェブターンが承認のために一時停止したときにConverseは`WebApprovalRequested`を、ブラウザが決定を送信したときに`WebApprovalResolved`をディスパッチします。両イベントとも`thread`と`approvals`を公開し、`WebApprovalResolved`には特定の承認の決定を検査するための`decisionFor`が提供されます。
+Webターンが承認のために一時停止したときにConverseは`WebApprovalRequested`を、ブラウザが決定を送信したときに`WebApprovalResolved`をディスパッチします。両イベントとも`thread`と`approvals`を公開し、`WebApprovalResolved`には特定の承認の決定を検査するための`decisionFor`が提供されます。
 
 <a name="reacting-to-the-chat"></a>
 ### チャットへのリアクション
@@ -2518,15 +2518,15 @@ await respond({
 ```
 
 <a name="identifying-web-users"></a>
-### ウェブユーザーの識別
+### Webユーザーの識別
 
-デフォルトでは、Converseは各ウェブチャットをアプリケーションのデフォルト認証ガードにサインインしているユーザーと関連付けます。別のガード（管理パネルガードなど）を使用するには、`config/converse.php`の`web`コネクションに`guard`を設定し、一致するミドルウェア（`auth:admin`など）でチャットページルートを保護してください：
+デフォルトでは、Converseは各Webチャットをアプリケーションのデフォルト認証ガードにサインインしているユーザーと関連付けます。別のガード（管理パネルガードなど）を使用するには、`config/converse.php`の`web`コネクションに`guard`を設定し、一致するミドルウェア（`auth:admin`など）でチャットページルートを保護してください：
 
 ```php
 'guard' => 'admin',
 ```
 
-ウェブチャットを`User`モデルではなく（`TeamMember`など）別のものにスコープする場合は、`AppServiceProvider`の`boot`メソッドで`Converse::resolveUsersUsing`にクロージャを登録してください。そのクロージャは受信`Request`とウェブコネクション名を受け取ります：
+Webチャットを`User`モデルではなく（`TeamMember`など）別のものにスコープする場合は、`AppServiceProvider`の`boot`メソッドで`Converse::resolveUsersUsing`にクロージャを登録してください。そのクロージャは受信`Request`とWebコネクション名を受け取ります：
 
 ```php
 use App\Models\TeamMember;
@@ -2569,7 +2569,7 @@ public function toConverseUser(): ConverseUser
 <a name="allowing-guests"></a>
 ### ゲストの許可
 
-デフォルトでは、Converseはサインインしていない訪問者からのウェブチャットリクエストをブロックします。`web`コネクションでゲストを許可するには、`config/converse.php`で`guests`を`true`に設定するか、`.env`に`CONVERSE_WEB_GUESTS=true`を設定してください：
+デフォルトでは、Converseはサインインしていない訪問者からのWebチャットリクエストをブロックします。`web`コネクションでゲストを許可するには、`config/converse.php`で`guests`を`true`に設定するか、`.env`に`CONVERSE_WEB_GUESTS=true`を設定してください：
 
 ```php
 'guests' => true,
@@ -2601,7 +2601,7 @@ Converse::agent('billing', BillingAgent::class)
     ->allowGuests(false);
 ```
 
-各ウェブコネクションは別々のルートとオプションを登録するため、同時ターン数を少なくするなど、より厳しい制限を持つ専用の`guest`コネクションを定義することもできます。サインイン済みユーザーは`web`に留まります：
+各Webコネクションは別々のルートとオプションを登録するため、同時ターン数を少なくするなど、より厳しい制限を持つ専用の`guest`コネクションを定義することもできます。サインイン済みユーザーは`web`に留まります：
 
 ```php
 'guest' => [
@@ -2626,7 +2626,7 @@ Converse::agent('sales', SalesAgent::class)
 <a name="building-your-own-chat"></a>
 ### 独自のチャットの構築
 
-`Chat`コンポーネントはウェブチャットを描画する推奨方法です。内部では、Reactの`useChat`フックとVueのコンポーサブルをラップしており、マークアップを描画せずに同じチャット状態とアクションを公開します。コンポーネント構造を完全に制御したい場合は`useChat`を直接呼び出し、コンポーザーと[トランスクリプトのスクロール](#scrolling-the-transcript)を自分で配線してください：
+`Chat`コンポーネントはWebチャットを描画する推奨方法です。内部では、Reactの`useChat`フックとVueのコンポーサブルをラップしており、マークアップを描画せずに同じチャット状態とアクションを公開します。コンポーネント構造を完全に制御したい場合は`useChat`を直接呼び出し、コンポーザーと[トランスクリプトのスクロール](#scrolling-the-transcript)を自分で配線してください：
 
 ```tsx tab=React
 import { useChat, type ChatPayload } from "@laravel/converse-react";
@@ -2679,7 +2679,7 @@ public function boot(): void
 ],
 ```
 
-`Laravel\Converse\Drivers\Driver`を継承し、受信ウェブフックペイロードをボットイベントに変換する`events`と、`sendMessage`を実装してください。ウェブフックを受け付けるには、`ReceivesWebhooks`も実装し、`verify`でリクエストの真正性を検証してください：
+`Laravel\Converse\Drivers\Driver`を継承し、受信Webフックペイロードをボットイベントに変換する`events`と、`sendMessage`を実装してください。Webフックを受け付けるには、`ReceivesWebhooks`も実装し、`verify`でリクエストの真正性を検証してください：
 
 ```php
 <?php
@@ -2724,7 +2724,7 @@ class DiscordDriver extends Driver implements ReceivesWebhooks
 
 ドライバのコネクション設定は`$this->config`で利用できます。
 
-`events`では、受信メッセージごとに1つのボットイベントをyieldしてください。Converseが重複ウェブフックを排除できるよう、プラットフォームのメッセージIDを`withId`で、イベントIDを`withEventId`で付与してください。また、ボット自体が送信したメッセージについては`User`に`isSelf: true`を渡して、Converseがそれらを無視するようにしてください：
+`events`では、受信メッセージごとに1つのボットイベントをyieldしてください。Converseが重複Webフックを排除できるよう、プラットフォームのメッセージIDを`withId`で、イベントIDを`withEventId`で付与してください。また、ボット自体が送信したメッセージについては`User`に`isSelf: true`を渡して、Converseがそれらを無視するようにしてください：
 
 ```php
 use DateTimeImmutable;
@@ -2748,11 +2748,11 @@ public function events(array $payload): iterable
 }
 ```
 
-プラットフォームがサポートするすべての機能について、`Laravel\Converse\Contracts\Drivers`の対応するインターフェイスを実装してください。各インターフェイスは対応する[ケイパビリティ](#capabilities)を有効にします（例：`SupportsEditMessages`は`Capability::EditMessage`を有効化）。追加の2つのインターフェイスはウェブフックとエージェントの動作をカスタマイズします：
+プラットフォームがサポートするすべての機能について、`Laravel\Converse\Contracts\Drivers`の対応するインターフェイスを実装してください。各インターフェイスは対応する[ケイパビリティ](#capabilities)を有効にします（例：`SupportsEditMessages`は`Capability::EditMessage`を有効化）。追加の2つのインターフェイスはWebフックとエージェントの動作をカスタマイズします：
 
 <div class="content-list" markdown="1">
 
-- `SupportsCreateInlineResponses`：そのようなプラットフォーム検証チャレンジなど、即時HTTPレスポンスを必要とするウェブフックについて、`createInlineResponse`から即時HTTPレスポンスを返します。
+- `SupportsCreateInlineResponses`：そのようなプラットフォーム検証チャレンジなど、即時HTTPレスポンスを必要とするWebフックについて、`createInlineResponse`から即時HTTPレスポンスを返します。
 - `SuppliesAgentHistory`：エージェントがすでに保存済み会話など別の場所からメッセージ履歴を受け取っていることをConverseに伝えます。これにより、Converseは`ListMessages`ツールを登録しません。
 
 </div>
@@ -2780,14 +2780,14 @@ public function setup(Setup $setup): void
 }
 ```
 
-`$setup->webhookUrl()`はアプリケーションの公開URLを尋ね、ボットのウェブフックURLを返します。`$setup->webhookSecret()`は設定済みシークレットを返すか、新しいランダムシークレットを生成します。`$setup->writeEnvironment()`は、変更された各値をコネクションとキー名（`DISCORD_BOT_TOKEN`など）を使って`.env`に書き込み、実行時設定配列を更新します。ただし、現在のドライバインスタンスは元の`$this->config`を保持します。
+`$setup->webhookUrl()`はアプリケーションの公開URLを尋ね、ボットのWebフックURLを返します。`$setup->webhookSecret()`は設定済みシークレットを返すか、新しいランダムシークレットを生成します。`$setup->writeEnvironment()`は、変更された各値をコネクションとキー名（`DISCORD_BOT_TOKEN`など）を使って`.env`に書き込み、実行時設定配列を更新します。ただし、現在のドライバインスタンスは元の`$this->config`を保持します。
 
 <a name="pruning-threads"></a>
 ## スレッドのプルーニング
 
-Converseはスレッドとウェブチャットイベントを`CONVERSE_STORAGE_RETENTION`日間保持します（デフォルト60日）。アクティブなサブスクリプションがなく、その日数だけアクティビティがないスレッドは、そのメッセージと保存済み添付ファイルとともにプルーニング対象になります。ConverseはAI SDKが保存する別の会話をプルーニングしません。
+ConverseはスレッドとWebチャットイベントを`CONVERSE_STORAGE_RETENTION`日間保持します（デフォルト60日）。アクティブなサブスクリプションがなく、その日数だけアクティビティがないスレッドは、そのメッセージと保存済み添付ファイルとともにプルーニング対象になります。ConverseはAI SDKが保存する別の会話をプルーニングしません。
 
-`Thread`と`ThreadEvent`は[プルーニング可能なEloquentモデル](/docs/{{version}}/eloquent#pruning-models)です。`model:prune`は`app/Models`の下のモデルしか発見しないため、`routes/console.php`でプルーニングをスケジュールする際は、Converseのモデルを明示的に渡してください。アプリケーションが[ウェブチャット](#web-chat)を使用しない場合は、`Thread::class`のみを渡してください：
+`Thread`と`ThreadEvent`は[プルーニング可能なEloquentモデル](/docs/{{version}}/eloquent#pruning-models)です。`model:prune`は`app/Models`の下のモデルしか発見しないため、`routes/console.php`でプルーニングをスケジュールする際は、Converseのモデルを明示的に渡してください。アプリケーションが[Webチャット](#web-chat)を使用しない場合は、`Thread::class`のみを渡してください：
 
 ```php
 use Illuminate\Support\Facades\Schedule;
@@ -2947,9 +2947,9 @@ $fake = Converse::fake()
 ```
 
 <a name="testing-web-chats"></a>
-### ウェブチャットのテスト
+### Webチャットのテスト
 
-[ウェブチャット](#web-chat)はHTTPでメッセージを受け取るため、認証済みユーザーとしてボットの`web`ルートに投稿し、結果のメッセージを`Converse::chat`から読むことでテストしてください：
+[Webチャット](#web-chat)はHTTPでメッセージを受け取るため、認証済みユーザーとしてボットの`web`ルートに投稿し、結果のメッセージを`Converse::chat`から読むことでテストしてください：
 
 ```php tab=Pest
 use App\Ai\Agents\Assistant;

@@ -57,7 +57,7 @@ Storage::disk('local')->put('example.txt', 'Contents');
 
 アプリケーションの`filesystems`設定ファイルに含まれている`public`ディスクは、パブリックに公開してアクセスできるようにするファイルを対象としています。デフォルトでは、`public`ディスクは`local`ドライバを使用し、そのファイルを`storage/app/public`に保存します。
 
-`public`ディスクが`local`ドライバを使用しており、これらのファイルにウェブからアクセスできるようにしたい場合は、ソースディレクトリ`storage/app/public`からターゲットディレクトリ`public/storage`へ、シンボリックリンクを作成する必要があります。
+`public`ディスクが`local`ドライバを使用しており、これらのファイルにWebからアクセスできるようにしたい場合は、ソースディレクトリ`storage/app/public`からターゲットディレクトリ`public/storage`へ、シンボリックリンクを作成する必要があります。
 
 シンボリックリンクを作成するには、`storage:link` Artisanコマンドを使用できます。
 
