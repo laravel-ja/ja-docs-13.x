@@ -17,6 +17,7 @@
     - [機能の有効化と無効化](#enabling-and-disabling-features)
     - [ユーザー生成とパスワードリセットのカスタマイズ](#customizing-actions)
     - [2要素認証](#two-factor-authentication)
+    - [パスキー](#passkeys)
     - [レート制限](#rate-limiting)
 - [チーム](#teams)
 - [WorkOS AuthKit認証](#workos)
@@ -410,6 +411,9 @@ use Laravel\Fortify\Features;
         'confirm' => true,
         'confirmPassword' => true,
     ]),
+    Features::passkeys([
+        'confirmPassword' => true,
+    ]),
 ],
 ```
 
@@ -459,6 +463,13 @@ public function create(array $input): User
 スターターキットには組み込みの２要素認証（2FA）が含まれており、ユーザーは任意のTOTP互換認証アプリを使用してアカウントを保護できます。2FAは、アプリケーションの`config/fortify.php`設定ファイル内の`Features::twoFactorAuthentication()`によってデフォルトで有効化されています。
 
 `confirm` オプションは、2FA が完全に有効になる前にユーザーがコードを確認することを要求します。一方、`confirmPassword`は、2FAの有効化または無効化前にパスワードの確認を要求します。詳細については、[Fortify の二要素認証ドキュメント](/docs/{{version}}/fortify#two-factor-authentication)を参照してください。
+
+<a name="passkeys"></a>
+### パスキー
+
+スターターキットにはパスキーのサポートが組み込まれており、ユーザーはパスワードの代わりにFace ID、Touch ID、Windows Hello、またはハードウェアセキュリティキーを使用してサインインできます。パスキーは、アプリケーションの`config/fortify.php`設定ファイル内の`Features::passkeys()`によりデフォルトで有効になっています。
+
+`confirmPassword`オプションは、ユーザーがパスキーを登録または削除する前にパスワードの確認を要求します。詳細については、[Fortifyのパスキーのドキュメント](/docs/{{version}}/fortify#passkeys)を参照してください。
 
 <a name="rate-limiting"></a>
 ### レート制限

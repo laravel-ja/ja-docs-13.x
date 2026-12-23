@@ -103,6 +103,7 @@ DEEPSEEK_API_KEY=
 ELEVENLABS_API_KEY=
 GEMINI_API_KEY=
 GROQ_API_KEY=
+LARAVEL_CLOUD_MODEL_GATEWAY_API_KEY=
 MISTRAL_API_KEY=
 OLLAMA_API_KEY=
 OPENAI_API_KEY=
@@ -307,13 +308,13 @@ AI SDKは、その機能全体でさまざまなプロバイダをサポート�
 
 | 機能 | プロバイダ |
 |---|---|
-| テキスト | OpenAI, OpenAI互換, Anthropic, Gemini, Azure, Bedrock, Groq, xAI, DeepSeek, Mistral, Ollama, OpenRouter, Cohere |
+| テキスト | OpenAI, OpenAI互換, Anthropic, Gemini, Azure, Bedrock, Groq, xAI, DeepSeek, Mistral, Ollama, OpenRouter, Cohere, Laravel Cloud |
 | 画像 | OpenAI, Gemini, xAI, Azure, Bedrock, OpenRouter |
 | TTS | OpenAI, ElevenLabs, Gemini, Mistral, OpenRouter |
 | STT | OpenAI, OpenAI互換, ElevenLabs, Groq, Mistral, Gemini, OpenRouter |
-| 埋め込み | OpenAI, OpenAI Compatible, Gemini, Azure, Bedrock, Cohere, Mistral, Jina, VoyageAI, Ollama, OpenRouter |
+| 埋め込み | OpenAI, OpenAI互換, Gemini, Azure, Bedrock, Cohere, Mistral, Jina, VoyageAI, Ollama, OpenRouter, Laravel Cloud |
 | リランク | Cohere, Jina, VoyageAI, Bedrock, OpenRouter |
-| 等級付け | OpenAI, OpenAI互換, Gemini, TypeSafe, OpenRouter |
+| 等級付け | OpenAI, OpenAI互換, Gemini, TypeSafe, OpenRouter, Laravel Cloud |
 | ファイル | OpenAI, Anthropic, Gemini, Azure, OpenRouter |
 
 </div>
@@ -2124,8 +2125,26 @@ class SalesCoach implements Agent
 
 あるいは、トップレベルの`cache_control` [プロバイダオプション](#provider-options)を介して、Anthropicの自動キャッシュを有効にできます。これにより、リクエストの最後のブロックの後に単一のブレークポイントが配置されるため、会話が進むにつれてブレークポイントも前進し、各ターンは前のターンをキャッシュから読み取ります。両方のメカニズムを組み合わせることも可能です。
 
+`CacheMessages`属性は、自動キャッシュに相当する属性です。最後のメッセージの後にブレークポイントを配置するため、会話が進むにつれてブレークポイントも前進し、オプションの`'1h'` TTLを受け付けます。`anthropic`、`bedrock`、`openrouter`プロバイダでサポートされています:
+
+```php
+use Laravel\Ai\Attributes\CacheMessages;
+use Laravel\Ai\Attributes\CacheToolDefinitions;
+
+#[CacheToolDefinitions]
+#[CacheMessages]
+class SalesCoach implements Agent
+{
+    use Promptable;
+
+    // ...
+}
+```
+
+トップレベルの`cache_control`プロバイダオプションも渡す場合、それは`CacheMessages`属性よりも優先されます。
+
 > [!WARNING]
-> プロバイダはツール、指示、メッセージの順にプロンプトを構築するため、指示を1時間キャッシュするには、ツール定義も1時間キャッシュする必要があります。両者を混在させると、`InvalidArgumentException`を投げます。
+> プロバイダはツール、指示、メッセージの順にプロンプトを構築するため、1時間のブレークポイントを、保持期間の短いブレークポイントの後に置けない場合があります。たとえば、`#[CacheToolDefinitions('1h')]`と`#[CacheInstructions('5m')]`の組み合わせは許可されていますが、`#[CacheInstructions('1h')]`と`#[CacheToolDefinitions('5m')]`の組み合わせは`InvalidArgumentException`を投げます。同様に、1時間の`CacheMessages`属性またはトップレベルの`cache_control`オプションは、指示またはツール定義が1時間未満でキャッシュされている場合に例外を投げます。
 
 <a name="human-tool-approval"></a>
 ## 人間によるツールの承認
@@ -2889,7 +2908,7 @@ $result->meta->provider;
 <a name="classifying-images"></a>
 ### 画像の等級付け
 
-OpenAI、OpenAI互換、Gemini、TypeSafe、OpenRouterを使用する場合、`of`メソッドの第２引数として画像を渡すことで、指定したコンテンツと一緒に画像を等級付けできます。画像は、[添付ファイルに使用するファイルクラス](#attachments)と同じものを使用して作成できます。
+OpenAI、OpenAI互換、Gemini、TypeSafe、OpenRouter、またはLaravel Cloudプロバイダを使用する場合、画像を`of`メソッドの2番目の引数として渡すことで、指定したコンテンツと併せて等級付けできます。画像は、[添付ファイルに使用するファイルクラス](#attachments)と同じものを使用して作成できます:
 
 ```php
 use Laravel\Ai\Classification;
