@@ -135,7 +135,7 @@ Laravel Boostは、AIエージェントがLaravelアプリケーションとや�
 | Database Schema            | データベーススキーマを読み取る |
 | Get Absolute URL           | 相対パスのURIを絶対パスに変換し、エージェントが有効なURLを生成できるようにする              |
 | Last Error                 | アプリケーションのログファイルから最後のエラーを読み取る |
-| Read Log Entries           | 直近N個のログエントリを読み取る |
+| Read Log Entries     | 最後のN件のログエントリを読み取る。必要に応じて特定のログチャネルから読み取ることも可能 |
 | Record Rule          | 将来のエージェントが継承するように、永続的な[プロジェクトルール](#project-rules)を`.ai/rules`に記録する                |
 | Search Docs                | インストール済みパッケージに基づいてドキュメントを取得するために、LaravelがホストするドキュメントAPIサービスを照会する |
 

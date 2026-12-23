@@ -214,6 +214,9 @@ echo __('messages.welcome', ['name' => 'dayle']);
 'goodbye' => 'Goodbye, :Name', // Goodbye, Dayle
 ```
 
+> [!WARNING]
+> `__`関数は、翻訳文字列やその置換値をエスケープしません。Bladeテンプレートで翻訳文字列を表示する場合は、出力がエスケープされるように`{{ }}`エコー構文を使用してください。`@lang`と`@choice`のBladeディレクティブは、`{!! !!}`構文と同様に、翻訳文字列をエスケープせずに表示するため、ユーザーが指定した置換値は、呼び出し側でエスケープする必要があります：`@lang('messages.welcome', ['name' => e($user->name)])`。
+
 <a name="object-replacement-formatting"></a>
 #### オブジェクト置換フォーマット
 
