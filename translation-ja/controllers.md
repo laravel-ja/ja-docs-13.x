@@ -460,7 +460,7 @@ Laravelの[暗黙的なモデル結合](/docs/{{version}}/routing#implicit-model
 <a name="shallow-nesting"></a>
 #### Shallowネスト
 
-子のIDがすでに一意な識別子になってる場合、親子両方のIDをURIに含める必要はまったくありません。主キーの自動増分のように、一意の識別子をURIセグメント中でモデルを識別するために使用しているのなら、「shallow（浅い）ネスト」を使用できます。
+子のIDがすでに一意な識別子になってる場合、親子両方のIDをURIに含める必要はまったくありません。主キーの自動増分のように、一意の識別子をURIセグメント中でモデルを識別するために使用しているのなら、「浅い(shallow)ネスト」を使用できます。
 
 ```php
 use App\Http\Controllers\CommentController;

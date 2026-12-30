@@ -53,14 +53,14 @@ Agent KitはLaravelの[ディレクトリ構成](/docs/{{version}}/structure)に
 - `app/Ai/Agents`にはエージェントが格納されます。新しいアプリケーションは`Assistant`エージェントから始まります。
 - `app/Ai/Tools`にはエージェントが呼び出せるツールが格納されます。Artisanは、`make:tool`を最初に実行したときにこのディレクトリを作成します。
 - `routes/bot.php`には、エージェントをチャットプラットフォームに接続するボットが登録されます。
-- `tests/Evals`にはeval（評価）が格納されます。evalは実際のプロンプトをエージェントに送信し、その回答を採点します。
+- `tests/Evals`には評価(eval)が格納されます。evalは実際のプロンプトをエージェントに送信し、その回答を採点します。
 
 </div>
 
 <a name="building-your-first-agent"></a>
 ## 最初のエージェントの構築
 
-各要素がどのように組み合わさるかを確認するため、Slackで質問に回答する天気エージェントを構築します。その指示を作成し、リアルタイムの天気データを検索するツールを与え、ターミナルでチャットし、eval（評価）で回答を検証し、Slackに接続します。
+各要素がどのように組み合わさるかを確認するため、Slackで質問に回答する天気エージェントを構築します。その指示を作成し、リアルタイムの天気データを検索するツールを与え、ターミナルでチャットし、評価(eval)で回答を検証し、Slackに接続します。
 
 <a name="writing-the-instructions"></a>
 ### 指示の作成
@@ -306,7 +306,7 @@ php artisan converse:chat weather
 <a name="evaluating-the-agent"></a>
 ### エージェントの評価
 
-エージェントの表現は実行ごとに異なるため、正確な文字列アサーションは脆くなります。eval（評価）は実際のプロンプトをエージェントに送信し、各回答が指定した基準を満たしているかどうかをモデルに採点させます。Agent Kitには[Pest](https://pestphp.com)のevalプラグインが含まれており、`toSatisfy` expectationを提供します。`tests/Evals/AssistantTest.php`のサンプルのevalを天気エージェントのテストで置き替えてください。
+エージェントの表現は実行ごとに異なるため、正確な文字列アサーションは脆くなります。評価(eval)は実際のプロンプトをエージェントに送信し、各回答が指定した基準を満たしているかどうかをモデルに採点させます。Agent Kitには[Pest](https://pestphp.com)のevalプラグインが含まれており、`toSatisfy` expectationを提供します。`tests/Evals/AssistantTest.php`のサンプルのevalを天気エージェントのテストで置き替えてください。
 
 ```php
 <?php

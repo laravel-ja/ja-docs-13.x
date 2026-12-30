@@ -2558,7 +2558,7 @@ try {
 <a name="confirming-payments"></a>
 ### 支払いの確認
 
-いくつかの支払い方法は、支払いを確認するための追加データを必要とします。例えば、SEPA（単一ユーロ決済圏）の支払いメソッドは、支払いプロセス中に追加で「委任状(mandate)」データが必要です。`withPaymentConfirmationOptions`メソッドを使用して、このデータをCashierへ指定できます。
+いくつかの支払い方法は、支払いを確認するための追加データを必要とします。例えば、単一ユーロ決済圏(SEPA)の支払いメソッドは、支払いプロセス中に追加で「委任状(mandate)」データが必要です。`withPaymentConfirmationOptions`メソッドを使用して、このデータをCashierへ指定できます。
 
 ```php
 $subscription->withPaymentConfirmationOptions([
