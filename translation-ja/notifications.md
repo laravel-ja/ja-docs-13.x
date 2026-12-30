@@ -1240,7 +1240,7 @@ useEchoNotification(
 </script>
 ```
 
-このフックはすべての通知をデフォルトでリッスンします。リッスンしたい通知の種類を指定するには、文字列か型の配列を `useEchoNotification` に指定します：
+このフックはすべての通知をデフォルトでリッスンします。リッスンしたい通知の種類を指定するには、文字列か型の配列を `useEchoNotification` に指定します。
 
 ```js tab=React
 import { useEchoNotification } from "@laravel/echo-react";
@@ -1688,7 +1688,7 @@ class User extends Authenticatable
 
 もちろん、アプリケーションのユーザーが所有するSlackワークスペースへ、通知を送りたいことも多いでしょう。そのためには、まずユーザーのSlack OAuthトークンを取得する必要があります。嬉しいことに、[Laravel Socialite](/docs/{{version}}/socialite)にはSlackドライバが含まれており、アプリケーションのユーザーをSlackで簡単に認証し、[ボットトークンを取得](/docs/{{version}}/socialite#slack-bot-scopes)できます。
 
-ボットトークンを取得し、アプリケーションのデータベースへ保存したら、`SlackRoute::make`メソッドを使用して、ユーザーのワークスペースへ通知をルーティングできます。さらに、あなたのアプリケーションでは、通知をどのチャンネルに送るかをユーザーが指定できるようにする必要があるでしょう：
+ボットトークンを取得し、アプリケーションのデータベースへ保存したら、`SlackRoute::make`メソッドを使用して、ユーザーのワークスペースへ通知をルーティングできます。さらに、あなたのアプリケーションでは、通知をどのチャンネルに送るかをユーザーが指定できるようにする必要があるでしょう。
 
 ```php
 <?php

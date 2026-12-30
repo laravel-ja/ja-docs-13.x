@@ -73,13 +73,13 @@
 <a name="installation"></a>
 ## インストール
 
-ConverseにはPHP 8.4以降が必要です。Composerを使用してアプリケーションにインストールしてください：
+ConverseにはPHP 8.4以降が必要です。Composerを使用してアプリケーションにインストールしてください。
 
 ```shell
 composer require laravel/converse
 ```
 
-次に、`converse:install` Artisanコマンドを実行してください：
+次に、`converse:install` Artisanコマンドを実行してください。
 
 ```shell
 php artisan converse:install
@@ -99,7 +99,7 @@ Converseをインストールしたら、`php artisan converse:chat assistant`�
 <a name="configuration"></a>
 ## 設定
 
-Converseは設定を`config/converse.php`に保持します。その`connections`配列は、各ドライバと1つのプラットフォームアカウントの認証情報をペアにし、サポートされているすべてのプラットフォームについて1つのコネクションから始まります：
+Converseは設定を`config/converse.php`に保持します。その`connections`配列は、各ドライバと1つのプラットフォームアカウントの認証情報をペアにし、サポートされているすべてのプラットフォームについて1つのコネクションから始まります。
 
 ```php
 'connections' => [
@@ -142,7 +142,7 @@ Converseは設定を`config/converse.php`に保持します。その`connections
 <a name="webhooks"></a>
 ### Webフック
 
-各ボットは、そのコネクションのWebフックを次のURLで受け取ります：
+各ボットは、そのコネクションのWebフックを次のURLで受け取ります。
 
 ```text
 {APP_URL}/converse/{bot}/{connection}
@@ -155,14 +155,14 @@ Converseは設定を`config/converse.php`に保持します。その`connections
 <a name="queues"></a>
 ### キュー
 
-Converseはアプリケーションのデフォルトのキューコネクション名とキュー名を使用します（`CONVERSE_QUEUE_CONNECTION`と`CONVERSE_QUEUE_NAME`で上書きしない限り）：
+Converseはアプリケーションのデフォルトのキューコネクション名とキュー名を使用します（`CONVERSE_QUEUE_CONNECTION`と`CONVERSE_QUEUE_NAME`で上書きしない限り）。
 
 ```ini
 CONVERSE_QUEUE_CONNECTION=redis
 CONVERSE_QUEUE_NAME=converse
 ```
 
-ボットのメッセージに答えるキュー投入済みジョブは、デフォルトでは60秒後にタイムアウトします。エージェントが複数の遅いツールを呼び出す場合は、`CONVERSE_TURN_TIMEOUT`で上限を引き上げてください。その際、キューコネクションの[`retry_after`](/docs/{{version}}/queues#job-expiration)値をタイムアウトより大きくしてください：
+ボットのメッセージに答えるキュー投入済みジョブは、デフォルトでは60秒後にタイムアウトします。エージェントが複数の遅いツールを呼び出す場合は、`CONVERSE_TURN_TIMEOUT`で上限を引き上げてください。その際、キューコネクションの[`retry_after`](/docs/{{version}}/queues#job-expiration)値をタイムアウトより大きくしてください。
 
 ```ini
 CONVERSE_TURN_TIMEOUT=180
@@ -173,7 +173,7 @@ CONVERSE_TURN_TIMEOUT=180
 <a name="rate-limits"></a>
 ### レート制限
 
-Slack、Telegram、GitHub、Microsoft TeamsがAPIリクエストにレート制限をかけた場合、Converseは再試行する前にプラットフォームが求める期間だけ待機します。デフォルトで最大5秒までの短い待機については、Converseはジョブを一時停止し、その場でリクエストを再試行します。そのしきい値は、`config/converse.php`の`turns`配列に`rate_limit_wait`を追加することで調整できます：
+Slack、Telegram、GitHub、Microsoft TeamsがAPIリクエストにレート制限をかけた場合、Converseは再試行する前にプラットフォームが求める期間だけ待機します。デフォルトで最大5秒までの短い待機については、Converseはジョブを一時停止し、その場でリクエストを再試行します。そのしきい値は、`config/converse.php`の`turns`配列に`rate_limit_wait`を追加することで調整できます。
 
 ```php
 'turns' => [
@@ -186,7 +186,7 @@ Slack、Telegram、GitHub、Microsoft TeamsがAPIリクエストにレート制�
 
 再試行されるハンドラは最初から実行されるため、レート制限を受ける前に送信したメッセージは再送信されます。エージェントボットについては、Converseは完了した返信をキャッシュし、エージェントに再プロンプトすることなく次の試行で送信します（ただし、その間に新しいメッセージが届いた場合はこの限りではありません）。
 
-ターン以外の場所、たとえば独自のキュー投入済みジョブの中でレート制限を受けたリクエストは`RateLimitedException`を投げます。`retryAfter`メソッドを呼び出すことで、待機する秒数を取得できます：
+ターン以外の場所、たとえば独自のキュー投入済みジョブの中でレート制限を受けたリクエストは`RateLimitedException`を投げます。`retryAfter`メソッドを呼び出すことで、待機する秒数を取得できます。
 
 ```php
 use Laravel\Converse\Exceptions\RateLimitedException;
@@ -201,7 +201,7 @@ try {
 <a name="database-and-cache"></a>
 ### データベース、キャッシュ、ストレージ
 
-Converseはスレッドとメッセージをアプリケーションのデフォルトデータベースコネクションに保存し、ボットがスレッドに答えている間そのスレッドをロックするためにデフォルトキャッシュストアを使用します。キャッシュストアは[アトミックロック](/docs/{{version}}/cache#atomic-locks)をサポートしなければならず、複数のサーバにまたがってキューワーカを実行する場合は、すべてのワーカが同じキャッシュストアを共有しなければなりません。別のデータベースコネクションやキャッシュストアを選ぶ場合は、`CONVERSE_DB_CONNECTION`と`CONVERSE_CACHE_STORE`を設定してください：
+Converseはスレッドとメッセージをアプリケーションのデフォルトデータベースコネクションに保存し、ボットがスレッドに答えている間そのスレッドをロックするためにデフォルトキャッシュストアを使用します。キャッシュストアは[アトミックロック](/docs/{{version}}/cache#atomic-locks)をサポートしなければならず、複数のサーバにまたがってキューワーカを実行する場合は、すべてのワーカが同じキャッシュストアを共有しなければなりません。別のデータベースコネクションやキャッシュストアを選ぶ場合は、`CONVERSE_DB_CONNECTION`と`CONVERSE_CACHE_STORE`を設定してください。
 
 ```ini
 CONVERSE_DB_CONNECTION=pgsql
@@ -220,7 +220,7 @@ ConverseにはSlack、Telegram、GitHub、Microsoft Teams用のドライバが�
 <a name="slack"></a>
 ### Slack
 
-Slackボットを接続する最も速い方法は`converse:setup`です。まず[ボットを`slack`コネクションに登録](#webhooks)しておき、次に実行してください：
+Slackボットを接続する最も速い方法は`converse:setup`です。まず[ボットを`slack`コネクションに登録](#webhooks)しておき、次に実行してください。
 
 ```shell
 php artisan converse:setup slack
@@ -233,7 +233,7 @@ php artisan converse:setup slack
 
 Slack Appを自作する場合は、アプリケーションが公開HTTPS URLから到達可能で、ボットがまず[`slack`コネクションに登録](#webhooks)されていることを確認してください。Slackはアプリ作成直後に検証リクエストを送信するためです。ローカル開発中は、[Cloudflare Tunnel](https://developers.cloudflare.com/tunnel/)、[Expose](https://expose.dev)、[Ngrok](https://ngrok.com/)などのトンネルでアプリケーションを公開してください。
 
-[api.slack.com/apps](https://api.slack.com/apps)を開き、**Create New App**をクリックし、**From a manifest**を選んでワークスペースを選択してください。以下のマニフェストを貼り付け、`support`をボット名に、各URLをボットの[WebフックURL](#webhooks)に置き換えてください：
+[api.slack.com/apps](https://api.slack.com/apps)を開き、**Create New App**をクリックし、**From a manifest**を選んでワークスペースを選択してください。以下のマニフェストを貼り付け、`support`をボット名に、各URLをボットの[WebフックURL](#webhooks)に置き換えてください。
 
 ```json
 {
@@ -315,7 +315,7 @@ Slack Appを自作する場合は、アプリケーションが公開HTTPS URL�
 
 Slack Appを作成すると、リクエストURLがまだ検証されていない旨の警告がSlackから表示されます。これは想定どおりです。Converseは、署名シークレットを設定するまでSlackの検証リクエストを拒否するためです。
 
-ワークスペースにSlack Appをインストールし、**Install App**から「Bot User OAuth Token」を、**Basic Information**から「Signing Secret」をコピーして環境変数に入力してください：
+ワークスペースにSlack Appをインストールし、**Install App**から「Bot User OAuth Token」を、**Basic Information**から「Signing Secret」をコピーして環境変数に入力してください。
 
 ```ini
 SLACK_BOT_TOKEN=xoxb-your-bot-token
@@ -331,7 +331,7 @@ SLACK_WEBHOOK_SECRET=your-signing-secret
 <a name="telegram"></a>
 ### Telegram
 
-Telegramボットを接続する最も速い方法は`converse:setup`です。まず[ボットを`telegram`コネクションに登録](#webhooks)しておき、次に実行してください：
+Telegramボットを接続する最も速い方法は`converse:setup`です。まず[ボットを`telegram`コネクションに登録](#webhooks)しておき、次に実行してください。
 
 ```shell
 php artisan converse:setup telegram
@@ -342,7 +342,7 @@ php artisan converse:setup telegram
 <a name="configuring-telegram-manually"></a>
 #### Telegramを手作業で設定する
 
-ボットを自分で設定する場合は、[@BotFather](https://t.me/botfather)に`/newbot`を送信してください。ボットのトークン、`@`を除いたユーザー名、ランダムなWebフックシークレットを`.env`に追加してください。Telegramではシークレットに文字、数字、アンダースコア、ハイフンを使用できます：
+ボットを自分で設定する場合は、[@BotFather](https://t.me/botfather)に`/newbot`を送信してください。ボットのトークン、`@`を除いたユーザー名、ランダムなWebフックシークレットを`.env`に追加してください。Telegramではシークレットに文字、数字、アンダースコア、ハイフンを使用できます。
 
 ```ini
 TELEGRAM_BOT_TOKEN=123456789:your-bot-token
@@ -350,7 +350,7 @@ TELEGRAM_BOT_USERNAME=support_bot
 TELEGRAM_WEBHOOK_SECRET=your-random-secret
 ```
 
-次に、ボットトークン、WebフックURL、シークレットを置き換えて、ボットのWebフックURLとシークレットをTelegramに登録してください：
+次に、ボットトークン、WebフックURL、シークレットを置き換えて、ボットのWebフックURLとシークレットをTelegramに登録してください。
 
 ```shell
 curl -X POST "https://api.telegram.org/bot<your-bot-token>/setWebhook" \
@@ -368,7 +368,7 @@ Telegramでは各チャットがチャネルです。トピックが有効なグ
 
 GitHubでは、リポジトリがチャネル、各issueまたはpull requestがスレッド、各コメントがメッセージになります。ボットはGitHub Appとしてコメントを投稿します。
 
-GitHubボットを接続する最も速い方法は`converse:setup`です。まず[ボットを`github`コネクションに登録](#webhooks)しておき、次に実行してください：
+GitHubボットを接続する最も速い方法は`converse:setup`です。まず[ボットを`github`コネクションに登録](#webhooks)しておき、次に実行してください。
 
 ```shell
 php artisan converse:setup github
@@ -379,7 +379,7 @@ php artisan converse:setup github
 <a name="configuring-github-manually"></a>
 #### GitHubを手作業で設定する
 
-GitHub Appを自作する場合は、ユーザーまたは組織の**Settings > Developer settings > GitHub Apps**を開き、**New GitHub App**をクリックして、次の設定を行ってください：
+GitHub Appを自作する場合は、ユーザーまたは組織の**Settings > Developer settings > GitHub Apps**を開き、**New GitHub App**をクリックして、次の設定を行ってください。
 
 <div class="content-list" markdown="1">
 
@@ -391,7 +391,7 @@ GitHub Appを自作する場合は、ユーザーまたは組織の**Settings > 
 
 </div>
 
-アプリを作成したら、その「App ID」をコピーし、**Generate a private key**をクリックしてください。ボットが対象とするリポジトリにアプリをインストールし、App ID、秘密鍵、Webフックシークレットを`.env`に追加してください。キーは複数行にわたせるよう、二重引用符で囲むか、キーファイルを指す`file://` URLを渡してください：
+アプリを作成したら、その「App ID」をコピーし、**Generate a private key**をクリックしてください。ボットが対象とするリポジトリにアプリをインストールし、App ID、秘密鍵、Webフックシークレットを`.env`に追加してください。キーは複数行にわたせるよう、二重引用符で囲むか、キーファイルを指す`file://` URLを渡してください。
 
 ```ini
 GITHUB_APP_ID=123456
@@ -404,7 +404,7 @@ MIIEpAIBAAKCAQEA...
 GITHUB_PRIVATE_KEY=file:///path/to/your-app.private-key.pem
 ```
 
-GitHub Enterprise Serverでホストされているリポジトリについては、`config/converse.php`の`github`コネクションに、インスタンスのAPI URLを持つ`base_url`オプションを追加してください：
+GitHub Enterprise Serverでホストされているリポジトリについては、`config/converse.php`の`github`コネクションに、インスタンスのAPI URLを持つ`base_url`オプションを追加してください。
 
 ```php
 'github' => [
@@ -432,7 +432,7 @@ GitHubでは、イベントの[user](#bot-events) `id`メソッドは作成者�
 
 Microsoft Teamsでは、ボットとの個人チャットはダイレクトメッセージであり、グループチャットは単一スレッドのチャネルです。Teamsチャネルでは各投稿とその返信がスレッドを形成するため、ボットはメンションされた返信チェーンで答えます。
 
-Teamsボットを接続する最も速い方法は`converse:setup`です。まず[ボットを`teams`コネクションに登録](#webhooks)しておき、次に実行してください：
+Teamsボットを接続する最も速い方法は`converse:setup`です。まず[ボットを`teams`コネクションに登録](#webhooks)しておき、次に実行してください。
 
 ```shell
 php artisan converse:setup teams
@@ -443,7 +443,7 @@ php artisan converse:setup teams
 <a name="configuring-microsoft-teams-manually"></a>
 #### Microsoft Teamsを手作業で設定する
 
-ボットを自分で設定する場合は、[Teams Developer Portal](https://dev.teams.microsoft.com/bots)の**Tools > Bot management**を開いて新しいボットを作成してください。**Configure**で**HTTPS endpoint**を選択し、ボットの[WebフックURL](#webhooks)（例：`https://example.com/converse/support/teams`）を入力してください。**Client secrets**でシークレットを追加し、その値をコピーしてください。その後、ボットID、シークレット、Microsoft EntraテナントIDを`.env`に追加してください：
+ボットを自分で設定する場合は、[Teams Developer Portal](https://dev.teams.microsoft.com/bots)の**Tools > Bot management**を開いて新しいボットを作成してください。**Configure**で**HTTPS endpoint**を選択し、ボットの[WebフックURL](#webhooks)（例：`https://example.com/converse/support/teams`）を入力してください。**Client secrets**でシークレットを追加し、その値をコピーしてください。その後、ボットID、シークレット、Microsoft EntraテナントIDを`.env`に追加してください。
 
 ```ini
 TEAMS_CLIENT_ID=00000000-0000-0000-0000-000000000000
@@ -468,7 +468,7 @@ Converseは[カード](#cards)をAdaptive Cardsとして描画するため、ボ
 <a name="github-installation-tokens"></a>
 #### GitHubインストールアクセストークン
 
-GitHubのMCPサーバなど、別のGitHubクライアントがボットとして動作すべき場合があります。GitHub Appトークンに自分で署名する代わりに、GitHubドライバに`installationToken`メソッドでインストールアクセストークンを求めることができます。`Converse::connection`は任意のドライバを返す可能性があるため、呼び出す前に`GithubDriver`を確認してください：
+GitHubのMCPサーバなど、別のGitHubクライアントがボットとして動作すべき場合があります。GitHub Appトークンに自分で署名する代わりに、GitHubドライバに`installationToken`メソッドでインストールアクセストークンを求めることができます。`Converse::connection`は任意のドライバを返す可能性があるため、呼び出す前に`GithubDriver`を確認してください。
 
 ```php
 use Laravel\Converse\Drivers\Github\GithubDriver;
@@ -481,7 +481,7 @@ if ($github instanceof GithubDriver) {
 }
 ```
 
-デフォルトでは、このトークンは指定したリポジトリにのみ到達できるため、エージェントのツールに渡しても安全です。クライアントがGitHub Appのインストールが対象とするすべてのリポジトリを必要とする場合は、`scoped`引数を`false`に設定してください。Converseはその後、自身のGitHubリクエストに使用するのと同じトークンを返します：
+デフォルトでは、このトークンは指定したリポジトリにのみ到達できるため、エージェントのツールに渡しても安全です。クライアントがGitHub Appのインストールが対象とするすべてのリポジトリを必要とする場合は、`scoped`引数を`false`に設定してください。Converseはその後、自身のGitHubリクエストに使用するのと同じトークンを返します。
 
 ```php
 $token = $github->installationToken('laravel/converse', scoped: false);
@@ -492,7 +492,7 @@ GitHubインストールアクセストークンは1時間で期限切れにな�
 <a name="defining-bots"></a>
 ## ボットの定義
 
-ボットは`Converse`ファサードを使って`routes/bot.php`に登録します。`converse:install`を実行すると、すでに`assistant`ボットがそこに登録されています：
+ボットは`Converse`ファサードを使って`routes/bot.php`に登録します。`converse:install`を実行すると、すでに`assistant`ボットがそこに登録されています。
 
 ```php
 use App\Ai\Agents\Assistant;
@@ -506,7 +506,7 @@ Converse::agent('assistant', Assistant::class)
     ]);
 ```
 
-すべてのボットには名前、1つ以上の[コネクション](#configuration)、そして受信メッセージに答えるAIエージェントまたはハンドラがあります：
+すべてのボットには名前、1つ以上の[コネクション](#configuration)、そして受信メッセージに答えるAIエージェントまたはハンドラがあります。
 
 <div class="content-list" markdown="1">
 
@@ -517,7 +517,7 @@ Converse::agent('assistant', Assistant::class)
 
 エージェントボットは、スラッシュコマンドなどの特定イベントのためにハンドラとペアにすることもできます。両者の連携方法については、[エージェントとハンドラの組み合わせ](#combining-agents-and-handlers)をご確認ください。
 
-`php artisan make:bot SupportAgent --agent`でエージェントを生成するか、`php artisan make:bot DeployBot`でハンドラを生成してください。各クラスのカスタマイズ方法については、[エージェントボット](#agent-bots)と[ハンドラの作成](#creating-handlers)をご確認ください。`routes/bot.php`では、1つ以上のコネクション名に`connection`を、配列には`connections`を使って登録してください：
+`php artisan make:bot SupportAgent --agent`でエージェントを生成するか、`php artisan make:bot DeployBot`でハンドラを生成してください。各クラスのカスタマイズ方法については、[エージェントボット](#agent-bots)と[ハンドラの作成](#creating-handlers)をご確認ください。`routes/bot.php`では、1つ以上のコネクション名に`connection`を、配列には`connections`を使って登録してください。
 
 ```php
 use App\Ai\Agents\SupportAgent;
@@ -533,7 +533,7 @@ Converse::bot('deploy', DeployBot::class)
 
 ボットがスレッド内の新しいメッセージに答える1回を「ターン」と呼びます。Converseは1スレッドにつき同時に最大1ターンだけ実行します。
 
-登録されているすべてのボットとそのコネクションを確認するには、`converse:list` Artisanコマンドを実行してください：
+登録されているすべてのボットとそのコネクションを確認するには、`converse:list` Artisanコマンドを実行してください。
 
 ```shell
 php artisan converse:list
@@ -542,13 +542,13 @@ php artisan converse:list
 <a name="chatting-from-the-terminal"></a>
 ### ターミナルでのチャット
 
-ボットを構築中は、`converse:chat`を使ってターミナルでローカルにチャットできます：
+ボットを構築中は、`converse:chat`を使ってターミナルでローカルにチャットできます。
 
 ```shell
 php artisan converse:chat support
 ```
 
-アプリケーションのユーザーの1人としてチャットするには、ユーザーのIDを`--user`に渡してください。Converseはボットの`web`コネクションに設定されたガード（またはアプリケーションのデフォルトガード）でユーザーをロードし、[ユーザーリゾルバ](#identifying-web-users)を定義している場合はそれを通して実行します。各ボットイベントの`user`メソッドはそのユーザーを返し、エージェントボットはそれを[`$participant`](#agent-bots)として受け取ります（`web`コネクションと同様です）：
+アプリケーションのユーザーの1人としてチャットするには、ユーザーのIDを`--user`に渡してください。Converseはボットの`web`コネクションに設定されたガード（またはアプリケーションのデフォルトガード）でユーザーをロードし、[ユーザーリゾルバ](#identifying-web-users)を定義している場合はそれを通して実行します。各ボットイベントの`user`メソッドはそのユーザーを返し、エージェントボットはそれを[`$participant`](#agent-bots)として受け取ります（`web`コネクションと同様です）。
 
 ```shell
 php artisan converse:chat support --user=1
@@ -560,7 +560,7 @@ php artisan converse:chat support --user=1
 
 `/`で始まる行はスラッシュコマンドとして届きます（組み込みのターミナルチャットコマンドを除く。これらは`/help`と入力して一覧できます）。`exit`と入力するかEscapeを押すとチャットを終了します。コマンドはスレッドのIDを表示するため、後で`--thread`で会話を再開できます。ユーザーとの会話を再開する場合は、開始時と同じ`--user` IDを渡してください。
 
-アプリケーションにボットが1つだけ定義されている場合は、ボット名を省略できます。第2引数にメッセージを渡すことで、単一のプロンプトを送信して返信を表示し終了することもできます：
+アプリケーションにボットが1つだけ定義されている場合は、ボット名を省略できます。第2引数にメッセージを渡すことで、単一のプロンプトを送信して返信を表示し終了することもできます。
 
 ```shell
 php artisan converse:chat support "Where is my order?"
@@ -569,7 +569,7 @@ php artisan converse:chat support "Where is my order?"
 <a name="debouncing-messages"></a>
 ### メッセージのデバウンス
 
-人は1段落の代わりに短いメッセージを連続して送ることがよくあります。`debounce`を呼び出して、メッセージが届いてから数秒待ってからターンを開始することで、Converseが後続メッセージを同じターンにまとめます：
+人は1段落の代わりに短いメッセージを連続して送ることがよくあります。`debounce`を呼び出して、メッセージが届いてから数秒待ってからターンを開始することで、Converseが後続メッセージを同じターンにまとめます。
 
 ```php
 use App\Ai\Agents\SupportAgent;
@@ -585,13 +585,13 @@ Converse::agent('support', SupportAgent::class)
 <a name="middleware"></a>
 ### ミドルウェア
 
-ミドルウェアを使用すると、ボットが処理する前に受信ボットイベントを検査、変換、または破棄できます。`make:bot-middleware`で`app/Bots/Middleware`にミドルウェアクラスを生成してください：
+ミドルウェアを使用すると、ボットが処理する前に受信ボットイベントを検査、変換、または破棄できます。`make:bot-middleware`で`app/Bots/Middleware`にミドルウェアクラスを生成してください。
 
 ```shell
 php artisan make:bot-middleware EnsureUserIsEmployee
 ```
 
-`$next($event)`を呼び出すとイベントをボットに渡し、`null`を返すと破棄します：
+`$next($event)`を呼び出すとイベントをボットに渡し、`null`を返すと破棄します。
 
 ```php
 <?php
@@ -617,7 +617,7 @@ class EnsureUserIsEmployee
 }
 ```
 
-`routes/bot.php`で`middleware`を使ってボットにミドルウェアを付与してください。クラス名、クロージャ、ミドルウェアインスタンスを受け付けます：
+`routes/bot.php`で`middleware`を使ってボットにミドルウェアを付与してください。クラス名、クロージャ、ミドルウェアインスタンスを受け付けます。
 
 ```php
 use App\Ai\Agents\SupportAgent;
@@ -629,7 +629,7 @@ Converse::agent('support', SupportAgent::class)
     ->middleware(EnsureUserIsEmployee::class);
 ```
 
-たとえば、ボットをダイレクトメッセージに限定するには、他のすべてのイベントを破棄するクロージャを渡してください：
+たとえば、ボットをダイレクトメッセージに限定するには、他のすべてのイベントを破棄するクロージャを渡してください。
 
 ```php
 use App\Ai\Agents\SupportAgent;
@@ -656,7 +656,7 @@ Converseがターン中のメッセージをバッチして次のターンに[�
 <a name="agent-bots"></a>
 ### エージェントボット
 
-ボットのメッセージに答えるエージェントは、AI SDKの[`RemembersConversations`](/docs/{{version}}/ai-sdk#remembering-conversations)トレイトを使用し、各スレッドからの以前のメッセージを会話履歴に保持すべきです。`make:bot`を`--agent`付きで実行すると、そのトレイトがすでに適用されたエージェントが生成されます。また、AI SDKの`make:agent`コマンドで生成し、トレイトを自分で追加することもできます：
+ボットのメッセージに答えるエージェントは、AI SDKの[`RemembersConversations`](/docs/{{version}}/ai-sdk#remembering-conversations)トレイトを使用し、各スレッドからの以前のメッセージを会話履歴に保持すべきです。`make:bot`を`--agent`付きで実行すると、そのトレイトがすでに適用されたエージェントが生成されます。また、AI SDKの`make:agent`コマンドで生成し、トレイトを自分で追加することもできます。
 
 ```shell
 php artisan make:bot SupportAgent --agent
@@ -666,7 +666,7 @@ php artisan make:bot SupportAgent --agent
 
 Slack、Telegram、および`converse:chat`では、エージェントボットはスラッシュコマンドに答えません。スラッシュコマンドを処理するには、`HandlesCommands`を実装するハンドラと[エージェントをペア](#combining-agents-and-handlers)にしてください。`web`コネクションでは、`/`で始まるメッセージはボットのハンドラが`HandlesCommands`を実装している場合にのみスラッシュコマンドとして扱われます。そうでない場合は通常のメッセージとしてエージェントに届きます。
 
-デフォルトでは、エージェントボットはメンションされたすべてのスレッドをサブスクライブします。そのため、後続の返信には別のメンションは必要ありません。すべてのメッセージにメンションを必須とする場合は、`routes/bot.php`で`unsubscribeFromMentions`を呼び出してください：
+デフォルトでは、エージェントボットはメンションされたすべてのスレッドをサブスクライブします。そのため、後続の返信には別のメンションは必要ありません。すべてのメッセージにメンションを必須とする場合は、`routes/bot.php`で`unsubscribeFromMentions`を呼び出してください。
 
 ```php
 use App\Ai\Agents\SupportAgent;
@@ -677,7 +677,7 @@ Converse::agent('support', SupportAgent::class)
     ->unsubscribeFromMentions();
 ```
 
-実行時にどのエージェントがターンを処理するかを選ぶ必要がある場合は、`Converse::agent`にクロージャを渡してください。Converseは現在の`Thread`をクロージャに渡します：
+実行時にどのエージェントがターンを処理するかを選ぶ必要がある場合は、`Converse::agent`にクロージャを渡してください。Converseは現在の`Thread`をクロージャに渡します。
 
 ```php
 use App\Ai\Agents\ConciergeAgent;
@@ -691,7 +691,7 @@ Converse::agent('support', fn (Thread $thread) => $thread->isDirectMessage()
 )->connection('slack');
 ```
 
-クロージャは`$message`パラメータを宣言して最新の`BotEvent`を受け取ることもできます（送信者をエージェントに渡すなど）。スケジュールされたターンや[プロンプト送信](#prompting-agents)されたターンでは、そのユーザーは匿名です：
+クロージャは`$message`パラメータを宣言して最新の`BotEvent`を受け取ることもできます（送信者をエージェントに渡すなど）。スケジュールされたターンや[プロンプト送信](#prompting-agents)されたターンでは、そのユーザーは匿名です。
 
 ```php
 use App\Ai\Agents\SupportAgent;
@@ -702,7 +702,7 @@ Converse::agent('support', fn (BotEvent $message) => new SupportAgent($message->
     ->connection('slack');
 ```
 
-[`web`コネクション](#web-chat)では、または`--user`付きで[ターミナルでのチャット](#chatting-from-the-terminal)を行う場合、クロージャは`$participant`パラメータを宣言してチャットの所有者を受け取ることもできます。通常これはアプリケーションの認証済みユーザーであり、そのユーザー自身のレコードにクエリを限定するため、エージェントとそのツールに渡せます：
+[`web`コネクション](#web-chat)では、または`--user`付きで[ターミナルでのチャット](#chatting-from-the-terminal)を行う場合、クロージャは`$participant`パラメータを宣言してチャットの所有者を受け取ることもできます。通常これはアプリケーションの認証済みユーザーであり、そのユーザー自身のレコードにクエリを限定するため、エージェントとそのツールに渡せます。
 
 ```php
 use App\Ai\Agents\Assistant;
@@ -719,7 +719,7 @@ Converse::agent('assistant', fn (?User $participant) => new Assistant($participa
 <a name="agent-tools"></a>
 ### エージェントツール
 
-Converseは、現在のスレッドとやり取りするための組み込みツールをすべてのエージェントボットに提供します。これらのツールにより、エージェントはスレッド履歴の読み取り、ユーザーやチャネルの検索、添付ファイルのダウンロード、リアクションの追加・削除、スレッドサブスクリプションの管理ができます。ツールはケイパビリティごとにグループ化されています：
+Converseは、現在のスレッドとやり取りするための組み込みツールをすべてのエージェントボットに提供します。これらのツールにより、エージェントはスレッド履歴の読み取り、ユーザーやチャネルの検索、添付ファイルのダウンロード、リアクションの追加・削除、スレッドサブスクリプションの管理ができます。ツールはケイパビリティごとにグループ化されています。
 
 <div class="overflow-auto">
 
@@ -735,7 +735,7 @@ Converseは、現在のスレッドとやり取りするための組み込みツ
 
 Converseは現在のスレッドでサポートされているツールのみを登録します。たとえば、リアクションツールはプラットフォームが[リアクション](#capabilities)をサポートする場合にのみ登録され、`ListUsers`、`GetChannel`、`Subscribe`、`Unsubscribe`はダイレクトメッセージでは登録されません。Webチャットは単一ユーザーでチャネルがないため、`web`コネクションのエージェントはデフォルトツールを一切受け取りません。
 
-エージェントボットについて特定のデフォルトツールを無効にするには、`routes/bot.php`で`withoutTools`を呼び出してください：
+エージェントボットについて特定のデフォルトツールを無効にするには、`routes/bot.php`で`withoutTools`を呼び出してください。
 
 ```php
 use App\Ai\Agents\SupportAgent;
@@ -747,7 +747,7 @@ Converse::agent('support', SupportAgent::class)
     ->withoutTools([Subscribe::class]);
 ```
 
-`messaging`と`cards`グループはデフォルトで無効です。有効にするには、エージェントの`tools`メソッドから`Converse::tools()`を使ってそれらを返してください：
+`messaging`と`cards`グループはデフォルトで無効です。有効にするには、エージェントの`tools`メソッドから`Converse::tools()`を使ってそれらを返してください。
 
 ```php
 use Laravel\Converse\Facades\Converse;
@@ -768,7 +768,7 @@ public function tools(): iterable
 
 `cards`ツールにより、エージェントはボタン付きのインタラクティブな[カード](#cards)を送信できます。そのボタンの1つをクリックすると、エージェントの新しいターンが始まります。代わりにPHPコードでボタンクリックを処理するには、[エージェントをペア](#combining-agents-and-handlers)にし、[`HandlesActions`](#handling-button-clicks)を実装するハンドラで処理してください。ツールの承認ボタンは引き続きConverseが自動で処理します。
 
-Slackでは、エージェントの`tools`メソッドから`SendEphemeralMessage`も返すことで、ターンを開始したユーザーにのみ表示される返信を送信できます。グループ化されたツールとは異なり、`SendEphemeralMessage`はデフォルトで[承認が必要](#tool-approvals)です。確認なしで一時メッセージを送信させる場合は、`withoutApproval`を呼び出してください：
+Slackでは、エージェントの`tools`メソッドから`SendEphemeralMessage`も返すことで、ターンを開始したユーザーにのみ表示される返信を送信できます。グループ化されたツールとは異なり、`SendEphemeralMessage`はデフォルトで[承認が必要](#tool-approvals)です。確認なしで一時メッセージを送信させる場合は、`withoutApproval`を呼び出してください。
 
 ```php
 use Laravel\Converse\Ai\Tools\Slack\SendEphemeralMessage;
@@ -786,7 +786,7 @@ public function tools(): iterable
 }
 ```
 
-独自の[AI SDKツール](/docs/{{version}}/ai-sdk#tools)はConverseのツールと並行して実行されます。スレッドに基づいてカスタムツールを条件付きで登録するには、ツールに`shouldRegister`メソッドを追加してください。Converseは現在の`Thread`を渡し、型ヒントされた他の依存関係を[サービスコンテナ](/docs/{{version}}/container)から注入し、メソッドが`true`を返す場合のみツールを登録します：
+独自の[AI SDKツール](/docs/{{version}}/ai-sdk#tools)はConverseのツールと並行して実行されます。スレッドに基づいてカスタムツールを条件付きで登録するには、ツールに`shouldRegister`メソッドを追加してください。Converseは現在の`Thread`を渡し、型ヒントされた他の依存関係を[サービスコンテナ](/docs/{{version}}/container)から注入し、メソッドが`true`を返す場合のみツールを登録します。
 
 ```php
 use Laravel\Converse\Enums\Capability;
@@ -806,7 +806,7 @@ Converseは、ボットがスレッドに答えている場合にのみ`shouldRe
 <a name="using-the-current-thread-in-tools"></a>
 #### ツールでの現在のスレッドの使用
 
-カスタムツールも、カード送信などのように現在のスレッドに対して動作できます。[サービスコンテナ](/docs/{{version}}/container)から`Laravel\Converse\ThreadContext`を解決し、その`thread`メソッドを呼び出してください。ボット外でエージェントに直接プロンプトを送る場合は`null`を返します：
+カスタムツールも、カード送信などのように現在のスレッドに対して動作できます。[サービスコンテナ](/docs/{{version}}/container)から`Laravel\Converse\ThreadContext`を解決し、その`thread`メソッドを呼び出してください。ボット外でエージェントに直接プロンプトを送る場合は`null`を返します。
 
 ```php
 use App\Models\Order;
@@ -847,7 +847,7 @@ public function handle(Request $request): Stringable|string
 > [!NOTE]
 > ツールの承認には、`RemembersConversations`トレイトを使用するエージェントが必要です。
 
-Converseの組み込みツールグループはデフォルトで承認を必要としません。特定のツールに承認を必須とするには、そのクラス名をツールグループの`requireApproval`に渡してください：
+Converseの組み込みツールグループはデフォルトで承認を必要としません。特定のツールに承認を必須とするには、そのクラス名をツールグループの`requireApproval`に渡してください。
 
 ```php
 use Laravel\Converse\Ai\Tools\SendMessage;
@@ -874,7 +874,7 @@ public function tools(): iterable
 
 承認カードにはツールのすべての引数が完全に表示されます。引数がプラットフォームの表示容量を超える場合は、Converseはツールの実行を拒否し、リクエストが大きすぎて確認できなかった旨をスレッドでユーザーに通知します。
 
-チャットプラットフォームでは、保留中の承認はデフォルトで1時間後に期限切れになります。その期間を変更するには、`config/converse.php`の`turns`配列に秒単位で`approval_ttl`を追加してください：
+チャットプラットフォームでは、保留中の承認はデフォルトで1時間後に期限切れになります。その期間を変更するには、`config/converse.php`の`turns`配列に秒単位で`approval_ttl`を追加してください。
 
 ```php
 'turns' => [
@@ -883,7 +883,7 @@ public function tools(): iterable
 ],
 ```
 
-Converseは、承認がリクエストされたり決定されたりするにつれて、チャットプラットフォーム上で`ApprovalRequested`と`ApprovalResolved`[イベント](/docs/{{version}}/events)をディスパッチします。各決定を監査またはログに記録するには、`AppServiceProvider`の`boot`メソッドでリスナを登録してください：
+Converseは、承認がリクエストされたり決定されたりするにつれて、チャットプラットフォーム上で`ApprovalRequested`と`ApprovalResolved`[イベント](/docs/{{version}}/events)をディスパッチします。各決定を監査またはログに記録するには、`AppServiceProvider`の`boot`メソッドでリスナを登録してください。
 
 ```php
 use Illuminate\Support\Facades\Event;
@@ -906,7 +906,7 @@ public function boot(): void
 <a name="scheduled-turns"></a>
 ### スケジュールされたターン
 
-エージェントボットは、Laravelの[タスクスケジューラ](/docs/{{version}}/scheduling)を通してスケジュールで実行できます。`routes/bot.php`で、`schedule`をプロンプトと任意のスケジュール名で呼び出し、`in`で送信先を選んで、任意の[スケジューラ頻度メソッド](/docs/{{version}}/scheduling#schedule-frequency-options)をチェーンしてください：
+エージェントボットは、Laravelの[タスクスケジューラ](/docs/{{version}}/scheduling)を通してスケジュールで実行できます。`routes/bot.php`で、`schedule`をプロンプトと任意のスケジュール名で呼び出し、`in`で送信先を選んで、任意の[スケジューラ頻度メソッド](/docs/{{version}}/scheduling#schedule-frequency-options)をチェーンしてください。
 
 ```php
 use App\Ai\Agents\SupportAgent;
@@ -926,7 +926,7 @@ Converse::agent('support', SupportAgent::class)
 
 エージェントが報告するものがないと判断した場合（失敗したデプロイを投稿するよう求められたが失敗がなかった場合など）、Converseは何も送信しません。エージェントが投稿した場合は、ユーザーはボットをメンションせずにそのスレッドで返信できます。
 
-スケジュールはデフォルトでアプリケーションのタイムゾーンを使用します。すべてのスケジュールのデフォルトを変更するには、`.env`に`CONVERSE_SCHEDULES_TIMEZONE`を設定するか、単一のスケジュールに`timezone`をチェーンしてください：
+スケジュールはデフォルトでアプリケーションのタイムゾーンを使用します。すべてのスケジュールのデフォルトを変更するには、`.env`に`CONVERSE_SCHEDULES_TIMEZONE`を設定するか、単一のスケジュールに`timezone`をチェーンしてください。
 
 ```php
 ->weekdays()
@@ -936,7 +936,7 @@ Converse::agent('support', SupportAgent::class)
 
 ローカルマシンなど、スケジュールされたターンをすべて無効にするには、`.env`に`CONVERSE_SCHEDULES_ENABLED=false`を設定してください。
 
-登録されているすべてのスケジュールは`converse:schedule:list`で一覧でき、キューに即座にディスパッチする場合は`converse:schedule:run`を使用してください：
+登録されているすべてのスケジュールは`converse:schedule:list`で一覧でき、キューに即座にディスパッチする場合は`converse:schedule:run`を使用してください。
 
 ```shell
 php artisan converse:schedule:list
@@ -950,7 +950,7 @@ php artisan converse:schedule:run support daily-summary
 <a name="prompting-agents"></a>
 ### エージェントへのプロンプト送信
 
-アプリケーション内のイベントがエージェントターンをトリガーすべき場合（イベントリスナやキュー投入済みジョブ内の失敗したデプロイなど）、エージェントボットから取得したスレッドで`prompt`を呼び出してください。スケジュールされたターンと同様に、プロンプト送信されたターンはキューで実行されます：
+アプリケーション内のイベントがエージェントターンをトリガーすべき場合（イベントリスナやキュー投入済みジョブ内の失敗したデプロイなど）、エージェントボットから取得したスレッドで`prompt`を呼び出してください。スケジュールされたターンと同様に、プロンプト送信されたターンはキューで実行されます。
 
 ```php
 use Laravel\Converse\Facades\Converse;
@@ -960,7 +960,7 @@ Converse::bot('support')
     ->prompt("Deployment {$deployment->id} failed. Find out why and tell the team.");
 ```
 
-`key`引数を渡すとプロンプトを冪等にできます。Converseは同じスレッドで同じキーを持つ後続のプロンプトを無視します。これにより、再試行されたジョブが重複ターンをトリガーすることを防ぎます：
+`key`引数を渡すとプロンプトを冪等にできます。Converseは同じスレッドで同じキーを持つ後続のプロンプトを無視します。これにより、再試行されたジョブが重複ターンをトリガーすることを防ぎます。
 
 ```php
 ->prompt('Summarize the incident.', key: "incident-{$incident->id}");
@@ -976,13 +976,13 @@ Converse::bot('support')
 <a name="creating-handlers"></a>
 ### ハンドラの作成
 
-`make:bot` Artisanコマンドを使って`app/Bots`に新しいハンドラを生成してください：
+`make:bot` Artisanコマンドを使って`app/Bots`に新しいハンドラを生成してください。
 
 ```shell
 php artisan make:bot DeployBot
 ```
 
-Converseは[サービスコンテナ](/docs/{{version}}/container)を通してハンドラを解決します。そのため、コンストラクタに任意の依存関係を型ヒントできます。ハンドラが受け取るべき各イベントタイプについて、そのコントラクトを実装してください：
+Converseは[サービスコンテナ](/docs/{{version}}/container)を通してハンドラを解決します。そのため、コンストラクタに任意の依存関係を型ヒントできます。ハンドラが受け取るべき各イベントタイプについて、そのコントラクトを実装してください。
 
 ```php
 <?php
@@ -1004,7 +1004,7 @@ class DeployBot implements HandlesMentions
 }
 ```
 
-Converseは`Laravel\Converse\Contracts`にこれらのハンドラコントラクトを提供し、Converseがチェックする順序で一覧します：
+Converseは`Laravel\Converse\Contracts`にこれらのハンドラコントラクトを提供し、Converseがチェックする順序で一覧します。
 
 <div class="overflow-auto">
 
@@ -1030,7 +1030,7 @@ Converseはこのテーブルの最初に一致するメソッドしか呼び出
 <a name="bot-events"></a>
 ### ボットイベント
 
-各ハンドラメソッドは、`Laravel\Converse\BotEvents`からのイベントを受け取ります（`handleMention`に渡される`Message`イベントなど）。すべてのイベントは、イベントの[`Thread`](#threads)を返す`thread`メソッドを提供します：
+各ハンドラメソッドは、`Laravel\Converse\BotEvents`からのイベントを受け取ります（`handleMention`に渡される`Message`イベントなど）。すべてのイベントは、イベントの[`Thread`](#threads)を返す`thread`メソッドを提供します。
 
 <div class="overflow-auto">
 
@@ -1047,7 +1047,7 @@ Converseはこのテーブルの最初に一致するメソッドしか呼び出
 
 イベントの`user`メソッドは、`id`、`name`、`username`、`isBot`、`isAnonymous`メソッドを持つ`Laravel\Converse\User`インスタンスを返します。プラットフォームがそれらを提供しない場合は`name`と`username`は`null`を返し、`isAnonymous`はゲストやスケジュールされたターンについて`true`を返します。
 
-`Command`イベントでは、`name`は先頭のスラッシュを除いたコマンド名を返します：
+`Command`イベントでは、`name`は先頭のスラッシュを除いたコマンド名を返します。
 
 ```php
 use App\Jobs\DeployApplication;
@@ -1065,7 +1065,7 @@ public function handleCommand(Command $command): void
 }
 ```
 
-プラットフォームごとに絵文字の名前付けが異なるため、`is`を使ってリアクションを`Emoji`列挙型のケースと比較してください：
+プラットフォームごとに絵文字の名前付けが異なるため、`is`を使ってリアクションを`Emoji`列挙型のケースと比較してください。
 
 ```php
 use Laravel\Converse\BotEvents\Reaction;
@@ -1085,7 +1085,7 @@ public function handleReaction(Reaction $reaction): void
 <a name="linking-platform-accounts"></a>
 ### プラットフォームアカウントの連携
 
-すべてのプラットフォームは独自のユーザーIDを割り当てます（Slackの`U0123456789`など）。そのため、同じ人物でもプラットフォームごとに異なるIDを持ちます。Converseは各プラットフォームアカウントをアプリケーションのユーザーの1人に連携できます。まず、連携を保存するマイグレーションを公開して実行してください：
+すべてのプラットフォームは独自のユーザーIDを割り当てます（Slackの`U0123456789`など）。そのため、同じ人物でもプラットフォームごとに異なるIDを持ちます。Converseは各プラットフォームアカウントをアプリケーションのユーザーの1人に連携できます。まず、連携を保存するマイグレーションを公開して実行してください。
 
 ```shell
 php artisan vendor:publish --tag=converse-account-migrations
@@ -1095,7 +1095,7 @@ php artisan migrate
 
 このマイグレーションはアプリケーションのユーザーを`morphs`カラムに保存します。ユーザーがUUIDキーやULIDキーを持つ場合は、マイグレーション前に公開済みマイグレーションで`uuidMorphs`または`ulidMorphs`に変更してください。
 
-プラットフォームアカウントが連携されると、[ボットイベント](#bot-events)の`account`メソッドはそれを所有するアプリケーションのユーザーを返します。まだ誰もアカウントを連携していない場合は`null`を返します：
+プラットフォームアカウントが連携されると、[ボットイベント](#bot-events)の`account`メソッドはそれを所有するアプリケーションのユーザーを返します。まだ誰もアカウントを連携していない場合は`null`を返します。
 
 ```php
 public function handleMessage(Message $message): void
@@ -1106,7 +1106,7 @@ public function handleMessage(Message $message): void
 }
 ```
 
-エージェントボットのクロージャはWebチャットの[`$participant`](#agent-bots)と受信`$message`の両方を受け取れるため、1つのボット定義で、すべてのコネクションにわたってアプリケーションのユーザーを解決できます：
+エージェントボットのクロージャはWebチャットの[`$participant`](#agent-bots)と受信`$message`の両方を受け取れるため、1つのボット定義で、すべてのコネクションにわたってアプリケーションのユーザーを解決できます。
 
 ```php
 use App\Ai\Agents\SupportAgent;
@@ -1122,7 +1122,7 @@ Converse::agent('support', fn (?User $participant, Message $message) => new Supp
 <a name="requiring-linked-accounts"></a>
 #### 連携済みアカウントの必須化
 
-アカウントを連携した人にのみ答えるには、ボットに`RequireLinkedAccount`[ミドルウェア](#middleware)を追加してください：
+アカウントを連携した人にのみ答えるには、ボットに`RequireLinkedAccount`[ミドルウェア](#middleware)を追加してください。
 
 ```php
 use Laravel\Converse\Accounts\RequireLinkedAccount;
@@ -1134,7 +1134,7 @@ Converse::agent('support', SupportAgent::class)
 
 このミドルウェアは連携済みアカウントを持たない人からのイベントを破棄し、代わりにリンクを送信します。リンクを開いた人はそのプラットフォームアカウントの所有者になるため、ミドルウェアは送信者本人だけが見られる場所にのみリンクを送ります：ユーザーが書いた元のダイレクトメッセージ、一時メッセージとしてのSlack、Telegramではダイレクトメッセージです。ボットがTelegramユーザーに先にメッセージを送れない場合は、ダイレクトメッセージを送るよう求めます。ユーザーが連携するまで、ボットは同じリンクを提供し続けます。他のボットやTelegramチャネルからのイベントは連携できないため、ミドルウェアはリンクを送らずに破棄します。ミドルウェアはWebチャットやターミナルには適用されません。そこでは[コネクションのガードとゲスト設定](#web-chat)が誰がチャットできるかを決め、`account`メソッドは`null`を返します。
 
-リンクは`web`ミドルウェアと`auth`ミドルウェアの背後にある、アプリケーション内の確認ページを開きます。[Laravel Fortify](/docs/{{version}}/fortify)と同様に、Converseはこのページを同梱しません。そのため、`linkAccountView`メソッドを使って描画方法をConverseに指示すべきです（通常はアプリケーションの`AppServiceProvider`の`boot`メソッドで）。クロージャはプラットフォームアカウントを表す`PendingLink`を受け取ります：
+リンクは`web`ミドルウェアと`auth`ミドルウェアの背後にある、アプリケーション内の確認ページを開きます。[Laravel Fortify](/docs/{{version}}/fortify)と同様に、Converseはこのページを同梱しません。そのため、`linkAccountView`メソッドを使って描画方法をConverseに指示すべきです（通常はアプリケーションの`AppServiceProvider`の`boot`メソッドで）。クロージャはプラットフォームアカウントを表す`PendingLink`を受け取ります。
 
 ```php
 use Laravel\Converse\Accounts\PendingLink;
@@ -1147,7 +1147,7 @@ Converse::linkAccountView(fn (PendingLink $link) => view('accounts.link', [
 ]));
 ```
 
-ページではサインイン済みユーザーに確認を求め、リンクの`url`へ`POST`リクエストを送信すべきです。誰かがユーザーにそのユーザー自身のリンクを送って開くよう頼むことがあり、確認するとその人のチャットアカウントがユーザーとして動作できるようになります。そのため、ページにはプラットフォームとアカウントのハンドルを表示し、ボットにリンクを求めた場合にのみ進むようユーザーに伝えるべきです。表示名は偽装できるため、名前ではなくハンドルを表示してください：
+ページではサインイン済みユーザーに確認を求め、リンクの`url`へ`POST`リクエストを送信すべきです。誰かがユーザーにそのユーザー自身のリンクを送って開くよう頼むことがあり、確認するとその人のチャットアカウントがユーザーとして動作できるようになります。そのため、ページにはプラットフォームとアカウントのハンドルを表示し、ボットにリンクを求めた場合にのみ進むようユーザーに伝えるべきです。表示名は偽装できるため、名前ではなくハンドルを表示してください。
 
 ```blade
 <form method="POST" action="{{ $action }}">
@@ -1163,7 +1163,7 @@ Converse::linkAccountView(fn (PendingLink $link) => view('accounts.link', [
 
 ユーザーが確認すると、Converseはアカウントを連携し、`Laravel\Converse\Events\AccountLinked`イベントをディスパッチし、`converse.linked`としてコネクション名をセッションにフラッシュしながらブラウザを`/`にリダイレクトします。その後、ボットはユーザーにアカウントが接続されたことを伝え、連携前にユーザーが送信したメッセージに答えます。そのため、再送信する必要はありません。リダイレクトパス、これらのルートをガードするミドルウェア、リンクが有効な秒数は、`config/converse.php`設定ファイルの`accounts`セクションで変更できます。
 
-GitHubではすべてのコメントが公開されるため、ボットは代わりにGitHubでユーザーにサインインさせるリンクを投稿します。サインインによりGitHubアカウントの所有者が証明されるため、リンクを開いた他人は自分のアカウントしか連携できません。これに対応するには、GitHub AppのクライアントIDとクライアントシークレットを`.env`ファイルに追加し、アプリのコールバックURLとして`https://example.com/converse/accounts/github/callback`を追加してください。`converse:setup`コマンドはアプリ作成時に両方を行います。すでに存在するアプリについては、クライアントシークレットを生成し、GitHub上のアプリ設定でコールバックURLを追加してください。また、`config/converse.php`設定ファイルを公開している場合は、その`github`コネクションに`client_id`と`client_secret`オプションを追加してください：
+GitHubではすべてのコメントが公開されるため、ボットは代わりにGitHubでユーザーにサインインさせるリンクを投稿します。サインインによりGitHubアカウントの所有者が証明されるため、リンクを開いた他人は自分のアカウントしか連携できません。これに対応するには、GitHub AppのクライアントIDとクライアントシークレットを`.env`ファイルに追加し、アプリのコールバックURLとして`https://example.com/converse/accounts/github/callback`を追加してください。`converse:setup`コマンドはアプリ作成時に両方を行います。すでに存在するアプリについては、クライアントシークレットを生成し、GitHub上のアプリ設定でコールバックURLを追加してください。また、`config/converse.php`設定ファイルを公開している場合は、その`github`コネクションに`client_id`と`client_secret`オプションを追加してください。
 
 ```ini
 GITHUB_CLIENT_ID=Iv1.0123456789abcdef
@@ -1175,7 +1175,7 @@ GitHubログインは変わることがあり、新しいユーザーが他人�
 <a name="linking-accounts-from-your-application"></a>
 #### アプリケーションからのアカウント連携
 
-ユーザーは、設定ページなど、アプリケーションからも連携を開始できます。`linkCode`メソッドは、指定したユーザーとコネクションに対する短期有効なコードを作成します：
+ユーザーは、設定ページなど、アプリケーションからも連携を開始できます。`linkCode`メソッドは、指定したユーザーとコネクションに対する短期有効なコードを作成します。
 
 ```php
 use Laravel\Converse\Facades\Converse;
@@ -1188,7 +1188,7 @@ $code->url();  // https://t.me/your_bot?start=link-...
 
 ユーザーがダイレクトメッセージでコードをボットに送信すると、Converseはそのプラットフォームアカウントをそのユーザーに連携し、アカウントが接続された旨を返信します。最初にコードを送信した人が連携されるため、コードはサインイン済みユーザーにのみ表示すべきです。各コードは1回だけ有効であり、ボットが読めるチャネルやグループに投稿されたコードは直ちに無効になります。コードは、すでに別のユーザーに連携済みのプラットフォームアカウントを移動することは決してありません（その場合は、そのユーザーがまず連携を解除しなければなりません）。Telegramでは、`url`メソッドはボットとのチャットを開いてユーザー用のコードを送信するリンクを返します。GitHubでは、GitHubでユーザーにサインインさせるURLを返します。Slackでは`url`は`null`を返すため、コードを表示し、ダイレクトメッセージでボットに送信するようユーザーに求めるべきです。
 
-アカウントを自分で連携、検索、解除するには、`linkAccount`、`linkedAccount`、`unlinkAccount`メソッドを使用してください。すべての連携は`Laravel\Converse\Models\LinkedAccount`モデルとして保存されるため、`User`モデルにリレーションシップを追加してユーザーの連携を一覧したり削除したりできます：
+アカウントを自分で連携、検索、解除するには、`linkAccount`、`linkedAccount`、`unlinkAccount`メソッドを使用してください。すべての連携は`Laravel\Converse\Models\LinkedAccount`モデルとして保存されるため、`User`モデルにリレーションシップを追加してユーザーの連携を一覧したり削除したりできます。
 
 ```php
 use Illuminate\Database\Eloquent\Relations\MorphMany;
@@ -1213,7 +1213,7 @@ public function linkedAccounts(): MorphMany
 <a name="subscriptions"></a>
 ### サブスクリプション
 
-ハンドラが別のメンションなしにそのスレッドのすべての後続メッセージを受け取るべき場合は、スレッドで`subscribe`を呼び出してください。Converseはサブスクライブ中のスレッドの後続メッセージを`handleSubscribedMessage`にルーティングします：
+ハンドラが別のメンションなしにそのスレッドのすべての後続メッセージを受け取るべき場合は、スレッドで`subscribe`を呼び出してください。Converseはサブスクライブ中のスレッドの後続メッセージを`handleSubscribedMessage`にルーティングします。
 
 ```php
 use Laravel\Converse\BotEvents\Message;
@@ -1232,7 +1232,7 @@ public function handleMention(Message $message): void
 <a name="batched-messages"></a>
 ### バッチされたメッセージ
 
-ハンドラボットがターン中や[デバウンス中](#debouncing-messages)に届いたメッセージは、次のターンまで待機し、Converseは最新のメッセージをハンドラに渡します。`batch`を呼び出すと、ターン内のすべてのメッセージを古い順にイテレートできます：
+ハンドラボットがターン中や[デバウンス中](#debouncing-messages)に届いたメッセージは、次のターンまで待機し、Converseは最新のメッセージをハンドラに渡します。`batch`を呼び出すと、ターン内のすべてのメッセージを古い順にイテレートできます。
 
 ```php
 foreach ($message->batch() as $turnMessage) {
@@ -1245,7 +1245,7 @@ foreach ($message->batch() as $turnMessage) {
 <a name="combining-agents-and-handlers"></a>
 ### エージェントとハンドラの組み合わせ
 
-オープンエンドな会話をAIエージェントに処理させ、スラッシュコマンドやボタンクリックなどの特定イベントを独自のPHPコードに処理させたい場合があります。`routes/bot.php`でエージェントボットの`handler`にハンドラクラスを渡してください：
+オープンエンドな会話をAIエージェントに処理させ、スラッシュコマンドやボタンクリックなどの特定イベントを独自のPHPコードに処理させたい場合があります。`routes/bot.php`でエージェントボットの`handler`にハンドラクラスを渡してください。
 
 ```php
 use App\Ai\Agents\SupportAgent;
@@ -1266,7 +1266,7 @@ Converse::agent('support', SupportAgent::class)
 
 `Laravel\Converse\Thread`は、SlackスレッドやGitHub issueなど、プラットフォーム上の1つの会話スレッドを表します。AIツール内では、[スレッドコンテキスト](#using-the-current-thread-in-tools)を通してアクティブなスレッドにアクセスしてください。
 
-ターン外、たとえばキュー投入済みジョブから投稿するには、任意のボットで`thread`を使ってスレッドを取得してください。コネクション名、チャネルIDまたは名前、任意のスレッドIDを渡してください。スレッドIDがない場合、Converseはチャネルに直接投稿します（GitHubはこれをサポートしません）：
+ターン外、たとえばキュー投入済みジョブから投稿するには、任意のボットで`thread`を使ってスレッドを取得してください。コネクション名、チャネルIDまたは名前、任意のスレッドIDを渡してください。スレッドIDがない場合、Converseはチャネルに直接投稿します（GitHubはこれをサポートしません）。
 
 ```php
 use Laravel\Converse\Facades\Converse;
@@ -1280,7 +1280,7 @@ $issue = Converse::bot('support')->thread('github', 'laravel/converse', '42');
 
 `Converse::bot`は、エージェントボットでもハンドラボットでも、登録されている任意のボットを返します。[スケジュールされたターン](#scheduled-turns)の`in`と同様に、`thread`は`#support`などのチャネル名をプラットフォームIDに解決します。
 
-後でスレッドに返信するには（長時間実行ジョブが完了したときなど）、スレッドの`connection`、`channel()->id()`、`id`値を保存し、`thread`に渡し戻してください：
+後でスレッドに返信するには（長時間実行ジョブが完了したときなど）、スレッドの`connection`、`channel()->id()`、`id`値を保存し、`thread`に渡し戻してください。
 
 ```php
 $order->update([
@@ -1297,7 +1297,7 @@ Converse::bot('support')
 <a name="sending-messages"></a>
 ### メッセージの送信
 
-文字列、`Markdown`インスタンス、または[カード](#cards)を`send`に渡してください。`SentMessage`インスタンスを返します：
+文字列、`Markdown`インスタンス、または[カード](#cards)を`send`に渡してください。`SentMessage`インスタンスを返します。
 
 ```php
 use Laravel\Converse\Markdown;
@@ -1307,13 +1307,13 @@ $thread->send('Deployment complete.');
 $thread->send(Markdown::make('**Deployed**. See the [release notes](https://example.com).'));
 ```
 
-ユーザーをメンションするには、`Markdown`メッセージ内に`$thread->mention($user)`を埋め込んでください：
+ユーザーをメンションするには、`Markdown`メッセージ内に`$thread->mention($user)`を埋め込んでください。
 
 ```php
 $thread->send(Markdown::make('Reviewed by '.$thread->mention($message->user())));
 ```
 
-`sendEphemeral`を呼び出すと、イベントをトリガーしたユーザーにのみ表示されるメッセージを送信できます。一時メッセージがないプラットフォームでは、代わりにユーザーにダイレクトメッセージを送信し、ダイレクトメッセージ内では通常の返信を送信します。ターン外では、受信者を第2引数に渡してください：
+`sendEphemeral`を呼び出すと、イベントをトリガーしたユーザーにのみ表示されるメッセージを送信できます。一時メッセージがないプラットフォームでは、代わりにユーザーにダイレクトメッセージを送信し、ダイレクトメッセージ内では通常の返信を送信します。ターン外では、受信者を第2引数に渡してください。
 
 ```php
 $message->thread()->sendEphemeral('Only you can see this message.');
@@ -1326,7 +1326,7 @@ GitHubは一時メッセージもダイレクトメッセージもサポート�
 <a name="editing-deleting-and-reacting"></a>
 ### 編集、削除、リアクション
 
-`send`が返した`SentMessage`を編集、削除し、リアクションを付けることができます：
+`send`が返した`SentMessage`を編集、削除し、リアクションを付けることができます。
 
 ```php
 use Laravel\Converse\Enums\Emoji;
@@ -1339,13 +1339,13 @@ $sent->removeReaction(Emoji::ThumbsUp);
 $sent->delete();
 ```
 
-ハンドラでは受信`Message`に直接リアクションを付けることもできます（ボットが受け取ったことを確認するなど）：
+ハンドラでは受信`Message`に直接リアクションを付けることもできます（ボットが受け取ったことを確認するなど）。
 
 ```php
 $message->addReaction(Emoji::Eyes);
 ```
 
-メッセージIDしか持っていない場合（`Action`イベントや`Reaction`イベントの`$action->messageId()`など）、スレッドで`edit`、`delete`、`addReaction`、`removeReaction`を呼び出してください：
+メッセージIDしか持っていない場合（`Action`イベントや`Reaction`イベントの`$action->messageId()`など）、スレッドで`edit`、`delete`、`addReaction`、`removeReaction`を呼び出してください。
 
 ```php
 $thread->edit($messageId, 'All done!');
@@ -1361,7 +1361,7 @@ $thread->addReaction($messageId, Emoji::ThumbsUp);
 <a name="typing-indicators"></a>
 ### 入力中インジケーター
 
-`updateStatus`を呼び出すとプラットフォームの入力中インジケーターを表示し、`clearStatus`で非表示にします。Slackと`converse:chat`は渡したステータステキストも表示します（省略した場合は「is thinking...」がデフォルトです）。Slackはステータステキストをスレッド内でのみ表示し、TelegramとTeamsはテキストを無視します。GitHubのような入力中インジケーターがないプラットフォームでは、両メソッドとも何も行いません：
+`updateStatus`を呼び出すとプラットフォームの入力中インジケーターを表示し、`clearStatus`で非表示にします。Slackと`converse:chat`は渡したステータステキストも表示します（省略した場合は「is thinking...」がデフォルトです）。Slackはステータステキストをスレッド内でのみ表示し、TelegramとTeamsはテキストを無視します。GitHubのような入力中インジケーターがないプラットフォームでは、両メソッドとも何も行いません。
 
 ```php
 $thread->updateStatus('Searching the docs...');
@@ -1372,7 +1372,7 @@ $thread->clearStatus();
 <a name="thread-metadata"></a>
 ### スレッドメタデータ
 
-各スレッドは、ボットがターン間で状態を保持できるよう、キーと値のメタデータをデータベースに永続化できます：
+各スレッドは、ボットがターン間で状態を保持できるよう、キーと値のメタデータをデータベースに永続化できます。
 
 ```php
 $thread->putMeta('step', 'awaiting-order-number');
@@ -1387,7 +1387,7 @@ $thread->forgetMeta('step');
 <a name="message-history"></a>
 ### メッセージ履歴
 
-`messages`を呼び出すと、スレッドから最新順に最大500件のメッセージを取得できます。すでに読んだ最も古いメッセージIDを`cursor`に渡すと、さらに過去へページングできます。TelegramやTeamsのように履歴APIがないプラットフォームでは、代わりにそのスレッドについてデータベースに保存されたメッセージをConverseが返します：
+`messages`を呼び出すと、スレッドから最新順に最大500件のメッセージを取得できます。すでに読んだ最も古いメッセージIDを`cursor`に渡すと、さらに過去へページングできます。TelegramやTeamsのように履歴APIがないプラットフォームでは、代わりにそのスレッドについてデータベースに保存されたメッセージをConverseが返します。
 
 ```php
 foreach ($thread->messages(limit: 20) as $message) {
@@ -1397,7 +1397,7 @@ foreach ($thread->messages(limit: 20) as $message) {
 $older = $thread->messages(limit: 20, cursor: $message->id());
 ```
 
-`users`を呼び出すとボットを除くスレッドの人間参加者を一覧でき、`attachments`を呼び出すとスレッドについてConverseが保存したすべての添付ファイルを一覧できます。ユーザーの詳細を検索するには`getUser`を呼び出してください（ユーザールックアップをサポートしないプラットフォームでは`null`を返します）：
+`users`を呼び出すとボットを除くスレッドの人間参加者を一覧でき、`attachments`を呼び出すとスレッドについてConverseが保存したすべての添付ファイルを一覧できます。ユーザーの詳細を検索するには`getUser`を呼び出してください（ユーザールックアップをサポートしないプラットフォームでは`null`を返します）。
 
 ```php
 $user = $thread->getUser($userId);
@@ -1406,7 +1406,7 @@ $user = $thread->getUser($userId);
 <a name="channels-and-direct-messages"></a>
 ### チャネルとダイレクトメッセージ
 
-スレッド内で返信する代わりに親チャネルに投稿するには、`forChannel`を呼び出してください。チャネル自体を対象とする`Thread`を返します。すべてのGitHubコメントはissueまたはpull request上に存在するため、GitHubではチャネルスレッドは利用できません：
+スレッド内で返信する代わりに親チャネルに投稿するには、`forChannel`を呼び出してください。チャネル自体を対象とする`Thread`を返します。すべてのGitHubコメントはissueまたはpull request上に存在するため、GitHubではチャネルスレッドは利用できません。
 
 ```php
 $thread->forChannel()->send('Deployment v2.0 is live.');
@@ -1414,7 +1414,7 @@ $thread->forChannel()->send('Deployment v2.0 is live.');
 
 `channel`を呼び出すと、`id`、`name`、`memberCount`、`isDirectMessage`メソッドを持つ`Channel`インスタンスを取得できます。プラットフォームが提供しないフィールドは`null`です。
 
-ユーザーとのダイレクトメッセージを開始するには、ボットで`directMessage`を呼び出してください：
+ユーザーとのダイレクトメッセージを開始するには、ボットで`directMessage`を呼び出してください。
 
 ```php
 use Laravel\Converse\Facades\Converse;
@@ -1429,7 +1429,7 @@ Telegramでは、ボットはすでにチャットを開始したユーザーに
 <a name="capabilities"></a>
 ### ケイパビリティ
 
-各プラットフォームは異なる機能セットをサポートします。編集、削除、リアクション、添付ファイルの送信、一時メッセージの送信、ダイレクトメッセージの開始を、サポートしていないプラットフォームで行おうとすると、Converseは`UnsupportedCapabilityException`を投げます。事前に`supports`と`Capability`列挙型でサポートを確認してください：
+各プラットフォームは異なる機能セットをサポートします。編集、削除、リアクション、添付ファイルの送信、一時メッセージの送信、ダイレクトメッセージの開始を、サポートしていないプラットフォームで行おうとすると、Converseは`UnsupportedCapabilityException`を投げます。事前に`supports`と`Capability`列挙型でサポートを確認してください。
 
 ```php
 use Laravel\Converse\Enums\Capability;
@@ -1439,7 +1439,7 @@ if ($thread->supports(Capability::EditMessage)) {
 }
 ```
 
-このテーブルは、最も一般的な`Capability`列挙型ケースをどのプラットフォームがサポートするかを示します：
+このテーブルは、最も一般的な`Capability`列挙型ケースをどのプラットフォームがサポートするかを示します。
 
 <div class="overflow-auto">
 
@@ -1463,7 +1463,7 @@ if ($thread->supports(Capability::EditMessage)) {
 <a name="cards"></a>
 ## カード
 
-カードは、各ドライバがネイティブに描画する構造化メッセージです。SlackはBlock Kitブロックを受け取り、Telegramはインラインキーボード付きのフォーマット済みテキストを受け取り、GitHubはGitHub Flavored Markdownを受け取り、Microsoft TeamsはAdaptive Cardsを受け取ります。`web`コネクションでは、カードはボタンやメニューなしでフォールバックテキストのみを描画します：
+カードは、各ドライバがネイティブに描画する構造化メッセージです。SlackはBlock Kitブロックを受け取り、Telegramはインラインキーボード付きのフォーマット済みテキストを受け取り、GitHubはGitHub Flavored Markdownを受け取り、Microsoft TeamsはAdaptive Cardsを受け取ります。`web`コネクションでは、カードはボタンやメニューなしでフォールバックテキストのみを描画します。
 
 ```php
 use Laravel\Converse\Cards\Actions;
@@ -1493,7 +1493,7 @@ $thread->send(
 );
 ```
 
-Slackは通知にフォールバックテキストを表示し、他のプラットフォームはカードに表示可能なコンテンツがないときにそれを使用します。フォールバックテキストを省略すると、Converseはカードのタイトルにフォールバックします。`Laravel\Converse\Cards`名前空間は次の要素を提供します：
+Slackは通知にフォールバックテキストを表示し、他のプラットフォームはカードに表示可能なコンテンツがないときにそれを使用します。フォールバックテキストを省略すると、Converseはカードのタイトルにフォールバックします。`Laravel\Converse\Cards`名前空間は次の要素を提供します。
 
 <div class="overflow-auto">
 
@@ -1520,7 +1520,7 @@ Slackは通知にフォールバックテキストを表示し、他のプラッ
 <a name="handling-button-clicks"></a>
 ### ボタンクリックの処理
 
-ユーザーが`Button`をクリックすると、ハンドラが`HandlesActions`を実装している場合に、Converseは`Action`イベントをハンドラの`handleAction`メソッドに渡します。`actionId`を呼び出すとボタンのIDを読み取り、`value`を呼び出すとその値を読み取れます。通常はクリック処理後にカードを編集して、ボタンが再びクリックできないようにします：
+ユーザーが`Button`をクリックすると、ハンドラが`HandlesActions`を実装している場合に、Converseは`Action`イベントをハンドラの`handleAction`メソッドに渡します。`actionId`を呼び出すとボタンのIDを読み取り、`value`を呼び出すとその値を読み取れます。通常はクリック処理後にカードを編集して、ボタンが再びクリックできないようにします。
 
 ```php
 use App\Models\Order;
@@ -1543,7 +1543,7 @@ public function handleAction(Action $action): void
 }
 ```
 
-ボットで処理する代わりにクリックを別のアプリケーションに転送するには、公開HTTPS URLで`withCallbackUrl`を呼び出してください。Converseはキュー投入済みジョブから各クリックを投稿し、`once`をチェーンすると最初のクリックのみを配信します：
+ボットで処理する代わりにクリックを別のアプリケーションに転送するには、公開HTTPS URLで`withCallbackUrl`を呼び出してください。Converseはキュー投入済みジョブから各クリックを投稿し、`once`をチェーンすると最初のクリックのみを配信します。
 
 ```php
 use Laravel\Converse\Cards\Button;
@@ -1558,7 +1558,7 @@ Button::make('approve-refund')
 
 Converseはコールバックボタンを30日間キャッシュします。`once`ボタンの初回クリック後、またはボタンが期限切れになった後は、クリックは通常の`Action`イベントとしてボットにフォールバックします。そのため、`handleAction`は想定しないアクションIDを無視すべきです。
 
-Converseはすべてのコールバックリクエストに`CONVERSE_CALLBACKS_SIGNING_SECRET`を使って署名します。これは専用のランダムシークレットに設定しなければなりません。このシークレットなしでコールバックボタンを送信すると`InvalidActionCallbackException`を投げます。受信アプリケーションもConverseを使用している場合は、エンドポイントに`converse.signed`ミドルウェアを付与してください。署名が無効、タイムスタンプが5分を超えてずれている、nonceがリプレイされている場合に、`converse.signed`は`403`で応答します。ConverseはCSRFトークンを送信しないため、ルートは`routes/api.php`で定義するか、CSRF保護から除外してください：
+Converseはすべてのコールバックリクエストに`CONVERSE_CALLBACKS_SIGNING_SECRET`を使って署名します。これは専用のランダムシークレットに設定しなければなりません。このシークレットなしでコールバックボタンを送信すると`InvalidActionCallbackException`を投げます。受信アプリケーションもConverseを使用している場合は、エンドポイントに`converse.signed`ミドルウェアを付与してください。署名が無効、タイムスタンプが5分を超えてずれている、nonceがリプレイされている場合に、`converse.signed`は`403`で応答します。ConverseはCSRFトークンを送信しないため、ルートは`routes/api.php`で定義するか、CSRF保護から除外してください。
 
 ```php
 use Illuminate\Support\Facades\Route;
@@ -1568,13 +1568,13 @@ Route::post('/webhooks/refunds', function () {
 })->middleware('converse.signed');
 ```
 
-タイムスタンプウィンドウを狭めたり広げたりするには、ミドルウェアパラメータとして秒数を渡してください：
+タイムスタンプウィンドウを狭めたり広げたりするには、ミドルウェアパラメータとして秒数を渡してください。
 
 ```php
 ->middleware('converse.signed:60');
 ```
 
-受信アプリケーションがConverseを使用していない場合は、共有シークレットを`services.converse.signing_secret`などの設定値に保存し、`Converse-Signature`を自分で検証してください。そのヘッダには`v1=`の後に、`Converse-Timestamp`、`Converse-Nonce`、生のリクエストボディをピリオドで連結したもののHMAC SHA-256ハッシュが入ります。`Converse-Timestamp`が古すぎるリクエストは拒否してください：
+受信アプリケーションがConverseを使用していない場合は、共有シークレットを`services.converse.signing_secret`などの設定値に保存し、`Converse-Signature`を自分で検証してください。そのヘッダには`v1=`の後に、`Converse-Timestamp`、`Converse-Nonce`、生のリクエストボディをピリオドで連結したもののHMAC SHA-256ハッシュが入ります。`Converse-Timestamp`が古すぎるリクエストは拒否してください。
 
 ```php
 use Illuminate\Http\Request;
@@ -1595,7 +1595,7 @@ Route::post('/webhooks/refunds', function (Request $request) {
 <a name="menus"></a>
 ### メニュー
 
-`Select`要素と`RadioSelect`要素も、ユーザーがオプションを選ぶと`Action`イベントを送信します。`actionId`はメニューのIDを返し、`value`は選択されたオプションの値を返します：
+`Select`要素と`RadioSelect`要素も、ユーザーがオプションを選ぶと`Action`イベントを送信します。`actionId`はメニューのIDを返し、`value`は選択されたオプションの値を返します。
 
 ```php
 use Laravel\Converse\Cards\Actions;
@@ -1614,7 +1614,7 @@ Slackは`Select`をドロップダウンメニューとして、`RadioSelect`を
 <a name="link-buttons"></a>
 ### リンクボタン
 
-ボタンがボットに`Action`イベントを送信する代わりにユーザーのブラウザでURLを直接開くべき場合は、`LinkButton`を使用してください：
+ボタンがボットに`Action`イベントを送信する代わりにユーザーのブラウザでURLを直接開くべき場合は、`LinkButton`を使用してください。
 
 ```php
 use Laravel\Converse\Cards\LinkButton;
@@ -1625,7 +1625,7 @@ LinkButton::make('View the order', 'https://example.com/orders/1042');
 <a name="raw-platform-payloads"></a>
 ### プラットフォームの生ペイロード
 
-`Card`が提供する範囲を超えるプラットフォーム固有のフォーマットが必要な場合は、ドライバ名と生ペイロードを`withRaw`に渡してください。他のプラットフォームは引き続き標準カードを描画します：
+`Card`が提供する範囲を超えるプラットフォーム固有のフォーマットが必要な場合は、ドライバ名と生ペイロードを`withRaw`に渡してください。他のプラットフォームは引き続き標準カードを描画します。
 
 ```php
 use Laravel\Converse\Cards\Card;
@@ -1638,13 +1638,13 @@ Card::make('Release notes')
     ]]);
 ```
 
-GitHubについては、コメントのMarkdownを生ペイロードの`body`キーに入れてください：
+GitHubについては、コメントのMarkdownを生ペイロードの`body`キーに入れてください。
 
 ```php
 ->withRaw('github', ['body' => "> [!TIP]\n> **Version 2.0** has shipped."]);
 ```
 
-Microsoft Teamsについては、Adaptive Card自体を生ペイロードとして渡してください：
+Microsoft Teamsについては、Adaptive Card自体を生ペイロードとして渡してください。
 
 ```php
 ->withRaw('teams', [
@@ -1657,7 +1657,7 @@ Microsoft Teamsについては、Adaptive Card自体を生ペイロードとし�
 <a name="attachments"></a>
 ## 添付ファイル
 
-メッセージをボットに渡す前に、Converseは添付ファイルをダウンロードし、設定済みの添付ファイルディスクに保存します。保存済みファイルは`$message->attachments()`で読み取ってください：
+メッセージをボットに渡す前に、Converseは添付ファイルをダウンロードし、設定済みの添付ファイルディスクに保存します。保存済みファイルは`$message->attachments()`で読み取ってください。
 
 ```php
 foreach ($message->attachments() as $attachment) {
@@ -1671,7 +1671,7 @@ foreach ($message->attachments() as $attachment) {
 
 デフォルトでは、Converseはメッセージあたり最大5ファイルまで、各ファイル最大10MBまでを受け付けます（画像、PDF、プレーンテキスト、CSVファイルに限定）。Converseはファイル名ではなく内容から各ファイルのMIMEタイプを検証します。これらの制限は`config/converse.php`の`attachments`で調整でき、`mime_types`は`image/*`などのワイルドカードを受け付けます。同じ制限は[`web`コネクション](#web-chat)のアップロードにも適用されます。これを超えるメッセージは`422`レスポンスで拒否されます。
 
-これらのチェックに失敗したファイルは保存されません。スキップされたファイルは`unavailableAttachments`で確認し、各ファイルが拒否された理由は`unavailable`で読み取ってください：
+これらのチェックに失敗したファイルは保存されません。スキップされたファイルは`unavailableAttachments`で確認し、各ファイルが拒否された理由は`unavailable`で読み取ってください。
 
 ```php
 foreach ($message->unavailableAttachments() as $attachment) {
@@ -1686,7 +1686,7 @@ GitHubはボットに添付ファイルを送信しないため、GitHubでは`a
 > [!WARNING]
 > ユーザーがこれらのファイルをアップロードするため、Converseは公開ディスクへの保存を拒否します。キューワーカがWebサーバとは別のサーバで実行される場合は、両プロセスがファイルにアクセスできるよう、S3などの[オブジェクトストレージ](#database-and-cache)を使用してください。
 
-ボットからファイルを送信するには、`Attachment`インスタンスと任意のキャプションを`sendAttachment`に渡してください：
+ボットからファイルを送信するには、`Attachment`インスタンスと任意のキャプションを`sendAttachment`に渡してください。
 
 ```php
 use Laravel\Converse\Attachment;
@@ -1710,7 +1710,7 @@ ConverseはアプリケーションのWebページ内に直接チャットを動
 <a name="rendering-the-chat"></a>
 ### チャットの描画
 
-Webチャットを手作業で配線するには、まずWebチャットマイグレーションを公開して実行してください。各Webターンとそのイベントを保存するテーブルを作成します：
+Webチャットを手作業で配線するには、まずWebチャットマイグレーションを公開して実行してください。各Webターンとそのイベントを保存するテーブルを作成します。
 
 ```shell
 php artisan vendor:publish --tag=converse-web-migrations
@@ -1718,7 +1718,7 @@ php artisan vendor:publish --tag=converse-web-migrations
 php artisan migrate
 ```
 
-次に、`routes/bot.php`でボットを`web`コネクションに登録してください：
+次に、`routes/bot.php`でボットを`web`コネクションに登録してください。
 
 ```php
 use App\Ai\Agents\Assistant;
@@ -1734,7 +1734,7 @@ Converse::agent('assistant', Assistant::class)
 
 `web`コネクションは、メッセージ送信、イベントストリーミング、添付ファイルのダウンロード、ターンのキャンセル用のルートを登録します。これらのルートは`config/converse.php`の`middleware`の下に一覧されたすべてのミドルウェアを適用します（デフォルトは`['web']`）。[ボットミドルウェア](#middleware)もWebターンで実行されます。
 
-次に、`Converse::chat`でチャットpropsをInertiaページに渡してください。そのpropsには、認証済みユーザーとボットとの最新のスレッド、およびボットのエンドポイントのURLが含まれます。サインイン済みユーザーがチャットを所有するよう、ページルートを`auth`ミドルウェアで保護してください。[ゲストを許可](#allowing-guests)しない限り、認証済みユーザーなしで`Converse::chat`を呼び出すと`AuthenticationException`を投げ、ボットのルートは`401`で応答します：
+次に、`Converse::chat`でチャットpropsをInertiaページに渡してください。そのpropsには、認証済みユーザーとボットとの最新のスレッド、およびボットのエンドポイントのURLが含まれます。サインイン済みユーザーがチャットを所有するよう、ページルートを`auth`ミドルウェアで保護してください。[ゲストを許可](#allowing-guests)しない限り、認証済みユーザーなしで`Converse::chat`を呼び出すと`AuthenticationException`を投げ、ボットのルートは`401`で応答します。
 
 ```php
 use Illuminate\Support\Facades\Route;
@@ -1748,7 +1748,7 @@ Route::get('/chat', function () {
 })->middleware('auth')->name('chat');
 ```
 
-フレームワーク用のフロントエンドパッケージをインストールしてください：
+フレームワーク用のフロントエンドパッケージをインストールしてください。
 
 ```shell tab=React
 npm install @laravel/converse-react
@@ -1758,7 +1758,7 @@ npm install @laravel/converse-react
 npm install @laravel/converse-vue
 ```
 
-最後に、ページの`chat` propで`Chat`コンポーネントを描画してください。そのレンダプロップまたはスロットは、スレッドの`messages`、ユーザーの下書き用の`composer`、`isAwaitingContent`を公開します。`composer.submit`を呼び出すと下書きを送信してクリアし、`composer.clear`は送信せずに空にします。返信がまだコンテンツなしで始まった間は`isAwaitingContent`が`true`を返すため、「Thinking...」インジケーターを表示できます：
+最後に、ページの`chat` propで`Chat`コンポーネントを描画してください。そのレンダプロップまたはスロットは、スレッドの`messages`、ユーザーの下書き用の`composer`、`isAwaitingContent`を公開します。`composer.submit`を呼び出すと下書きを送信してクリアし、`composer.clear`は送信せずに空にします。返信がまだコンテンツなしで始まった間は`isAwaitingContent`が`true`を返すため、「Thinking...」インジケーターを表示できます。
 
 ```tsx tab=React
 import { Chat } from "@laravel/converse-react";
@@ -1828,7 +1828,7 @@ defineProps<{ chat: ChatPayload }>();
 
 返信がストリーミングされるにつれて各新しいプロンプトをトランスクリプトの先頭までスクロールするには、[トランスクリプトのスクロール](#scrolling-the-transcript)をご確認ください。
 
-チャットの`status`値は現在の状態を追跡します：`ready`、`submitted`、`streaming`、`resuming`、`error`。たとえば、`status`が`submitted`または`streaming`の間はステータスメッセージを表示してください：
+チャットの`status`値は現在の状態を追跡します：`ready`、`submitted`、`streaming`、`resuming`、`error`。たとえば、`status`が`submitted`または`streaming`の間はステータスメッセージを表示してください。
 
 ```tsx tab=React
 <Chat chat={chat}>
@@ -1854,7 +1854,7 @@ defineProps<{ chat: ChatPayload }>();
 
 メッセージの`id`はターンが終わると永続化されたデータベースIDに更新されますが、`key`は一定に保たれます。ReactやVueがターンの終わりにメッセージをリマウントしないよう、描画するメッセージは常に`message.key`でキー付けしてください。
 
-ConverseはHTMLではなくMarkdownをブラウザにストリーミングします。返信のストリーミング中は、そのMarkdownが一時的に不完全になる場合があります（閉じられていないリンクなど）。`message.content`を`renderStreamingMarkdown`に渡してください。安全でない入力をエスケープし、Reactの`dangerouslySetInnerHTML`やVueの`v-html`に安全なHTMLを返します：
+ConverseはHTMLではなくMarkdownをブラウザにストリーミングします。返信のストリーミング中は、そのMarkdownが一時的に不完全になる場合があります（閉じられていないリンクなど）。`message.content`を`renderStreamingMarkdown`に渡してください。安全でない入力をエスケープし、Reactの`dangerouslySetInnerHTML`やVueの`v-html`に安全なHTMLを返します。
 
 ```tsx tab=React
 import { renderStreamingMarkdown } from "@laravel/converse-react";
@@ -1888,7 +1888,7 @@ import { renderStreamingMarkdown } from "@laravel/converse-vue";
 
 この動作を有効にするには、`composer.container`をスクロール可能なトランスクリプト要素の`ref`として付与し、すべてのユーザーメッセージ要素に`promptAttribute`を追加し、トランスクリプトの末尾に`composer.spacerStyle`を持つ空要素を配置してください。スペーサーにより、最新のプロンプトが先頭までスクロールするのに十分な空間が下部に作られます。
 
-トランスクリプトコンテナがページではなくスクロールされるため、フルページのチャットでは、スクロール可能なコンテナをビューポートを満たすflexカラム内のフォームの上に配置します。`converse:install`がスカフォールドするチャットはすでにこのレイアウトを使用しています：
+トランスクリプトコンテナがページではなくスクロールされるため、フルページのチャットでは、スクロール可能なコンテナをビューポートを満たすflexカラム内のフォームの上に配置します。`converse:install`がスカフォールドするチャットはすでにこのレイアウトを使用しています。
 
 ```tsx tab=React
 import { promptAttribute } from "@laravel/converse-react";
@@ -1934,7 +1934,7 @@ import { promptAttribute } from "@laravel/converse-vue";
 
 ヘッダを描画するレイアウト（スターターキットのアプリレイアウトなど）の中では、ビューポート全体ではなくヘッダの下の空間を満たすようカラムのサイズを決めてください。
 
-デフォルトでは、`Chat`は各新しいプロンプトをスクロール可能なコンテナの上端から24ピクセル下に固定します。そのオフセットは、スクロール可能な要素の`scroll-padding-top`で変更してください。`Chat`は各新しいプロンプトごとにそのプロパティを読むため、オフセットはブレークポイントに応答できます：
+デフォルトでは、`Chat`は各新しいプロンプトをスクロール可能なコンテナの上端から24ピクセル下に固定します。そのオフセットは、スクロール可能な要素の`scroll-padding-top`で変更してください。`Chat`は各新しいプロンプトごとにそのプロパティを読むため、オフセットはブレークポイントに応答できます。
 
 ```tsx tab=React
 <div ref={composer.container} className="overflow-y-auto scroll-pt-6 md:scroll-pt-12">
@@ -1944,7 +1944,7 @@ import { promptAttribute } from "@laravel/converse-vue";
 <div :ref="composer.container" class="overflow-y-auto scroll-pt-6 md:scroll-pt-12">
 ```
 
-`Chat`の`anchorOffset` propにピクセル数を渡すこともできます。これはCSSプロパティを上書きします：
+`Chat`の`anchorOffset` propにピクセル数を渡すこともできます。これはCSSプロパティを上書きします。
 
 ```tsx tab=React
 <Chat chat={chat} anchorOffset={48}>
@@ -1961,7 +1961,7 @@ import { promptAttribute } from "@laravel/converse-vue";
 <a name="running-web-turns"></a>
 ### Webターンの実行
 
-`web`コネクションは`config/converse.php`で設定します：
+`web`コネクションは`config/converse.php`で設定します。
 
 ```php
 'web' => [
@@ -1983,13 +1983,13 @@ import { promptAttribute } from "@laravel/converse-vue";
 <a name="streaming-and-polling"></a>
 #### ストリーミングとポーリング
 
-デフォルトでは、ブラウザはサーバ送信イベントストリームで各ターンのイベントを読み、ターン実行中はPHPワーカを開いたままにします。長いターン中にPHPワーカが占有されるのを避けるには、`CONVERSE_WEB_TRANSPORT`でポーリングに切り替えてください：
+デフォルトでは、ブラウザはサーバ送信イベントストリームで各ターンのイベントを読み、ターン実行中はPHPワーカを開いたままにします。長いターン中にPHPワーカが占有されるのを避けるには、`CONVERSE_WEB_TRANSPORT`でポーリングに切り替えてください。
 
 ```ini
 CONVERSE_WEB_TRANSPORT=poll
 ```
 
-ポーリングでは、ブラウザは2秒ごとに（またはコネクションに設定された`poll_interval`秒ごとに）新しいイベントを確認します。そのため、回答はトークンごとのストリーミングではなく短いチャンクで届きます。単一ボットのトランスポートを`routes/bot.php`で設定することもできます。その場合は`poll`または`stream`を使い、任意の間隔（秒）を渡してください：
+ポーリングでは、ブラウザは2秒ごとに（またはコネクションに設定された`poll_interval`秒ごとに）新しいイベントを確認します。そのため、回答はトークンごとのストリーミングではなく短いチャンクで届きます。単一ボットのトランスポートを`routes/bot.php`で設定することもできます。その場合は`poll`または`stream`を使い、任意の間隔（秒）を渡してください。
 
 ```php
 use App\Ai\Agents\Assistant;
@@ -2000,7 +2000,7 @@ Converse::agent('assistant', Assistant::class)
     ->poll(5);
 ```
 
-Converseは各ユーザーがスレッドのストリームをフォローする回数を1分あたり10回までに制限します。これにより、1人の訪問者がストリームを繰り返し開いてワーカを占有することを防ぎます。ポーリングとキャッチアップリクエストはレート制限されません。この制限を調整するには、`AppServiceProvider`の`boot`メソッドで`converse-stream`[レートリミタ](/docs/{{version}}/routing#rate-limiting)を定義してください：
+Converseは各ユーザーがスレッドのストリームをフォローする回数を1分あたり10回までに制限します。これにより、1人の訪問者がストリームを繰り返し開いてワーカを占有することを防ぎます。ポーリングとキャッチアップリクエストはレート制限されません。この制限を調整するには、`AppServiceProvider`の`boot`メソッドで`converse-stream`[レートリミタ](/docs/{{version}}/routing#rate-limiting)を定義してください。
 
 ```php
 use Illuminate\Cache\RateLimiting\Limit;
@@ -2019,7 +2019,7 @@ RateLimiter::for('converse-stream', function (Request $request) {
 <a name="limiting-turns"></a>
 #### ターンの制限
 
-すべてのターンはAIプロバイダを呼び出す可能性があるため、Converseは各ユーザーについて、すべてのスレッドにわたってボットあたり1分10ターンに制限します。[ゲスト](#allowing-guests)が新しいセッションを開始してセッションごとのカウンタをリセットできる可能性があるため、Converseは同じIPアドレスを共有するすべてのゲストもボットあたり1分30ターンに上限を設定します。重複やスレッドがロックされている間に送信されたメッセージなどの拒否されたリクエストは、この制限には数えられません。制限をカスタマイズするには、`AppServiceProvider`の`boot`メソッドで`converse-send`[レートリミタ](/docs/{{version}}/routing#rate-limiting)を定義してください：
+すべてのターンはAIプロバイダを呼び出す可能性があるため、Converseは各ユーザーについて、すべてのスレッドにわたってボットあたり1分10ターンに制限します。[ゲスト](#allowing-guests)が新しいセッションを開始してセッションごとのカウンタをリセットできる可能性があるため、Converseは同じIPアドレスを共有するすべてのゲストもボットあたり1分30ターンに上限を設定します。重複やスレッドがロックされている間に送信されたメッセージなどの拒否されたリクエストは、この制限には数えられません。制限をカスタマイズするには、`AppServiceProvider`の`boot`メソッドで`converse-send`[レートリミタ](/docs/{{version}}/routing#rate-limiting)を定義してください。
 
 ```php
 use Illuminate\Cache\RateLimiting\Limit;
@@ -2033,7 +2033,7 @@ RateLimiter::for('converse-send', function (Request $request) {
 
 制限をユーザーとボットでキー付けすることで、各ボットに別々のクォータが与えられます。`web`コネクションでカスタム[`guard`](#identifying-web-users)を使用している場合は、そのガードからユーザーを読んでください（`$request->user('admin')`など）。ターンのレート制限を無効にするには`Limit::none()`を返してください。Converseはターンのレスポンス生成前に制限を確認するため、`converse-send`は`after`制限をサポートしません。
 
-複数の制限を一緒に返すこともできます。たとえば、バーストを止めるための1分あたりの制限と、ユーザーごとのAI支出に上限を設定するための1日あたりの制限を組み合わせます：
+複数の制限を一緒に返すこともできます。たとえば、バーストを止めるための1分あたりの制限と、ユーザーごとのAI支出に上限を設定するための1日あたりの制限を組み合わせます。
 
 ```php
 RateLimiter::for('converse-send', function (Request $request) {
@@ -2046,7 +2046,7 @@ RateLimiter::for('converse-send', function (Request $request) {
 });
 ```
 
-ユーザーが制限を超えると、Converseは`429`で応答します。チャットは[`errorCode`](#handling-errors)を`rate_limited`に設定し、`error`に待機秒数を入力します。`Chat`はそのメッセージを、待機中に送信されたメッセージとともに自動的に再キューし、クールダウンが終わったら送信します。`waitingUntil`は終了タイムスタンプをエポックミリ秒で保持し、`waitingSeconds`は毎秒カウントダウンするため、ライブカウントダウンを表示できます：
+ユーザーが制限を超えると、Converseは`429`で応答します。チャットは[`errorCode`](#handling-errors)を`rate_limited`に設定し、`error`に待機秒数を入力します。`Chat`はそのメッセージを、待機中に送信されたメッセージとともに自動的に再キューし、クールダウンが終わったら送信します。`waitingUntil`は終了タイムスタンプをエポックミリ秒で保持し、`waitingSeconds`は毎秒カウントダウンするため、ライブカウントダウンを表示できます。
 
 ```tsx tab=React
 {waitingSeconds !== null && <p>Sending again in {waitingSeconds}s.</p>}
@@ -2056,7 +2056,7 @@ RateLimiter::for('converse-send', function (Request $request) {
 <p v-if="waitingSeconds !== null">Sending again in {{ waitingSeconds }}s.</p>
 ```
 
-Converseは各ユーザーについて、すべてのスレッドにわたってボットあたり同時に実行されるターンを最大3ターンにも上限を設定し、その上限を超えると`429`と`concurrent_turn_limit`エラーコードで応答します。上限は`config/converse.php`の`web`コネクションで`concurrent_turns`を使って変更してください：
+Converseは各ユーザーについて、すべてのスレッドにわたってボットあたり同時に実行されるターンを最大3ターンにも上限を設定し、その上限を超えると`429`と`concurrent_turn_limit`エラーコードで応答します。上限は`config/converse.php`の`web`コネクションで`concurrent_turns`を使って変更してください。
 
 ```php
 'web' => [
@@ -2071,13 +2071,13 @@ Converseは各ユーザーについて、すべてのスレッドにわたって
 <a name="paginating-messages"></a>
 ### メッセージのペジネーション
 
-[Inertia](https://inertiajs.com)アプリケーションでは、`Converse::chat`は最新の50件のメッセージをInertiaスクロールpropとしてロードします。ページサイズは`perPage`で変更してください：
+[Inertia](https://inertiajs.com)アプリケーションでは、`Converse::chat`は最新の50件のメッセージをInertiaスクロールpropとしてロードします。ページサイズは`perPage`で変更してください。
 
 ```php
 'chat' => Converse::chat('assistant')->perPage(20),
 ```
 
-ユーザーが上にスクロールするにつれて古いメッセージをロードするには、`infiniteScrollProps`をInertiaの`InfiniteScroll`コンポーネントにスプレッドしてください（メッセージのみをその中に入れてください）：
+ユーザーが上にスクロールするにつれて古いメッセージをロードするには、`infiniteScrollProps`をInertiaの`InfiniteScroll`コンポーネントにスプレッドしてください（メッセージのみをその中に入れてください）。
 
 ```tsx tab=React
 import { InfiniteScroll } from "@inertiajs/react";
@@ -2114,7 +2114,7 @@ Inertia以外では、`infiniteScrollProps`は`null`であり、チャットprop
 <a name="starting-new-threads"></a>
 ### 新しいスレッドの開始
 
-ユーザーの最新のスレッドを再開する代わりに新しいスレッドを開始するには、`Converse::chat`に`new: true`を渡してください。「New conversation」ボタンを構築するには、`new_conversation`をセッションにフラッシュしてチャットに戻るリダイレクトを行うPOSTルートを追加し、そのセッションフラグを`Converse::chat`に転送してください：
+ユーザーの最新のスレッドを再開する代わりに新しいスレッドを開始するには、`Converse::chat`に`new: true`を渡してください。「New conversation」ボタンを構築するには、`new_conversation`をセッションにフラッシュしてチャットに戻るリダイレクトを行うPOSTルートを追加し、そのセッションフラグを`Converse::chat`に転送してください。
 
 ```php
 use Illuminate\Http\Request;
@@ -2135,7 +2135,7 @@ Route::post('/chat/new', function () {
 
 フラッシュされた値は1リクエストだけ持続するため、リダイレクトで新しいスレッドが1つ開かれます。ユーザーがそのスレッドでメッセージを送信したら、ページの再ロードでその新しいスレッドが再開されます。
 
-Inertiaページでは、ボタンをInertiaの`Form`コンポーネントでラップし、送信時に`chat.messages`をリセットしてください。そうしないと、`InfiniteScroll`が同一ページ訪問間でスクロール状態を保持し、前のスレッドの古いメッセージを表示します：
+Inertiaページでは、ボタンをInertiaの`Form`コンポーネントでラップし、送信時に`chat.messages`をリセットしてください。そうしないと、`InfiniteScroll`が同一ページ訪問間でスクロール状態を保持し、前のスレッドの古いメッセージを表示します。
 
 ```tsx tab=React
 import { Form } from "@inertiajs/react";
@@ -2162,7 +2162,7 @@ import { Form } from "@inertiajs/vue3";
 
 `composer`を使う以外にも、チャットの`send`関数でプログラムからメッセージを送信できます。デフォルトでは、ターン実行中に送信されたメッセージはそのターンが終わるまでブラウザで待機します。`queued`は保留中のメッセージを公開し、ページの再ロードではブラウザメモリにのみ存在するため破棄されます。
 
-ターン中のメッセージの動作は、`Chat`の`queue` propで制御してください：
+ターン中のメッセージの動作は、`Chat`の`queue` propで制御してください。
 
 <div class="content-list" markdown="1">
 
@@ -2172,7 +2172,7 @@ import { Form } from "@inertiajs/vue3";
 
 </div>
 
-たとえば、ユーザーが新しいメッセージを送信するたびに進行中の返信を中断するには、次のようにしてください：
+たとえば、ユーザーが新しいメッセージを送信するたびに進行中の返信を中断するには、次のようにしてください。
 
 ```tsx tab=React
 <Chat chat={chat} queue="interrupt">
@@ -2186,7 +2186,7 @@ import { Form } from "@inertiajs/vue3";
 
 ユーザーが手作業で返信を停止できるようにするには、`cancel`を呼び出してください。すでにストリーミングされた部分的な回答は画面に表示されたままになります。
 
-Webチャットはターン実行中にのみサーバから更新を読み取るため、別のブラウザタブやデバイスから送信されたメッセージは通常、次の送信または再ロードで表示されます。更新を早めに取得するには、`Chat`へのrefを通して`sync`を呼び出してください（[ブロードキャストイベント](/docs/{{version}}/broadcasting)が届いたときなど）：
+Webチャットはターン実行中にのみサーバから更新を読み取るため、別のブラウザタブやデバイスから送信されたメッセージは通常、次の送信または再ロードで表示されます。更新を早めに取得するには、`Chat`へのrefを通して`sync`を呼び出してください（[ブロードキャストイベント](/docs/{{version}}/broadcasting)が届いたときなど）。
 
 ```tsx tab=React
 import { Chat, type ChatPayload, type ChatRef } from "@laravel/converse-react";
@@ -2224,7 +2224,7 @@ function onThreadChanged() {
 </template>
 ```
 
-Converseはターン開始時と完了時に`WebTurnAccepted`と`WebTurnFinished`をディスパッチします。両イベントとも`thread`と`owner`を公開するため、`sync`がスレッドストリームから新しいイベントを直接取得することから、ペイロードなしで所有者のプライベートチャネルに軽量なpingをブロードキャストできます：
+Converseはターン開始時と完了時に`WebTurnAccepted`と`WebTurnFinished`をディスパッチします。両イベントとも`thread`と`owner`を公開するため、`sync`がスレッドストリームから新しいイベントを直接取得することから、ペイロードなしで所有者のプライベートチャネルに軽量なpingをブロードキャストできます。
 
 ```php
 use App\Models\User;
@@ -2249,7 +2249,7 @@ Event::listen(function (WebTurnAccepted|WebTurnFinished $event) {
 <a name="sending-files-from-the-browser"></a>
 ### ブラウザからのファイル送信
 
-コンポーザーはメッセージの下書きと一緒にファイルを添付できます。ユーザーがファイルを選択または貼り付けしたときに`composer.addFiles`を、`composer.removeFile`を切り離すために、保留中の添付ファイルを描画するために`composer.files`を読んでください。コンポーザーを送信すると、添付ファイルが下書きと一緒に送信されます：
+コンポーザーはメッセージの下書きと一緒にファイルを添付できます。ユーザーがファイルを選択または貼り付けしたときに`composer.addFiles`を、`composer.removeFile`を切り離すために、保留中の添付ファイルを描画するために`composer.files`を読んでください。コンポーザーを送信すると、添付ファイルが下書きと一緒に送信されます。
 
 ```tsx tab=React
 <form
@@ -2326,7 +2326,7 @@ function pickedFiles(event: Event): File[] {
 
 各選択後にファイルinputをクリアすることで、ユーザーは同じファイルを再度選択できます。
 
-`composer.accept`はファイルinputの`accept`属性に許可されたMIMEタイプを提供します。コンポーザーはファイルが追加されるにつれて[添付ファイルの制限](#attachments)に対してもファイル検証を行い、アップロード前に無効なファイルを捕捉します。拒否されたファイルとその理由は`composer.rejectedFiles`に一覧されます：
+`composer.accept`はファイルinputの`accept`属性に許可されたMIMEタイプを提供します。コンポーザーはファイルが追加されるにつれて[添付ファイルの制限](#attachments)に対してもファイル検証を行い、アップロード前に無効なファイルを捕捉します。拒否されたファイルとその理由は`composer.rejectedFiles`に一覧されます。
 
 ```tsx tab=React
 {composer.rejectedFiles.map(({ file, reason }, index) => (
@@ -2347,7 +2347,7 @@ function pickedFiles(event: Event): File[] {
 
 ブラウザはファイル名だけからMIMEタイプを推測するため、コンポーザーはテキストファイルやMIMEタイプが報告されていないファイルをサーバに通します。サーバ側ではConverseがファイル内容を検査します。
 
-`send`にファイルを直接渡すこともでき、メッセージにテキストなしでファイルを含めることもできます：
+`send`にファイルを直接渡すこともでき、メッセージにテキストなしでファイルを含めることもできます。
 
 ```ts
 send("Here is the receipt.", { files: [file] });
@@ -2364,7 +2364,7 @@ Converseは[他のプラットフォームからの添付ファイル](#attachme
 <a name="approving-tools-in-the-browser"></a>
 ### ブラウザでのツールの承認
 
-エージェントが[ツールの承認](#tool-approvals)のために一時停止すると、そのメッセージステータスは`awaiting_approval`になり、`message.approvals`が待機中のすべてのツール呼び出しを一覧します。そのメッセージ上に保留中の承認を描画し、**Approve**ボタンと**Reject**ボタンを`approve`と`reject`に配線してください：
+エージェントが[ツールの承認](#tool-approvals)のために一時停止すると、そのメッセージステータスは`awaiting_approval`になり、`message.approvals`が待機中のすべてのツール呼び出しを一覧します。そのメッセージ上に保留中の承認を描画し、**Approve**ボタンと**Reject**ボタンを`approve`と`reject`に配線してください。
 
 ```tsx tab=React
 <Chat chat={chat}>
@@ -2416,7 +2416,7 @@ Converseは[他のプラットフォームからの添付ファイル](#attachme
 
 チャットの`pendingApprovals`値も、最新の保留中メッセージ上の承認を公開します。そのため、トランスクリプトの外（メッセージフォームの上など）に承認プロンプトを描画できます。
 
-ターンが複数のツール呼び出しで一度に一時停止した場合、`approve`と`reject`は各決定を承認IDでキー付けされた`decisions`に収集し、すべてのツール呼び出しに回答がある時点で全決定を一緒に送信します。`decisions`を使って、ユーザーがすでに回答した項目を表示してください：
+ターンが複数のツール呼び出しで一度に一時停止した場合、`approve`と`reject`は各決定を承認IDでキー付けされた`decisions`に収集し、すべてのツール呼び出しに回答がある時点で全決定を一緒に送信します。`decisions`を使って、ユーザーがすでに回答した項目を表示してください。
 
 ```tsx tab=React
 {decisions[approval.id] && <p>Waiting for the other approvals...</p>}
@@ -2426,7 +2426,7 @@ Converseは[他のプラットフォームからの添付ファイル](#attachme
 <p v-if="decisions[approval.id]">Waiting for the other approvals...</p>
 ```
 
-すべての決定を1回の呼び出しで送信するには、承認IDのマップを`respond`に渡してください：
+すべての決定を1回の呼び出しで送信するには、承認IDのマップを`respond`に渡してください。
 
 ```ts
 await respond({
@@ -2440,7 +2440,7 @@ Webターンが承認のために一時停止したときにConverseは`WebAppro
 <a name="reacting-to-the-chat"></a>
 ### チャットへのリアクション
 
-`Chat`の`onToolResult`コールバックは、ツール呼び出しが結果を返すと直ちに起動します。エージェントのツールがアプリケーションデータを変更した場合は、`onToolResult`を使って影響を受けるInertia propsを更新してください：
+`Chat`の`onToolResult`コールバックは、ツール呼び出しが結果を返すと直ちに起動します。エージェントのツールがアプリケーションデータを変更した場合は、`onToolResult`を使って影響を受けるInertia propsを更新してください。
 
 ```tsx tab=React
 <Chat chat={chat} onToolResult={() => router.reload({ only: ["todos"] })}>
@@ -2452,7 +2452,7 @@ Webターンが承認のために一時停止したときにConverseは`WebAppro
 
 コールバックは、`toolName`、`input`、`output`、`errorText`、`state`（`complete`、`error`、`denied`のいずれか）を持つツール呼び出しパートを受け取ります。[承認](#approving-tools-in-the-browser)が必要なツールについては、ユーザーが承認を解決した後に`onToolResult`が実行されます。
 
-`onFinish`コールバックは各ターン終了時のボットのメッセージを受け取ります。承認のための一時停止も現在のターンを終了させるため、`message.status`が`awaiting_approval`になる場合があります：
+`onFinish`コールバックは各ターン終了時のボットのメッセージを受け取ります。承認のための一時停止も現在のターンを終了させるため、`message.status`が`awaiting_approval`になる場合があります。
 
 ```tsx tab=React
 <Chat chat={chat} onFinish={(message) => console.log(message.content)}>
@@ -2469,7 +2469,7 @@ Webターンが承認のために一時停止したときにConverseは`WebAppro
 <a name="handling-errors"></a>
 ### エラーの処理
 
-リクエストが失敗すると、ユーザーのメッセージは画面に残り、`error`はエラーメッセージを保持します。再試行するには`retry`を、閉じるには`clearError`を呼び出してください。ハンドラボットは失敗したターンをリプレイしないため、再試行ボタンを描画する前に`can.retry`を確認してください：
+リクエストが失敗すると、ユーザーのメッセージは画面に残り、`error`はエラーメッセージを保持します。再試行するには`retry`を、閉じるには`clearError`を呼び出してください。ハンドラボットは失敗したターンをリプレイしないため、再試行ボタンを描画する前に`can.retry`を確認してください。
 
 ```tsx tab=React
 <Chat chat={chat}>
@@ -2507,7 +2507,7 @@ Webターンが承認のために一時停止したときにConverseは`WebAppro
 
 `error`と並行して、`errorCode`は機械可読なコードを提供します（ユーザーがもはや保留中ではない承認に回答したときの`approval_mismatch`など）。サーバが（[添付ファイルの制限](#attachments)を超えるアップロードなど）`422`でリクエストを拒否した場合、`validationErrors`はフィールド名でキー付けされたエラーを保持します。`clearError`を呼び出すと3つの値すべてがリセットされます。
 
-リクエスト失敗時に副作用を実行するには、`Chat`に`onError`コールバックを渡してください：
+リクエスト失敗時に副作用を実行するには、`Chat`に`onError`コールバックを渡してください。
 
 ```tsx tab=React
 <Chat chat={chat} onError={(error) => console.error(error)}>
@@ -2520,13 +2520,13 @@ Webターンが承認のために一時停止したときにConverseは`WebAppro
 <a name="identifying-web-users"></a>
 ### Webユーザーの識別
 
-デフォルトでは、Converseは各Webチャットをアプリケーションのデフォルト認証ガードにサインインしているユーザーと関連付けます。別のガード（管理パネルガードなど）を使用するには、`config/converse.php`の`web`コネクションに`guard`を設定し、一致するミドルウェア（`auth:admin`など）でチャットページルートを保護してください：
+デフォルトでは、Converseは各Webチャットをアプリケーションのデフォルト認証ガードにサインインしているユーザーと関連付けます。別のガード（管理パネルガードなど）を使用するには、`config/converse.php`の`web`コネクションに`guard`を設定し、一致するミドルウェア（`auth:admin`など）でチャットページルートを保護してください。
 
 ```php
 'guard' => 'admin',
 ```
 
-Webチャットを`User`モデルではなく（`TeamMember`など）別のものにスコープする場合は、`AppServiceProvider`の`boot`メソッドで`Converse::resolveUsersUsing`にクロージャを登録してください。そのクロージャは受信`Request`とWebコネクション名を受け取ります：
+Webチャットを`User`モデルではなく（`TeamMember`など）別のものにスコープする場合は、`AppServiceProvider`の`boot`メソッドで`Converse::resolveUsersUsing`にクロージャを登録してください。そのクロージャは受信`Request`とWebコネクション名を受け取ります。
 
 ```php
 use App\Models\TeamMember;
@@ -2548,7 +2548,7 @@ public function boot(): void
 
 リゾルバは`--user`付きの[ターミナルチャット](#chatting-from-the-terminal)中にも実行されます。その場合、Converseはターミナルコネクション名と、その`user`メソッドがそのガードからロードしたユーザーを返すリクエストを渡します。
 
-`web`コネクションでは、すべてのボットイベントの`user`メソッドは解決済みモデルのキーと`name`属性から構築された`Laravel\Converse\User`を返します。そのフィールドをカスタマイズするには、`User`モデル上、またはリゾルバが返すモデル上に`toConverseUser`を定義してください：
+`web`コネクションでは、すべてのボットイベントの`user`メソッドは解決済みモデルのキーと`name`属性から構築された`Laravel\Converse\User`を返します。そのフィールドをカスタマイズするには、`User`モデル上、またはリゾルバが返すモデル上に`toConverseUser`を定義してください。
 
 ```php
 use Laravel\Converse\User as ConverseUser;
@@ -2569,7 +2569,7 @@ public function toConverseUser(): ConverseUser
 <a name="allowing-guests"></a>
 ### ゲストの許可
 
-デフォルトでは、Converseはサインインしていない訪問者からのWebチャットリクエストをブロックします。`web`コネクションでゲストを許可するには、`config/converse.php`で`guests`を`true`に設定するか、`.env`に`CONVERSE_WEB_GUESTS=true`を設定してください：
+デフォルトでは、Converseはサインインしていない訪問者からのWebチャットリクエストをブロックします。`web`コネクションでゲストを許可するには、`config/converse.php`で`guests`を`true`に設定するか、`.env`に`CONVERSE_WEB_GUESTS=true`を設定してください。
 
 ```php
 'guests' => true,
@@ -2579,7 +2579,7 @@ public function toConverseUser(): ConverseUser
 
 ゲストがページをロードできるよう、チャットページルートから`auth`ミドルウェアと`verified`ミドルウェアを削除してください。Converseは各ゲストのスレッドをそのセッションにスコープし、すべてのボットイベントの`user`メソッドは匿名ユーザーを返します。
 
-コネクション全体を開かずに単一ボットについてゲストを許可するには、`routes/bot.php`で`allowGuests`を呼び出してください。これはコネクションの`guests`オプションよりも優先されます：
+コネクション全体を開かずに単一ボットについてゲストを許可するには、`routes/bot.php`で`allowGuests`を呼び出してください。これはコネクションの`guests`オプションよりも優先されます。
 
 ```php
 use App\Ai\Agents\SalesAgent;
@@ -2590,7 +2590,7 @@ Converse::agent('sales', SalesAgent::class)
     ->allowGuests();
 ```
 
-コネクションがゲストを許可している場合でも特定ボットでゲストをブロックするには、`false`を渡してください：
+コネクションがゲストを許可している場合でも特定ボットでゲストをブロックするには、`false`を渡してください。
 
 ```php
 use App\Ai\Agents\BillingAgent;
@@ -2601,7 +2601,7 @@ Converse::agent('billing', BillingAgent::class)
     ->allowGuests(false);
 ```
 
-各Webコネクションは別々のルートとオプションを登録するため、同時ターン数を少なくするなど、より厳しい制限を持つ専用の`guest`コネクションを定義することもできます。サインイン済みユーザーは`web`に留まります：
+各Webコネクションは別々のルートとオプションを登録するため、同時ターン数を少なくするなど、より厳しい制限を持つ専用の`guest`コネクションを定義することもできます。サインイン済みユーザーは`web`に留まります。
 
 ```php
 'guest' => [
@@ -2612,7 +2612,7 @@ Converse::agent('billing', BillingAgent::class)
 ],
 ```
 
-`routes/bot.php`で両コネクションにボットを登録し、公開ページでは`Converse::chat`に`connection: 'guest'`を渡してください：
+`routes/bot.php`で両コネクションにボットを登録し、公開ページでは`Converse::chat`に`connection: 'guest'`を渡してください。
 
 ```php
 Converse::agent('sales', SalesAgent::class)
@@ -2626,7 +2626,7 @@ Converse::agent('sales', SalesAgent::class)
 <a name="building-your-own-chat"></a>
 ### 独自のチャットの構築
 
-`Chat`コンポーネントはWebチャットを描画する推奨方法です。内部では、Reactの`useChat`フックとVueのコンポーサブルをラップしており、マークアップを描画せずに同じチャット状態とアクションを公開します。コンポーネント構造を完全に制御したい場合は`useChat`を直接呼び出し、コンポーザーと[トランスクリプトのスクロール](#scrolling-the-transcript)を自分で配線してください：
+`Chat`コンポーネントはWebチャットを描画する推奨方法です。内部では、Reactの`useChat`フックとVueのコンポーサブルをラップしており、マークアップを描画せずに同じチャット状態とアクションを公開します。コンポーネント構造を完全に制御したい場合は`useChat`を直接呼び出し、コンポーザーと[トランスクリプトのスクロール](#scrolling-the-transcript)を自分で配線してください。
 
 ```tsx tab=React
 import { useChat, type ChatPayload } from "@laravel/converse-react";
@@ -2653,7 +2653,7 @@ Vueでは、チャットペイロードをゲッターとして渡してくだ�
 <a name="custom-drivers"></a>
 ## カスタムドライバ
 
-別のチャットプラットフォームを連携するには、`AppServiceProvider`の`boot`メソッドで`Converse::extend`を使ってカスタムドライバを登録してください：
+別のチャットプラットフォームを連携するには、`AppServiceProvider`の`boot`メソッドで`Converse::extend`を使ってカスタムドライバを登録してください。
 
 ```php
 use App\Bots\Drivers\DiscordDriver;
@@ -2668,7 +2668,7 @@ public function boot(): void
 }
 ```
 
-次に、そのドライバを使うコネクションを`config/converse.php`で設定してください：
+次に、そのドライバを使うコネクションを`config/converse.php`で設定してください。
 
 ```php
 'connections' => [
@@ -2679,7 +2679,7 @@ public function boot(): void
 ],
 ```
 
-`Laravel\Converse\Drivers\Driver`を継承し、受信Webフックペイロードをボットイベントに変換する`events`と、`sendMessage`を実装してください。Webフックを受け付けるには、`ReceivesWebhooks`も実装し、`verify`でリクエストの真正性を検証してください：
+`Laravel\Converse\Drivers\Driver`を継承し、受信Webフックペイロードをボットイベントに変換する`events`と、`sendMessage`を実装してください。Webフックを受け付けるには、`ReceivesWebhooks`も実装し、`verify`でリクエストの真正性を検証してください。
 
 ```php
 <?php
@@ -2724,7 +2724,7 @@ class DiscordDriver extends Driver implements ReceivesWebhooks
 
 ドライバのコネクション設定は`$this->config`で利用できます。
 
-`events`では、受信メッセージごとに1つのボットイベントをyieldしてください。Converseが重複Webフックを排除できるよう、プラットフォームのメッセージIDを`withId`で、イベントIDを`withEventId`で付与してください。また、ボット自体が送信したメッセージについては`User`に`isSelf: true`を渡して、Converseがそれらを無視するようにしてください：
+`events`では、受信メッセージごとに1つのボットイベントをyieldしてください。Converseが重複Webフックを排除できるよう、プラットフォームのメッセージIDを`withId`で、イベントIDを`withEventId`で付与してください。また、ボット自体が送信したメッセージについては`User`に`isSelf: true`を渡して、Converseがそれらを無視するようにしてください。
 
 ```php
 use DateTimeImmutable;
@@ -2748,7 +2748,7 @@ public function events(array $payload): iterable
 }
 ```
 
-プラットフォームがサポートするすべての機能について、`Laravel\Converse\Contracts\Drivers`の対応するインターフェイスを実装してください。各インターフェイスは対応する[ケイパビリティ](#capabilities)を有効にします（例：`SupportsEditMessages`は`Capability::EditMessage`を有効化）。追加の2つのインターフェイスはWebフックとエージェントの動作をカスタマイズします：
+プラットフォームがサポートするすべての機能について、`Laravel\Converse\Contracts\Drivers`の対応するインターフェイスを実装してください。各インターフェイスは対応する[ケイパビリティ](#capabilities)を有効にします（例：`SupportsEditMessages`は`Capability::EditMessage`を有効化）。追加の2つのインターフェイスはWebフックとエージェントの動作をカスタマイズします。
 
 <div class="content-list" markdown="1">
 
@@ -2757,7 +2757,7 @@ public function events(array $payload): iterable
 
 </div>
 
-`php artisan converse:setup`がプラットフォームを対話的に設定できるよう、`ProvidesSetup`も実装できます。その`setup`メソッドは`Laravel\Converse\Setup`ヘルパを受け取り、認証情報を収集するために[Laravel Prompts](/docs/{{version}}/prompts)を使用できます：
+`php artisan converse:setup`がプラットフォームを対話的に設定できるよう、`ProvidesSetup`も実装できます。その`setup`メソッドは`Laravel\Converse\Setup`ヘルパを受け取り、認証情報を収集するために[Laravel Prompts](/docs/{{version}}/prompts)を使用できます。
 
 ```php
 use Laravel\Converse\Setup;
@@ -2787,7 +2787,7 @@ public function setup(Setup $setup): void
 
 ConverseはスレッドとWebチャットイベントを`CONVERSE_STORAGE_RETENTION`日間保持します（デフォルト60日）。アクティブなサブスクリプションがなく、その日数だけアクティビティがないスレッドは、そのメッセージと保存済み添付ファイルとともにプルーニング対象になります。ConverseはAI SDKが保存する別の会話をプルーニングしません。
 
-`Thread`と`ThreadEvent`は[プルーニング可能なEloquentモデル](/docs/{{version}}/eloquent#pruning-models)です。`model:prune`は`app/Models`の下のモデルしか発見しないため、`routes/console.php`でプルーニングをスケジュールする際は、Converseのモデルを明示的に渡してください。アプリケーションが[Webチャット](#web-chat)を使用しない場合は、`Thread::class`のみを渡してください：
+`Thread`と`ThreadEvent`は[プルーニング可能なEloquentモデル](/docs/{{version}}/eloquent#pruning-models)です。`model:prune`は`app/Models`の下のモデルしか発見しないため、`routes/console.php`でプルーニングをスケジュールする際は、Converseのモデルを明示的に渡してください。アプリケーションが[Webチャット](#web-chat)を使用しない場合は、`Thread::class`のみを渡してください。
 
 ```php
 use Illuminate\Support\Facades\Schedule;
@@ -2804,7 +2804,7 @@ Schedule::command('model:prune', [
 
 テストスイートでは、ボットが実際のSlack APIやTelegram APIを叩くことは望ましくありません。`Converse::fake()`を呼び出して送信メッセージをメモリに捕捉し、`Converse::incoming()`で受信イベントをディスパッチし、フェイクに対してアサートしてください。
 
-Converseは受信メッセージをデータベースに永続化し、ターンをキューで実行するため、テストでは`RefreshDatabase`と`sync`キュードライバを使用してください：
+Converseは受信メッセージをデータベースに永続化し、ターンをキューで実行するため、テストでは`RefreshDatabase`と`sync`キュードライバを使用してください。
 
 ```php tab=Pest
 use Laravel\Converse\BotEvents\Message;
@@ -2847,7 +2847,7 @@ public function test_the_bot_replies_to_a_mention(): void
 }
 ```
 
-ボットはすでにイベントのコネクションに登録されていなければなりません。文字列アサーションは与えられたテキストを含む記録されたメッセージに一致し、カードはフォールバックテキストに対して一致し、添付ファイルはキャプションがない場合はファイル名に対して一致し、一時メッセージは送信済みメッセージとして記録されます。フェイクは次のアサーションを提供します：
+ボットはすでにイベントのコネクションに登録されていなければなりません。文字列アサーションは与えられたテキストを含む記録されたメッセージに一致し、カードはフォールバックテキストに対して一致し、添付ファイルはキャプションがない場合はファイル名に対して一致し、一時メッセージは送信済みメッセージとして記録されます。フェイクは次のアサーションを提供します。
 
 ```php
 use Laravel\Converse\Enums\Emoji;
@@ -2880,7 +2880,7 @@ $fake->assertApprovalResolved(approved: true);
 
 ほとんどのアサーションには否定形の対応物もあります（`assertNotSent`、`assertNotEdited`、`assertNotDeleted`、`assertReactionNotAdded`、`assertAttachmentNotSent`、`assertNoApprovalRequested`など）。
 
-より細かいアサーションについては、`assertSent`、`assertNotSent`、`assertEdited`、`assertNotEdited`、`assertAttachmentSent`、`assertAttachmentNotSent`、`assertDirectMessageSent`にクロージャを渡してください。そのクロージャは、文字列、`Markdown`、`Card`の場合があるメッセージコンテンツと、対象の`Thread`を受け取ります：
+より細かいアサーションについては、`assertSent`、`assertNotSent`、`assertEdited`、`assertNotEdited`、`assertAttachmentSent`、`assertAttachmentNotSent`、`assertDirectMessageSent`にクロージャを渡してください。そのクロージャは、文字列、`Markdown`、`Card`の場合があるメッセージコンテンツと、対象の`Thread`を受け取ります。
 
 ```php
 use Laravel\Converse\Cards\Card;
@@ -2891,7 +2891,7 @@ $fake->assertSent(function (mixed $content, Thread $thread) {
 });
 ```
 
-AIプロバイダを呼び出さずにエージェントボットをテストするには、イベントを送信する前に[エージェントをフェイクする](/docs/{{version}}/ai-sdk#testing-agents)してください：
+AIプロバイダを呼び出さずにエージェントボットをテストするには、イベントを送信する前に[エージェントをフェイクする](/docs/{{version}}/ai-sdk#testing-agents)してください。
 
 ```php
 use App\Ai\Agents\SupportAgent;
@@ -2914,7 +2914,7 @@ Converse::incoming('support', Message::make(
 $fake->assertSent('Hello, Jane!');
 ```
 
-ボタンクリックをテストするには、`HandlesActions`を実装するハンドラを持つボットに`Action`イベントを送信してください（[エージェントとハンドラの組み合わせ例](#combining-agents-and-handlers)の`SupportBot`など）：
+ボタンクリックをテストするには、`HandlesActions`を実装するハンドラを持つボットに`Action`イベントを送信してください（[エージェントとハンドラの組み合わせ例](#combining-agents-and-handlers)の`SupportBot`など）。
 
 ```php
 use Laravel\Converse\BotEvents\Action;
@@ -2933,7 +2933,7 @@ Converse::incoming('support', new Action(
 $fake->assertEdited('approved');
 ```
 
-エージェントのツールがユーザー検索や添付ファイルのダウンロードを行う場合、`withUsers`と`withAttachmentContents`でフェイクにシードしてください。`withUsers`と`withChannels`は、[スケジュールされたターン](#scheduled-turns)が解決する`@user`宛先と`#channel`宛先も供給します：
+エージェントのツールがユーザー検索や添付ファイルのダウンロードを行う場合、`withUsers`と`withAttachmentContents`でフェイクにシードしてください。`withUsers`と`withChannels`は、[スケジュールされたターン](#scheduled-turns)が解決する`@user`宛先と`#channel`宛先も供給します。
 
 ```php
 use Laravel\Converse\Channel;
@@ -2949,7 +2949,7 @@ $fake = Converse::fake()
 <a name="testing-web-chats"></a>
 ### Webチャットのテスト
 
-[Webチャット](#web-chat)はHTTPでメッセージを受け取るため、認証済みユーザーとしてボットの`web`ルートに投稿し、結果のメッセージを`Converse::chat`から読むことでテストしてください：
+[Webチャット](#web-chat)はHTTPでメッセージを受け取るため、認証済みユーザーとしてボットの`web`ルートに投稿し、結果のメッセージを`Converse::chat`から読むことでテストしてください。
 
 ```php tab=Pest
 use App\Ai\Agents\Assistant;

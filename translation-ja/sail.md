@@ -49,7 +49,7 @@ Composerパッケージマネージャを使用して、Sailをインストー�
 composer require laravel/sail --dev
 ```
 
-Sailをインストールしたら、`sail:install` Artisanコマンドを実行します。このコマンドはSailの`compose.yaml`ファイルをアプリケーションのルートに発行し、`.env`ファイル中でDockerサービスに接続するために必要な環境変数を変更します：
+Sailをインストールしたら、`sail:install` Artisanコマンドを実行します。このコマンドはSailの`compose.yaml`ファイルをアプリケーションのルートに発行し、`.env`ファイル中でDockerサービスに接続するために必要な環境変数を変更します。
 
 ```shell
 php artisan sail:install
@@ -368,7 +368,7 @@ MAIL_PORT=1025
 MAIL_ENCRYPTION=null
 ```
 
-Sailが起動している場合、http://localhost:8025で、MailpitのWebインターフェイスにアクセスできます：
+Sailが起動している場合、http://localhost:8025で、MailpitのWebインターフェイスにアクセスできます。
 
 Sailのインストール時に[Mailtrap Local](https://github.com/mailtrap/mailtrap-local)サービスのインストールを選択した場合、または後から`sail:add` Artisanコマンドを使用して追加した場合、アプリケーションの`compose.yaml`ファイルには代わりにこのメールキャッチャーのエントリが含まれます。Mailtrap Localのデフォルトホストは`mailtrap-local`で、ポート3535経由で利用可能です。
 

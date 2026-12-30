@@ -90,7 +90,7 @@ REVERB_APP_SECRET=my-app-secret
 
 ほとんどの場合、セキュアなWebSocket接続は、リクエストがReverbサーバへプロキシされる前に、上流のWebサーバ（Nginxなど）によって処理されます。
 
-しかし、ローカル開発時などでは、セキュアな接続をReverbサーバが直接処理するのが便利な場合もあります。[Laravel Herd](https://herd.laravel.com)のセキュアサイト機能を使用しているか、[Laravel Valet](/docs/{{version}}/valet)を使用していて、アプリケーションに対して[secureコマンド](/docs/{{version}}/valet#securing-sites)を実行している場合、サイト用に生成されたHerd／Valet証明書を使用して、Reverb接続をセキュアにできます。これを行うには、`REVERB_HOST`環境変数へサイトのホスト名を設定するか、Reverbサーバの起動時に明示的にホスト名オプションを渡します：
+しかし、ローカル開発時などでは、セキュアな接続をReverbサーバが直接処理するのが便利な場合もあります。[Laravel Herd](https://herd.laravel.com)のセキュアサイト機能を使用しているか、[Laravel Valet](/docs/{{version}}/valet)を使用していて、アプリケーションに対して[secureコマンド](/docs/{{version}}/valet#securing-sites)を実行している場合、サイト用に生成されたHerd／Valet証明書を使用して、Reverb接続をセキュアにできます。これを行うには、`REVERB_HOST`環境変数へサイトのホスト名を設定するか、Reverbサーバの起動時に明示的にホスト名オプションを渡します。
 
 ```shell
 php artisan reverb:start --host="0.0.0.0" --port=8080 --hostname="laravel.test"
@@ -151,7 +151,7 @@ php artisan reverb:start --debug
 
 Reverbは実行終了しないプロセスなのため、`reverb:restart` Artisanコマンドでサーバを再起動しない限り、コードの変更は反映されません。
 
-`reverb:restart`コマンドは、サーバを停止する前にすべての接続を確実に終了させます。Supervisorのようなプロセスマネージャを使い、Reverbを実行している場合は、全ての接続が終了した後、プロセスマネージャによりサーバが自動的に再起動されます：
+`reverb:restart`コマンドは、サーバを停止する前にすべての接続を確実に終了させます。Supervisorのようなプロセスマネージャを使い、Reverbを実行している場合は、全ての接続が終了した後、プロセスマネージャによりサーバが自動的に再起動されます。
 
 ```shell
 php artisan reverb:restart

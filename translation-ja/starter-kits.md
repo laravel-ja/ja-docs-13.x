@@ -36,7 +36,7 @@
 <a name="creating-an-application"></a>
 ## スターターキットを使ったアプリケーションの作成
 
-スターターキットのいずれかを使用して新しいLaravelアプリケーションを作成するには、まず[PHPとLaravel CLIをインストール](/docs/{{version}}/installation#installing-php)してください。すでにPHPとComposerがインストール済みの場合は、Laravel CLIを直接インストールできます:
+スターターキットのいずれかを使用して新しいLaravelアプリケーションを作成するには、まず[PHPとLaravel CLIをインストール](/docs/{{version}}/installation#installing-php)してください。すでにPHPとComposerがインストール済みの場合は、Laravel CLIを直接インストールできます。
 
 ```shell tab=macOS / Linux
 curl -fsSL https://laravel.com/install.sh | sh
@@ -46,7 +46,7 @@ curl -fsSL https://laravel.com/install.sh | sh
 powershell -ExecutionPolicy Bypass -c "irm https://laravel.com/install.ps1 | iex"
 ```
 
-次に、Laravel CLIを使用して新しいLaravelアプリケーションを作成します。CLIは、言語と希望するスターターキットを選択するよう求めます:
+次に、Laravel CLIを使用して新しいLaravelアプリケーションを作成します。CLIは、言語と希望するスターターキットを選択するよう求めます。
 
 ```shell
 laravel new my-app
@@ -104,7 +104,7 @@ Livewireスターターキットは、Livewire、Tailwind、[Flux UI](https://fl
 <a name="agent-kit"></a>
 ### Agent Kit
 
-[Agent Kit](/docs/{{version}}/agent-kit)は、Slack、Telegram、GitHubで動作するAIエージェントを構築するためのスターターキットです。他のスターターキットとは異なり、Webフロントエンドやユーザー認証は含まれていません。Composerを使用してAgent Kitアプリケーションを作成できます:
+[Agent Kit](/docs/{{version}}/agent-kit)は、Slack、Telegram、GitHubで動作するAIエージェントを構築するためのスターターキットです。他のスターターキットとは異なり、Webフロントエンドやユーザー認証は含まれていません。Composerを使用してAgent Kitアプリケーションを作成できます。
 
 ```shell
 composer create-project laravel/agent-kit my-agent
@@ -424,7 +424,7 @@ use Laravel\Fortify\Features;
 <a name="customizing-actions"></a>
 ### ユーザー生成とパスワードリセットのカスタマイズ
 
-ユーザーが登録またはパスワードをリセットすると、Fortifyはアプリケーションの`app/Actions/Fortify`ディレクトリにあるアクションクラスを呼び出します：
+ユーザーが登録またはパスワードをリセットすると、Fortifyはアプリケーションの`app/Actions/Fortify`ディレクトリにあるアクションクラスを呼び出します。
 
 <div class="overflow-auto">
 
@@ -436,7 +436,7 @@ use Laravel\Fortify\Features;
 
 </div>
 
-たとえば、アプリケーションの登録ロジックをカスタマイズするには、`CreateNewUser`アクションを編集する必要があります:
+たとえば、アプリケーションの登録ロジックをカスタマイズするには、`CreateNewUser`アクションを編集する必要があります。
 
 ```php
 public function create(array $input): User

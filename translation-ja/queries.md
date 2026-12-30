@@ -621,7 +621,7 @@ $products = DB::table('products')
     ->get();
 ```
 
-`whereNot`メソッドと`orWhereNot`メソッドは、カラム、オペレータ、および値も受け付けます:
+`whereNot`メソッドと`orWhereNot`メソッドは、カラム、オペレータ、および値も受け付けます。
 
 ```php
 $users = DB::table('users')
@@ -1601,7 +1601,7 @@ DB::table('users')
     ->get();
 ```
 
-PostgreSQLを使用する場合、`lockForNoKeyUpdate`メソッドを使用して、より弱い「for no key update」ロックを取得できます。このロックは選択したレコードが変更されるのを防ぎますが、それらのレコードを外部キーで参照する行を他のテーブルに挿入する操作をブロックしません。他のデータベースでは、このメソッドは`lockForUpdate`と同じように動作します:
+PostgreSQLを使用する場合、`lockForNoKeyUpdate`メソッドを使用して、より弱い「for no key update」ロックを取得できます。このロックは選択したレコードが変更されるのを防ぎますが、それらのレコードを外部キーで参照する行を他のテーブルに挿入する操作をブロックしません。他のデータベースでは、このメソッドは`lockForUpdate`と同じように動作します。
 
 ```php
 DB::table('users')

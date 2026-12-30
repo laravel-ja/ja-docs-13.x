@@ -311,7 +311,7 @@ Route::get('/cart/{cart}/checkout', function (Request $request, Cart $cart) {
 
 上例でわかるように、ユーザーがチェックアウト処理を開始するときに、カート／注文に関連するStripeの価格識別子をすべて`checkout`メソッドへ提供しています。もちろん、顧客がアイテムを追加した際にこうしたアイテムを「ショッピングカート」や注文と関連付けるのはアプリケーションの役割です。さらに、注文のIDを`metadata`配列経由で、Stripe Checkoutセッションへ提供しています。最後に、チェックアウト成功ルートへ、`CHECKOUT_SESSION_ID`テンプレート変数を追加しました。Stripeが顧客をアプリケーションにリダイレクトするとき、このテンプレート変数へcheckoutセッションIDが自動的に入力されます。
 
-次に、チェックアウト成功ルートを作成しましょう。これは、Stripe Checkout経由で購入が完了した後に、ユーザーをリダイレクトするルートです。このルート内で、Stripe CheckoutのセッションIDと関連するStripe Checkoutインスタンスを取得し、提供しておいたメタデータへアクセスし、それに応じた顧客の注文を更新します：
+次に、チェックアウト成功ルートを作成しましょう。これは、Stripe Checkout経由で購入が完了した後に、ユーザーをリダイレクトするルートです。このルート内で、Stripe CheckoutのセッションIDと関連するStripe Checkoutインスタンスを取得し、提供しておいたメタデータへアクセスし、それに応じた顧客の注文を更新します。
 
 ```php
 use App\Models\Order;
@@ -438,7 +438,7 @@ Route::get('/dashboard', function () {
 
 もちろん、顧客がサブスクリプションプランを別の製品や「試用期間サービス」に変更したい場合もあり得ます。これを可能にする最も簡単な方法は、お客様をStripeの[顧客支払いポータル](https://stripe.com/docs/no-code/customer-portal)へ誘導する方法です。このポータルは、ユーザーインターフェイスを提供し、顧客が請求書をダウンロードしたり、支払い方法を更新したり、サブスクリプションプランを変更したりできるようにします。
 
-まず、アプリケーションでユーザーを支払いポータルセッションへ導くためのLaravelルートへ誘導するリンクまたはボタンを定義します：
+まず、アプリケーションでユーザーを支払いポータルセッションへ導くためのLaravelルートへ誘導するリンクまたはボタンを定義します。
 
 ```blade
 <a href="{{ route('billing') }}">
@@ -1741,7 +1741,7 @@ $user->subscription('default')->cancelAt(
 );
 ```
 
-最後に、関連するユーザーモデルを削除する前に、必ずユーザーのサブスクリプションをキャンセルしてください：
+最後に、関連するユーザーモデルを削除する前に、必ずユーザーのサブスクリプションをキャンセルしてください。
 
 ```php
 $user->subscription('default')->cancelNow();
@@ -2558,7 +2558,7 @@ try {
 <a name="confirming-payments"></a>
 ### 支払いの確認
 
-いくつかの支払い方法は、支払いを確認するための追加データを必要とします。例えば、SEPA（単一ユーロ決済圏）の支払いメソッドは、支払いプロセス中に追加で「委任状(mandate)」データが必要です。`withPaymentConfirmationOptions`メソッドを使用して、このデータをCashierへ指定できます：
+いくつかの支払い方法は、支払いを確認するための追加データを必要とします。例えば、SEPA（単一ユーロ決済圏）の支払いメソッドは、支払いプロセス中に追加で「委任状(mandate)」データが必要です。`withPaymentConfirmationOptions`メソッドを使用して、このデータをCashierへ指定できます。
 
 ```php
 $subscription->withPaymentConfirmationOptions([

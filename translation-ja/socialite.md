@@ -132,7 +132,7 @@ return Socialite::driver('github')
 <a name="slack-bot-scopes"></a>
 ### Slack Botスコープ
 
-SlackのAPIは[さまざまなタイプのアクセストークン](https://api.slack.com/authentication/token-types)を提供しており、それぞれに[許可スコープ](https://api.slack.com/scopes)が設定されています。Socialiteは以下のSlackのアクセストークンに対応しています：
+SlackのAPIは[さまざまなタイプのアクセストークン](https://api.slack.com/authentication/token-types)を提供しており、それぞれに[許可スコープ](https://api.slack.com/scopes)が設定されています。Socialiteは以下のSlackのアクセストークンに対応しています。
 
 <div class="content-list" markdown="1">
 
@@ -143,7 +143,7 @@ SlackのAPIは[さまざまなタイプのアクセストークン](https://api.
 
 `slack`ドライバはデフォルトで、`user`トークンを生成し、ドライバの`user`メソッドを呼び出すと、そのユーザーの詳細を返します。
 
-ボットトークンは主に、アプリケーションのユーザーが所有する、外部のSlackワークスペースへ通知を送信する場合に便利です。ボットトークンを生成するには、ユーザーを認証のためにSlackにリダイレクトする前に、`asBotUser`メソッドを呼び出します：
+ボットトークンは主に、アプリケーションのユーザーが所有する、外部のSlackワークスペースへ通知を送信する場合に便利です。ボットトークンを生成するには、ユーザーを認証のためにSlackにリダイレクトする前に、`asBotUser`メソッドを呼び出します。
 
 ```php
 return Socialite::driver('slack')
@@ -243,7 +243,7 @@ Laravel Socialiteは、実際にOAuthプロバイダへリクエストを送信�
 <a name="faking-the-redirect"></a>
 #### リダイレクトのFake
 
-アプリケーションがユーザーをOAuthプロバイダへ正しくリダイレクトするかをテストするには、リダイレクト先ルートへのリクエストを送信する前に、`fake`メソッドを呼び出します。これにより、Socialiteは実際のOAuthプロバイダーへのリダイレクトではなく、偽の認証URLへのリダイレクトを返します：
+アプリケーションがユーザーをOAuthプロバイダへ正しくリダイレクトするかをテストするには、リダイレクト先ルートへのリクエストを送信する前に、`fake`メソッドを呼び出します。これにより、Socialiteは実際のOAuthプロバイダーへのリダイレクトではなく、偽の認証URLへのリダイレクトを返します。
 
 ```php
 use Laravel\Socialite\Socialite;

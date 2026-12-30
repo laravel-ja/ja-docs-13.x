@@ -280,7 +280,7 @@ $burgers = DB::scalar(
 <a name="selecting-multiple-result-sets"></a>
 #### 複数のクエリ結果セットのセレクト
 
-アプリケーションが複数の結果セットを返すストアドプロシージャを呼び出す場合、`selectResultSets`メソッドを使用して、返される全ての結果セットを取得できます：
+アプリケーションが複数の結果セットを返すストアドプロシージャを呼び出す場合、`selectResultSets`メソッドを使用して、返される全ての結果セットを取得できます。
 
 ```php
 [$options, $notifications] = DB::selectResultSets(

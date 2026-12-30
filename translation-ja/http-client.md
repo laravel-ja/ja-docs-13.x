@@ -477,7 +477,7 @@ Http::globalResponseMiddleware(fn ($response) => $response->withHeader(
 <a name="guzzle-options"></a>
 ### Guzzleオプション
 
-`withOptions`メソッドを使用すると、送信リクエストへ追加の[Guzzleリクエストオプション](http://docs.guzzlephp.org/en/stable/request-options.html)を指定できます。`withOptions`メソッドはキーと値のペアの配列を引数に取ります：
+`withOptions`メソッドを使用すると、送信リクエストへ追加の[Guzzleリクエストオプション](http://docs.guzzlephp.org/en/stable/request-options.html)を指定できます。`withOptions`メソッドはキーと値のペアの配列を引数に取ります。
 
 ```php
 $response = Http::withOptions([
@@ -544,7 +544,7 @@ $responses = Http::pool(fn (Pool $pool) => [
 return $responses['first']->ok();
 ```
 
-リクエストプールの最大同時実行数は、`pool`メソッドへ`concurrency`引数を指定し制御できます。この値は、リクエストプールの処理中に同時送信するHTTPリクエストの最大数を決定します：
+リクエストプールの最大同時実行数は、`pool`メソッドへ`concurrency`引数を指定し制御できます。この値は、リクエストプールの処理中に同時送信するHTTPリクエストの最大数を決定します。
 
 ```php
 $responses = Http::pool(fn (Pool $pool) => [

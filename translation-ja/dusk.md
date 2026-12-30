@@ -2641,7 +2641,7 @@ jobs:
 <a name="running-tests-on-chipper-ci"></a>
 ### Chipper CI
 
-[Chipper CI](https://chipperci.com)を使ってDuskテストを実行する場合、以下の設定ファイルを参考にしてください。PHP組み込みサーバを使ってLaravelを実行し、リクエストをリッスンします：
+[Chipper CI](https://chipperci.com)を使ってDuskテストを実行する場合、以下の設定ファイルを参考にしてください。PHP組み込みサーバを使ってLaravelを実行し、リクエストをリッスンします。
 
 ```yaml
 # .chipperci.ymlファイル

@@ -799,7 +799,7 @@ php artisan horizon:clear-metrics
 php artisan horizon:forget 5
 ```
 
-失敗したジョブをすべて削除したい場合は、`horizon:forget`コマンドに`--all`オプションを指定します：
+失敗したジョブをすべて削除したい場合は、`horizon:forget`コマンドに`--all`オプションを指定します。
 
 ```shell
 php artisan horizon:forget --all

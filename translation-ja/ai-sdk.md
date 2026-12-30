@@ -606,7 +606,7 @@ $response->userMessageId;
 $response->assistantMessageId;
 ```
 
-デフォルトでは、AI SDKは追加のAIリクエストを行うことで新しい会話ごとのタイトルを生成します。AIが生成する会話タイトルを無効にしたい場合は、アプリケーションの`config/ai.php`設定ファイルで`ai.conversations.generate_title`設定オプションを`false`に設定できます:
+デフォルトでは、AI SDKは追加のAIリクエストを行うことで新しい会話ごとのタイトルを生成します。AIが生成する会話タイトルを無効にしたい場合は、アプリケーションの`config/ai.php`設定ファイルで`ai.conversations.generate_title`設定オプションを`false`に設定できます。
 
 ```php
 'conversations' => [
@@ -2125,7 +2125,7 @@ class SalesCoach implements Agent
 
 あるいは、トップレベルの`cache_control` [プロバイダオプション](#provider-options)を介して、Anthropicの自動キャッシュを有効にできます。これにより、リクエストの最後のブロックの後に単一のブレークポイントが配置されるため、会話が進むにつれてブレークポイントも前進し、各ターンは前のターンをキャッシュから読み取ります。両方のメカニズムを組み合わせることも可能です。
 
-`CacheMessages`属性は、自動キャッシュに相当する属性です。最後のメッセージの後にブレークポイントを配置するため、会話が進むにつれてブレークポイントも前進し、オプションの`'1h'` TTLを受け付けます。`anthropic`、`bedrock`、`openrouter`プロバイダでサポートされています:
+`CacheMessages`属性は、自動キャッシュに相当する属性です。最後のメッセージの後にブレークポイントを配置するため、会話が進むにつれてブレークポイントも前進し、オプションの`'1h'` TTLを受け付けます。`anthropic`、`bedrock`、`openrouter`プロバイダでサポートされています。
 
 ```php
 use Laravel\Ai\Attributes\CacheMessages;
@@ -2908,7 +2908,7 @@ $result->meta->provider;
 <a name="classifying-images"></a>
 ### 画像の等級付け
 
-OpenAI、OpenAI互換、Gemini、TypeSafe、OpenRouter、またはLaravel Cloudプロバイダを使用する場合、画像を`of`メソッドの2番目の引数として渡すことで、指定したコンテンツと併せて等級付けできます。画像は、[添付ファイルに使用するファイルクラス](#attachments)と同じものを使用して作成できます:
+OpenAI、OpenAI互換、Gemini、TypeSafe、OpenRouter、またはLaravel Cloudプロバイダを使用する場合、画像を`of`メソッドの2番目の引数として渡すことで、指定したコンテンツと併せて等級付けできます。画像は、[添付ファイルに使用するファイルクラス](#attachments)と同じものを使用して作成できます。
 
 ```php
 use Laravel\Ai\Classification;
@@ -3231,7 +3231,7 @@ $store->remove('file_abc123', deleteFile: true);
 
 **サポートしているプロバイダ：** OpenAI、Azure、Gemini
 
-ストア内のドキュメントを列挙するには、`documents`メソッドを使用します。このメソッドは[レイジーコレクション](/docs/{{version}}/collections#lazy-collections)を返すため、ドキュメントの各ページは、コレクションを反復処理する際にプロバイダへリクエストされた場合にのみ取得されます:
+ストア内のドキュメントを列挙するには、`documents`メソッドを使用します。このメソッドは[レイジーコレクション](/docs/{{version}}/collections#lazy-collections)を返すため、ドキュメントの各ページは、コレクションを反復処理する際にプロバイダへリクエストされた場合にのみ取得されます。
 
 ```php
 use Laravel\Ai\Stores;
@@ -3250,7 +3250,7 @@ foreach ($store->documents() as $document) {
 
 ドキュメントのIDは、作成元のファイルのIDとは必ずしも一致しないため、`remove`メソッドにはドキュメント自体、またはその`id`を渡してください。Geminiは元のファイルのIDを返さないため、Geminiストアでは`fileId`プロパティは`null`になります。
 
-ドキュメントを削除するとプロバイダから返されるページが変わるため、削除したいドキュメントは、`collect`メソッドを使用して削除前に収集してください:
+ドキュメントを削除するとプロバイダから返されるページが変わるため、削除したいドキュメントは、`collect`メソッドを使用して削除前に収集してください。
 
 ```php
 use Laravel\Ai\Enums\StoreDocumentStatus;
@@ -3919,7 +3919,7 @@ $store->assertAdded(fn (StorableFile $file) => $file->name() === 'hello.txt');
 $store->assertAdded(fn (StorableFile $file) => $file->content() === 'Hello, World!');
 ```
 
-ストアの操作がfakeにされている場合、ストアに追加されたファイルはストアの`documents`メソッドで返され、削除されたファイルは返されません。`withDocuments`メソッドを使用して、ドキュメント付きのfakeストアをシードすることもできます。このメソッドはファイルID、または`StoreDocument`インスタンスを受け付けます:
+ストアの操作がfakeにされている場合、ストアに追加されたファイルはストアの`documents`メソッドで返され、削除されたファイルは返されません。`withDocuments`メソッドを使用して、ドキュメント付きのfakeストアをシードすることもできます。このメソッドはファイルID、または`StoreDocument`インスタンスを受け付けます。
 
 ```php
 use Laravel\Ai\Enums\StoreDocumentStatus;

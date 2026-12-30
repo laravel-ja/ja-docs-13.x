@@ -1445,7 +1445,7 @@ $response->assertJsonMissingValidationErrors($keys);
 $response->assertJsonPath($path, $expectedValue);
 ```
 
-たとえば、アプリケーションが以下のJSONレスポンスを返す場合：
+たとえば、アプリケーションが以下のJSONレスポンスを返す場合。
 
 ```json
 {
@@ -1488,7 +1488,7 @@ $response->assertJsonPaths([
 $response->assertJsonMissingPath($path);
 ```
 
-たとえば、アプリケーションが以下のJSONレスポンスを返す場合：
+たとえば、アプリケーションが以下のJSONレスポンスを返す場合。
 
 ```json
 {
@@ -1531,7 +1531,7 @@ $response->assertJsonMissingPaths([
 $response->assertJsonStructure(array $structure);
 ```
 
-たとえば、アプリケーションが返すJSONレスポンスに次のデータが含まれている場合:
+たとえば、アプリケーションが返すJSONレスポンスに次のデータが含まれている場合。
 
 ```json
 {

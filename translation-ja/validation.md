@@ -1332,7 +1332,7 @@ use Illuminate\Validation\Rule;
 <a name="rule-anyof"></a>
 #### anyOf
 
-`Rule::anyOf`バリデーションルールは、フィールドが指定したバリデーションルールセットのいずれかを満たすことをバリデートします。例えば、次のルールは、`username`フィールドがメールアドレスか、６文字以上の半角英数字(ダッシュを含む)であることを検証します：
+`Rule::anyOf`バリデーションルールは、フィールドが指定したバリデーションルールセットのいずれかを満たすことをバリデートします。例えば、次のルールは、`username`フィールドがメールアドレスか、６文字以上の半角英数字(ダッシュを含む)であることを検証します。
 
 ```php
 use Illuminate\Validation\Rule;
@@ -2580,7 +2580,7 @@ Validator::make($data, [
 > [!WARNING]
 > ユーザーがコントロールするリクエストの入力を`ignore`メソッドへ、決して渡してはいけません。代わりに、Eloquentモデルインスタンスの自動増分IDやUUIDのような、生成されたユニークなIDだけを渡してください。そうしなければ、アプリケーションがSQLインジェクション攻撃に対し、脆弱になります。
 
-モデルキーの値を`ignore`メソッドに渡す代わりに、モデルインスタンス全体を渡すこともできます。Laravelはモデルからキーを自動的に抽出します:
+モデルキーの値を`ignore`メソッドに渡す代わりに、モデルインスタンス全体を渡すこともできます。Laravelはモデルからキーを自動的に抽出します。
 
 ```php
 Rule::unique('users')->ignore($user);
@@ -2630,7 +2630,7 @@ Rule::unique('users')->withoutTrashed('was_deleted_at');
 
 フィールドが有効なURLであることをバリデートします。
 
-有効と見なすURLプロトコルを指定したい場合は、バリデーションルールのパラメータとして、そのプロトコルを渡すことができます：
+有効と見なすURLプロトコルを指定したい場合は、バリデーションルールのパラメータとして、そのプロトコルを渡すことができます。
 
 ```php
 'url' => ['url:http,https'],
@@ -3089,7 +3089,7 @@ Password::defaults(function () {
 <a name="deriving-rules-from-json-schemas"></a>
 ## JSONスキーマからのルール導出
 
-アプリケーションで、Laravelの[JSONスキーマ](/docs/{{version}}/ai-sdk#tools)ビルダや生のJSONスキーマ定義（[Laravel MCP](/docs/{{version}}/mcp#tool-input-schemas)におけるツール入力など）を使用してデータスキーマを記述している場合は、`JsonSchema::rules`メソッドを使用して、オブジェクトスキーマからLaravelのバリデーションルールを自動的に導出できます:
+アプリケーションで、Laravelの[JSONスキーマ](/docs/{{version}}/ai-sdk#tools)ビルダや生のJSONスキーマ定義（[Laravel MCP](/docs/{{version}}/mcp#tool-input-schemas)におけるツール入力など）を使用してデータスキーマを記述している場合は、`JsonSchema::rules`メソッドを使用して、オブジェクトスキーマからLaravelのバリデーションルールを自動的に導出できます。
 
 ```php
 use Illuminate\JsonSchema\JsonSchema;

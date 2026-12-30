@@ -301,7 +301,7 @@ Sanctumは、Laravelを利用したAPIと通信する必要があるシングル
 
 別のサブドメインで実行されるSPAからのアプリケーションでの認証に問題がある場合は、CORS(クロスオリジンリソースシェアリング)またはセッションクッキー設定を誤って設定している可能性があります。
 
-`config/cors.php`設定ファイルは、デフォルトで公開していません。LaravelのCORSオプションをカスタマイズする必要がある場合は、`config:publish` Artisanコマンドを使用して完全な`cors`設定ファイルをリソース公開する必要があります：
+`config/cors.php`設定ファイルは、デフォルトで公開していません。LaravelのCORSオプションをカスタマイズする必要がある場合は、`config:publish` Artisanコマンドを使用して完全な`cors`設定ファイルをリソース公開する必要があります。
 
 ```shell
 php artisan config:publish cors

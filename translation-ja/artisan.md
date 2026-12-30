@@ -496,7 +496,7 @@ return [
 > [!NOTE]
 包括的な[Laravel Prompts](/docs/{{version}}/prompts)ドキュメントに、利用可能なプロンプトとその使用方法に関する追加情報を用意してあります。
 
-[オプション](#options)の選択や入力をユーザーに促したい場合は、コマンドの`handle`メソッドにプロンプトを含めてください。引数が足りない場合にのみプロンプトを出したい場合は、`afterPromptingForMissingArguments`メソッドを実装してください：
+[オプション](#options)の選択や入力をユーザーに促したい場合は、コマンドの`handle`メソッドにプロンプトを含めてください。引数が足りない場合にのみプロンプトを出したい場合は、`afterPromptingForMissingArguments`メソッドを実装してください。
 
 ```php
 use Symfony\Component\Console\Input\InputInterface;
@@ -784,7 +784,7 @@ use App\Domain\Orders\Commands\SendEmails;
 <a name="programmatically-executing-commands"></a>
 ## プログラムからのコマンド実行
 
-CLIの外部でArtisanコマンドを実行したい場合があります。たとえば、ルートまたはコントローラからArtisanコマンドを実行したい場合があります。これを実現するには、`Artisan`ファサードの`call`メソッドを使用します。`call`メソッドは、最初の引数としてコマンドの名前またはクラス名のいずれかを受け入れ、２番目の引数としてコマンドパラメータの配列を取ります。終了コードが返されます:
+CLIの外部でArtisanコマンドを実行したい場合があります。たとえば、ルートまたはコントローラからArtisanコマンドを実行したい場合があります。これを実現するには、`Artisan`ファサードの`call`メソッドを使用します。`call`メソッドは、最初の引数としてコマンドの名前またはクラス名のいずれかを受け入れ、２番目の引数としてコマンドパラメータの配列を取ります。終了コードが返されます。
 
 ```php
 use Illuminate\Support\Facades\Artisan;

@@ -134,7 +134,7 @@ class UserController extends Controller
 }
 ```
 
-Inertiaページは React、Svelte、Vueコンポーネントに対応し、通常はアプリケーションの`resources/js/pages`ディレクトリへ格納します。`Inertia::render`メソッドを通してページへ与えたデータは、ページコンポーネントの"props"をハイドレートするため使用されます：
+Inertiaページは React、Svelte、Vueコンポーネントに対応し、通常はアプリケーションの`resources/js/pages`ディレクトリへ格納します。`Inertia::render`メソッドを通してページへ与えたデータは、ページコンポーネントの"props"をハイドレートするため使用されます。
 
 ```jsx
 import Layout from '@/layouts/authenticated';

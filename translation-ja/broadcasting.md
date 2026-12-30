@@ -96,7 +96,7 @@ Laravelのイベントブロードキャストの使用を開始するには、L
 <a name="reverb"></a>
 ### Reverb
 
-イベントブロードキャスタとしてReverbを使用しながら、Laravelのブロードキャスト機能のサポートを素早く有効にするには、`--reverb`オプションを指定して`install:broadcasting` Artisanコマンドを実行してください。このArtisanコマンドは、Reverbに必要なComposerパッケージとNPMパッケージをインストールし、アプリケーションの`.env`ファイルを適切な変数で更新します：
+イベントブロードキャスタとしてReverbを使用しながら、Laravelのブロードキャスト機能のサポートを素早く有効にするには、`--reverb`オプションを指定して`install:broadcasting` Artisanコマンドを実行してください。このArtisanコマンドは、Reverbに必要なComposerパッケージとNPMパッケージをインストールし、アプリケーションの`.env`ファイルを適切な変数で更新します。
 
 ```shell
 php artisan install:broadcasting --reverb
@@ -122,7 +122,7 @@ Reverbのインストールと使い方の詳しい説明は、[Reverbのドキ�
 <a name="pusher-channels"></a>
 ### Pusherチャンネル
 
-イベントブロードキャスタとしてPusherを使用しながら、Laravelのブロードキャスト機能を素早く有効にするには、`--pusher`オプションを指定して`install:broadcasting` Artisanコマンドを実行してください。このArtisanコマンドは、Pusher認証情報の入力を促し、Pusher PHPとJavaScript SDKをインストールし、アプリケーションの`.env`ファイルを適切な変数で更新します：
+イベントブロードキャスタとしてPusherを使用しながら、Laravelのブロードキャスト機能を素早く有効にするには、`--pusher`オプションを指定して`install:broadcasting` Artisanコマンドを実行してください。このArtisanコマンドは、Pusher認証情報の入力を促し、Pusher PHPとJavaScript SDKをインストールし、アプリケーションの`.env`ファイルを適切な変数で更新します。
 
 ```shell
 php artisan install:broadcasting --pusher
@@ -137,7 +137,7 @@ Pusherサポートを手作業でインストールするには、Composerパッ
 composer require pusher/pusher-php-server
 ```
 
-次に、`config/broadcasting.php`設定ファイルで、Pusher Channelsの認証情報を設定します。このファイルはPusher Channelsの設定例をあらかじめ含んでおり、キー、シークレット、アプリケーションIDを素早く指定できます。通常、Pusher Channelsの認証情報はアプリケーションの`.env`ファイルで設定します：
+次に、`config/broadcasting.php`設定ファイルで、Pusher Channelsの認証情報を設定します。このファイルはPusher Channelsの設定例をあらかじめ含んでおり、キー、シークレット、アプリケーションIDを素早く指定できます。通常、Pusher Channelsの認証情報はアプリケーションの`.env`ファイルで設定します。
 
 ```ini
 PUSHER_APP_ID="your-pusher-app-id"
@@ -296,7 +296,7 @@ MERCURE_ASYNC=true
 npm install --save-dev laravel-echo pusher-js
 ```
 
-Echoをインストールしたら、アプリケーションのJavaScriptで新しいEchoインスタンスを作成します。これを行うのに最適な場所は、Laravelフレームワークに含まれている`resources/js/app.js`ファイルの一番下です：
+Echoをインストールしたら、アプリケーションのJavaScriptで新しいEchoインスタンスを作成します。これを行うのに最適な場所は、Laravelフレームワークに含まれている`resources/js/app.js`ファイルの一番下です。
 
 ```js tab=JavaScript
 import Echo from 'laravel-echo';
@@ -1387,7 +1387,7 @@ useEcho<OrderData>(`orders.${orderId}`, "OrderShipmentStatusUpdated", (e) => {
 });
 ```
 
-`useEcho`フックは、コンシューマー・コンポーネントがアンマウントされると、自動的にチャンネルから離脱します。しかし、必要に応じて、提供しているフック関数を使用して、手作業でチャンネルを開始／停止できます：
+`useEcho`フックは、コンシューマー・コンポーネントがアンマウントされると、自動的にチャンネルから離脱します。しかし、必要に応じて、提供しているフック関数を使用して、手作業でチャンネルを開始／停止できます。
 
 ```js tab=React
 import { useEcho } from "@laravel/echo-react";

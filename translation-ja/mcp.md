@@ -147,7 +147,7 @@ class WeatherServer extends Server
 <a name="web-servers"></a>
 ### Webサーバ
 
-Webサーバは最も一般的なタイプのサーバであり、HTTP POSTリクエストを介してアクセスできるため、リモートAIクライアントやWebベースの統合に最適です。Webサーバを登録するには`web`メソッドを使用します:
+Webサーバは最も一般的なタイプのサーバであり、HTTP POSTリクエストを介してアクセスできるため、リモートAIクライアントやWebベースの統合に最適です。Webサーバを登録するには`web`メソッドを使用します。
 
 ```php
 use App\Mcp\Servers\WeatherServer;
@@ -156,7 +156,7 @@ use Laravel\Mcp\Facades\Mcp;
 Mcp::web('/mcp/weather', WeatherServer::class);
 ```
 
-通常のルートと同様に、ミドルウェアを適用してWebサーバを保護できます:
+通常のルートと同様に、ミドルウェアを適用してWebサーバを保護できます。
 
 ```php
 Mcp::web('/mcp/weather', WeatherServer::class)
@@ -166,7 +166,7 @@ Mcp::web('/mcp/weather', WeatherServer::class)
 <a name="local-servers"></a>
 ### ローカルサーバ
 
-ローカルサーバはArtisanコマンドとして実行され、[Laravel Boost](/docs/{{version}}/installation#installing-laravel-boost)のようなローカルAIアシスタントの統合を構築するのに最適です。ローカルサーバを登録するには`local`メソッドを使用します:
+ローカルサーバはArtisanコマンドとして実行され、[Laravel Boost](/docs/{{version}}/installation#installing-laravel-boost)のようなローカルAIアシスタントの統合を構築するのに最適です。ローカルサーバを登録するには`local`メソッドを使用します。
 
 ```php
 use App\Mcp\Servers\WeatherServer;
@@ -222,7 +222,7 @@ class WeatherGuidelinesResource extends Resource
 <a name="tools"></a>
 ## ツール
 
-ツールを使用すると、サーバはAIクライアントが呼び出せる機能を公開できます。これにより、言語モデルはアクションの実行、コードの実行、または外部システムとの対話が可能になります:
+ツールを使用すると、サーバはAIクライアントが呼び出せる機能を公開できます。これにより、言語モデルはアクションの実行、コードの実行、または外部システムとの対話が可能になります。
 
 ```php
 <?php
@@ -269,13 +269,13 @@ class CurrentWeatherTool extends Tool
 <a name="creating-tools"></a>
 ### ツールの作成
 
-ツールを作成するには、`make:mcp-tool` Artisanコマンドを実行します:
+ツールを作成するには、`make:mcp-tool` Artisanコマンドを実行します。
 
 ```shell
 php artisan make:mcp-tool CurrentWeatherTool
 ```
 
-ツールを作成した後、サーバの`$tools`プロパティに登録してください:
+ツールを作成した後、サーバの`$tools`プロパティに登録してください。
 
 ```php
 <?php
@@ -341,7 +341,7 @@ class WeatherServer extends Server
 <a name="tool-name-title-description"></a>
 #### ツール名、タイトル、説明
 
-デフォルトでは、ツールの名前とタイトルはクラス名から生成されます。たとえば、`CurrentWeatherTool`の名前は`current-weather-tool`、タイトルは`Current Weather Tool`になります。これらの値は、`Name`属性と`Title`属性を使用してカスタマイズできます:
+デフォルトでは、ツールの名前とタイトルはクラス名から生成されます。たとえば、`CurrentWeatherTool`の名前は`current-weather-tool`、タイトルは`Current Weather Tool`になります。これらの値は、`Name`属性と`Title`属性を使用してカスタマイズできます。
 
 ```php
 use Laravel\Mcp\Server\Attributes\Name;
@@ -373,7 +373,7 @@ class CurrentWeatherTool extends Tool
 <a name="tool-input-schemas"></a>
 ### ツールの入力スキーマ
 
-ツールは入力スキーマを定義して、AIクライアントから受け入れる引数を指定できます。Laravelの`Illuminate\Contracts\JsonSchema\JsonSchema`ビルダを使用して、ツールの入力要件を定義してください:
+ツールは入力スキーマを定義して、AIクライアントから受け入れる引数を指定できます。Laravelの`Illuminate\Contracts\JsonSchema\JsonSchema`ビルダを使用して、ツールの入力要件を定義してください。
 
 ```php
 <?php
@@ -409,7 +409,7 @@ class CurrentWeatherTool extends Tool
 <a name="tool-output-schemas"></a>
 ### ツールの出力スキーマ
 
-ツールは[出力スキーマ](https://modelcontextprotocol.io/specification/2026-07-28/server/tools#output-schema)を定義して、レスポンスの構造を指定できます。これにより、解析可能なツール結果を必要とするAIクライアントとの連携が向上します。`outputSchema`メソッドを使用してツールの出力構造を定義してください：
+ツールは[出力スキーマ](https://modelcontextprotocol.io/specification/2026-07-28/server/tools#output-schema)を定義して、レスポンスの構造を指定できます。これにより、解析可能なツール結果を必要とするAIクライアントとの連携が向上します。`outputSchema`メソッドを使用してツールの出力構造を定義してください。
 
 ```php
 <?php
@@ -703,13 +703,13 @@ public function handle(Request $request): array
 <a name="embedded-resource-responses"></a>
 #### 埋め込みリソースレスポンス
 
-ツールとプロンプトは、`embeddedResource`メソッドを使用して、リソースの内容をレスポンスに直接埋め込むことができます。URI、MIMEタイプ、アノテーション、および内容はリソースの`handle`メソッドから取得されるため、AIクライアントは、リソースを読み取る場合に取得するのと同じ内容を、別途リクエストを行うことなく受け取れます:
+ツールとプロンプトは、`embeddedResource`メソッドを使用して、リソースの内容をレスポンスに直接埋め込むことができます。URI、MIMEタイプ、アノテーション、および内容はリソースの`handle`メソッドから取得されるため、AIクライアントは、リソースを読み取る場合に取得するのと同じ内容を、別途リクエストを行うことなく受け取れます。
 
 ```php
 return Response::embeddedResource(WeatherGuidelinesResource::class);
 ```
 
-[リソーステンプレート](#resource-templates)を埋め込む場合は、テンプレートの変数を第2引数として渡してください。`annotations`引数を使用して、リソースのアノテーションを上書きすることもできます:
+[リソーステンプレート](#resource-templates)を埋め込む場合は、テンプレートの変数を第2引数として渡してください。`annotations`引数を使用して、リソースのアノテーションを上書きすることもできます。
 
 ```php
 return Response::embeddedResource(UserFileResource::class, ['userId' => 42, 'fileId' => 'notes.md']);
@@ -717,7 +717,7 @@ return Response::embeddedResource(UserFileResource::class, ['userId' => 42, 'fil
 return Response::embeddedResource(WeatherGuidelinesResource::class, annotations: ['priority' => 0.9]);
 ```
 
-リソースクラスに属さないテキストコンテンツやblobコンテンツを埋め込むには、`text`レスポンスまたは`blob`レスポンスに`asResource`メソッドをチェーンし、URIと省略可能なMIMEタイプを指定してください:
+リソースクラスに属さないテキストコンテンツやblobコンテンツを埋め込むには、`text`レスポンスまたは`blob`レスポンスに`asResource`メソッドをチェーンし、URIと省略可能なMIMEタイプを指定してください。
 
 ```php
 return Response::text($report)->asResource('file:///reports/weather.md', 'text/markdown');
@@ -870,7 +870,7 @@ class WeatherServer extends Server
 <a name="prompt-name-title-and-description"></a>
 #### プロンプトの名前、タイトル、説明
 
-デフォルトでは、プロンプトの名前とタイトルはクラス名から生成されます。たとえば、`DescribeWeatherPrompt`の名前は`describe-weather-prompt`、タイトルは`Describe Weather Prompt`になります。これらの値は、`Name`属性と`Title`属性を使用してカスタマイズできます:
+デフォルトでは、プロンプトの名前とタイトルはクラス名から生成されます。たとえば、`DescribeWeatherPrompt`の名前は`describe-weather-prompt`、タイトルは`Describe Weather Prompt`になります。これらの値は、`Name`属性と`Title`属性を使用してカスタマイズできます。
 
 ```php
 use Laravel\Mcp\Server\Attributes\Name;
@@ -1134,7 +1134,7 @@ class WeatherServer extends Server
 <a name="resource-name-title-and-description"></a>
 #### リソース名、タイトル、説明
 
-デフォルトでは、リソースの名前とタイトルはクラス名から生成されます。たとえば、`WeatherGuidelinesResource`の名前は`weather-guidelines-resource`、タイトルは`Weather Guidelines Resource`になります。これらの値は、`Name`属性と`Title`属性を使用してカスタマイズできます:
+デフォルトでは、リソースの名前とタイトルはクラス名から生成されます。たとえば、`WeatherGuidelinesResource`の名前は`weather-guidelines-resource`、タイトルは`Weather Guidelines Resource`になります。これらの値は、`Name`属性と`Title`属性を使用してカスタマイズできます。
 
 ```php
 use Laravel\Mcp\Server\Attributes\Name;
@@ -1296,7 +1296,7 @@ URIとMIMEタイプは、AIクライアントがリソースコンテンツを�
 <a name="resource-request"></a>
 ### リソースリクエスト
 
-ツールやプロンプトとは異なり、リソースは入力スキーマや引数を定義できません。しかし、リソースの`handle`メソッド内でリクエストオブジェクトを操作することは可能です：
+ツールやプロンプトとは異なり、リソースは入力スキーマや引数を定義できません。しかし、リソースの`handle`メソッド内でリクエストオブジェクトを操作することは可能です。
 
 ```php
 <?php
@@ -1322,7 +1322,7 @@ class WeatherGuidelinesResource extends Resource
 <a name="resource-dependency-injection"></a>
 ### リソースの依存注入
 
-Laravelの[サービスコンテナ](/docs/{{version}}/container)は、すべてのリソースを解決するために使用されます。その結果、リソースが必要とする依存関係をコンストラクタでタイプヒントできます。宣言された依存関係は、自動的に解決され、リソースインスタンスに注入されます：
+Laravelの[サービスコンテナ](/docs/{{version}}/container)は、すべてのリソースを解決するために使用されます。その結果、リソースが必要とする依存関係をコンストラクタでタイプヒントできます。宣言された依存関係は、自動的に解決され、リソースインスタンスに注入されます。
 
 ```php
 <?php
@@ -1345,7 +1345,7 @@ class WeatherGuidelinesResource extends Resource
 }
 ```
 
-コンストラクタインジェクションに加え、リソースの`handle`メソッドで依存関係をタイプヒントすることもできます。メソッドが呼び出されると、サービスコンテナが自動的に依存関係を解決し、注入します：
+コンストラクタインジェクションに加え、リソースの`handle`メソッドで依存関係をタイプヒントすることもできます。メソッドが呼び出されると、サービスコンテナが自動的に依存関係を解決し、注入します。
 
 ```php
 <?php
@@ -1411,7 +1411,7 @@ class UserDashboardResource extends Resource
 <a name="conditional-resource-registration"></a>
 ### 条件付きリソース登録
 
-リソースクラスに`shouldRegister`メソッドを実装することで、実行時にリソースを条件付きで登録できます。このメソッドにより、アプリケーションの状態、設定、またはリクエストパラメータに基づいてリソースを利用可能にすべきかどうかを判断できます：
+リソースクラスに`shouldRegister`メソッドを実装することで、実行時にリソースを条件付きで登録できます。このメソッドにより、アプリケーションの状態、設定、またはリクエストパラメータに基づいてリソースを利用可能にすべきかどうかを判断できます。
 
 ```php
 <?php
@@ -1438,9 +1438,9 @@ class WeatherGuidelinesResource extends Resource
 <a name="resource-responses"></a>
 ### リソースレスポンス
 
-リソースは`Laravel\Mcp\Response`のインスタンスを返す必要があります。Responseクラスは、さまざまなタイプのレスポンスを作成するための便利なメソッドをいくつか提供しています：
+リソースは`Laravel\Mcp\Response`のインスタンスを返す必要があります。Responseクラスは、さまざまなタイプのレスポンスを作成するための便利なメソッドをいくつか提供しています。
 
-単純なテキストコンテンツには、`text`メソッドを使用します：
+単純なテキストコンテンツには、`text`メソッドを使用します。
 
 ```php
 use Laravel\Mcp\Request;
@@ -1479,7 +1479,7 @@ return Response::resourceLink(new WeatherForecastResource);
 <a name="resource-blob-responses"></a>
 #### Blobレスポンス
 
-blobコンテンツを返すには、blobコンテンツを指定して`blob`メソッドを使用します：
+blobコンテンツを返すには、blobコンテンツを指定して`blob`メソッドを使用します。
 
 ```php
 return Response::blob(file_get_contents(storage_path('weather/radar.png')));
@@ -1505,7 +1505,7 @@ class WeatherGuidelinesResource extends Resource
 <a name="resource-error-responses"></a>
 #### エラーレスポンス
 
-リソースの取得中にエラーが発生したことを示すには、`error()`メソッドを使用します：
+リソースの取得中にエラーが発生したことを示すには、`error()`メソッドを使用します。
 
 ```php
 return Response::error('Unable to fetch weather data for the specified location.');
@@ -1733,7 +1733,7 @@ class ReleaseChecklist extends Skill
 
 `resources/list`では`SKILL.md`だけ取得できます。一方、ディレクトリ内のすべてのサポートファイルは`resources/read`を通じて読み取れます。ドットファイルとシンボリックリンクはスキップし、各スキルにつき512ファイル、16 MiBまでに制限します。
 
-スキルがディスクに保存されていない場合（データベースに保存されたスキルなど）は、`Skill::make`メソッドを使用して、その内容からスキルを定義できます。`SKILL.md`のフロントマターは、指定された名前と説明から生成され、`files`配列のキーはスキル内のサポートファイルのパスとなります。`$skills`プロパティはサーバの`boot`メソッドが実行された後に読み取られるため、リクエストごとにリストを構築できます:
+スキルがディスクに保存されていない場合（データベースに保存されたスキルなど）は、`Skill::make`メソッドを使用して、その内容からスキルを定義できます。`SKILL.md`のフロントマターは、指定された名前と説明から生成され、`files`配列のキーはスキル内のサポートファイルのパスとなります。`$skills`プロパティはサーバの`boot`メソッドが実行された後に読み取られるため、リクエストごとにリストを構築できます。
 
 ```php
 use App\Models\SkillRecord;
@@ -1893,7 +1893,7 @@ public function handle(Request $request): Response
 
 配列として宣言したケイパビリティオブジェクト（`['sampling' => ['tools' => []]]`のような空のオブジェクトを含む）は、`true`と評価します。ブール値のケイパビリティフラグは宣言した通りに返します。そのため、`['roots' => ['listChanged' => true]]`は`roots.listChanged`に対して`true`を返し、`['sampling' => ['enabled' => false]]`は`sampling.enabled`に対して`false`を返します。
 
-`io.modelcontextprotocol/ui`のような拡張機能識別子にはドットが含まれているため、クライアントが拡張機能を宣言したかどうかを判定するには`clientSupportsExtension`メソッドを使用してください。このメソッドは、`Laravel\Mcp\Enums\Extension`のケース、または拡張機能識別子の文字列を受け付けます:
+`io.modelcontextprotocol/ui`のような拡張機能識別子にはドットが含まれているため、クライアントが拡張機能を宣言したかどうかを判定するには`clientSupportsExtension`メソッドを使用してください。このメソッドは、`Laravel\Mcp\Enums\Extension`のケース、または拡張機能識別子の文字列を受け付けます。
 
 ```php
 use Laravel\Mcp\Enums\Extension;
@@ -1938,13 +1938,13 @@ Mcp::web('/mcp/weather', WeatherExample::class)
 
 アプリケーションでまだLaravel Passportを使用していない場合は、まずPassportの[インストールとデプロイガイド](/docs/{{version}}/passport#installation)に従ってPassportを追加してください。次に進む前に、`OAuthenticatable`モデル、新しい認証ガード、およびPassportキーを用意しておく必要があります。
 
-次に、Laravel MCPが提供するPassport認可ビューを公開する必要があります：
+次に、Laravel MCPが提供するPassport認可ビューを公開する必要があります。
 
 ```shell
 php artisan vendor:publish --tag=mcp-views
 ```
 
-次に、`Passport::authorizationView`メソッドを使用して、このビューを使用するようにPassportに指示します。通常、このメソッドはアプリケーションの`AppServiceProvider`の`boot`メソッドで呼び出す必要があります：
+次に、`Passport::authorizationView`メソッドを使用して、このビューを使用するようにPassportに指示します。通常、このメソッドはアプリケーションの`AppServiceProvider`の`boot`メソッドで呼び出す必要があります。
 
 ```php
 use Laravel\Passport\Passport;
@@ -2002,7 +2002,7 @@ Mcp::oauthRoutes(registration: false);
 <a name="sanctum"></a>
 ### Sanctum
 
-[Sanctum](/docs/{{version}}/sanctum) を使用して MCP サーバを保護したい場合は、`routes/ai.php` ファイル内のサーバに Sanctum の認証ミドルウェアを追加するだけです。そして、MCP クライアントが認証を成功させるために `Authorization: Bearer <token>` ヘッダを提供することを確認してください：
+[Sanctum](/docs/{{version}}/sanctum) を使用して MCP サーバを保護したい場合は、`routes/ai.php` ファイル内のサーバに Sanctum の認証ミドルウェアを追加するだけです。そして、MCP クライアントが認証を成功させるために `Authorization: Bearer <token>` ヘッダを提供することを確認してください。
 
 ```php
 use App\Mcp\Servers\WeatherExample;
@@ -2136,7 +2136,7 @@ $client = Client::web('https://api.githubcopilot.com/mcp/')->withToken(
 
 ユーザーがプロジェクト管理サービスを接続し、エージェントに「期限切れのタスクはどれですか？」などの質問をするチャットアプリケーションを想像してください。外部のプロジェクト管理サービスは、OAuthで保護されたMCPサーバを公開しています。アプリケーションは、各ユーザーをサービスの同意画面にリダイレクトし、その承認をトークンと交換し、将来のツール呼び出しのためにそのトークンを保存する必要があります。
 
-Laravel MCPは、`withOAuth`と`Mcp::oAuthRoutesFor`を使用してこのアカウント連携フローを処理します。まず、サービスプロバイダで名前付きクライアントを登録します。OAuthクライアント資格情報はサービスに対してアプリケーションを識別し、`withToken`はツールを呼び出す際に接続済みユーザーの保存済みアクセストークンを提供します：
+Laravel MCPは、`withOAuth`と`Mcp::oAuthRoutesFor`を使用してこのアカウント連携フローを処理します。まず、サービスプロバイダで名前付きクライアントを登録します。OAuthクライアント資格情報はサービスに対してアプリケーションを識別し、`withToken`はツールを呼び出す際に接続済みユーザーの保存済みアクセストークンを提供します。
 
 ```php
 use Illuminate\Support\Facades\Auth;
@@ -2176,7 +2176,7 @@ Mcp::oAuthRoutesFor('projects', function (string $client, TokenSet $token) {
 
 接続ルートとコールバックルートはデフォルトで、`web`ミドルウェアグループを使用します。上記のアカウント連携の例では、サインインしているユーザーを必須にするために`auth`を追加しています。認証サーバが取得できなければならないため、メタデータルートはこのミドルウェアを使用しません。
 
-"Connect Project Service"ボタンは、ユーザーを接続ルートへ送信する必要があります：
+"Connect Project Service"ボタンは、ユーザーを接続ルートへ送信する必要があります。
 
 ```php
 return redirect()->route('mcp.oauth.projects.connect');
@@ -2383,7 +2383,7 @@ php artisan mcp:inspector weather
 
 MCPサーバ、ツール、リソース、プロンプトのユニットテストを作成できます。
 
-まず、新しいテストケースを作成し、それを登録しているサーバで目的のプリミティブを呼び出します。例えば、`WeatherServer`上のツールをテストするには、次のようにします：
+まず、新しいテストケースを作成し、それを登録しているサーバで目的のプリミティブを呼び出します。例えば、`WeatherServer`上のツールをテストするには、次のようにします。
 
 ```php tab=Pest
 test('tool', function () {
@@ -2415,14 +2415,14 @@ public function test_tool(): void
 }
 ```
 
-同様に、プロンプトやリソースもテストできます：
+同様に、プロンプトやリソースもテストできます。
 
 ```php
 $response = WeatherServer::prompt(...);
 $response = WeatherServer::resource(...);
 ```
 
-プリミティブを呼び出す前に`actingAs`メソッドをチェーンすることで、認証済みユーザーとして振る舞うことも可能です：
+プリミティブを呼び出す前に`actingAs`メソッドをチェーンすることで、認証済みユーザーとして振る舞うことも可能です。
 
 ```php
 $response = WeatherServer::actingAs($user)->tool(...);
@@ -2438,13 +2438,13 @@ $response = WeatherServer::withClientCapabilities([
 
 レスポンスを受け取ったら、さまざまなアサーションメソッドを使用して、レスポンスの内容とステータスを検証できます。
 
-`assertOk`メソッドを使用すると、レスポンスが成功したことをアサートできます。これはレスポンスにエラーがないことをチェックします：
+`assertOk`メソッドを使用すると、レスポンスが成功したことをアサートできます。これはレスポンスにエラーがないことをチェックします。
 
 ```php
 $response->assertOk();
 ```
 
-`assertSee`メソッドを使用すると、レスポンスに特定のテキストが含まれていることをアサートできます：
+`assertSee`メソッドを使用すると、レスポンスに特定のテキストが含まれていることをアサートできます。
 
 ```php
 $response->assertSee('The current weather in New York City is 72°F and sunny.');
@@ -2495,7 +2495,7 @@ $response->assertStructuredContentPath('data.0.temperature', fn (int $temperatur
 | `assertStructuredContentIsArray($key = null)` | 構造化コンテンツがJSON配列であることをアサートします。特定のキーを指定することもできます。 |
 | `assertStructuredContentIsObject($key = null)` | 構造化コンテンツがJSONオブジェクトであることをアサートします。特定のキーを指定することもできます。 |
 
-`assertHasErrors`メソッドを使用すると、レスポンスにエラーが含まれていることをアサートできます：
+`assertHasErrors`メソッドを使用すると、レスポンスにエラーが含まれていることをアサートできます。
 
 ```php
 $response->assertHasErrors();
@@ -2505,7 +2505,7 @@ $response->assertHasErrors([
 ]);
 ```
 
-`assertHasNoErrors`メソッドを使用すると、レスポンスにエラーが含まれていないことをアサートできます：
+`assertHasNoErrors`メソッドを使用すると、レスポンスにエラーが含まれていないことをアサートできます。
 
 ```php
 $response->assertHasNoErrors();
@@ -2521,7 +2521,7 @@ $response->assertErrorCode(-32021, [
 ]);
 ```
 
-`assertName()`、`assertTitle()`、`assertDescription()`メソッドを使用すると、レスポンスに特定のメタデータが含まれていることをアサートできます：
+`assertName()`、`assertTitle()`、`assertDescription()`メソッドを使用すると、レスポンスに特定のメタデータが含まれていることをアサートできます。
 
 ```php
 $response->assertName('current-weather-tool');
@@ -2529,7 +2529,7 @@ $response->assertTitle('Current Weather Tool');
 $response->assertDescription('Fetches the current weather forecast for a specified location.');
 ```
 
-`assertSentNotification`および`assertNotificationCount`メソッドを使用すると、通知が送信されたことをアサートできます：
+`assertSentNotification`および`assertNotificationCount`メソッドを使用すると、通知が送信されたことをアサートできます。
 
 ```php
 $response->assertSentNotification('processing/progress', [
@@ -2553,7 +2553,7 @@ $response
     ->assertSentProgress(2, total: 2);
 ```
 
-最後に、生のレスポンス内容を調査したい場合は、`dd`または`dump`メソッドを使用して、デバッグ目的でレスポンスを出力できます：
+最後に、生のレスポンス内容を調査したい場合は、`dd`または`dump`メソッドを使用して、デバッグ目的でレスポンスを出力できます。
 
 ```php
 $response->dd();

@@ -151,7 +151,7 @@ Laravel Boostは、AIエージェントがLaravelアプリケーションとや�
 <tr><td><strong>Args</strong></td><td><code>artisan boost:mcp</code></td></tr>
 </table>
 
-JSONの例：
+JSONの例。
 
 ```json
 {

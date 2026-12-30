@@ -268,7 +268,7 @@ $copies = number(
 <a name="password"></a>
 ### パスワード
 
-`password`関数は`text`関数と似ていますが、コンソールで入力されるユーザー入力をマスクします。これはパスワードのような機密情報を要求するときに便利です：
+`password`関数は`text`関数と似ていますが、コンソールで入力されるユーザー入力をマスクします。これはパスワードのような機密情報を要求するときに便利です。
 
 ```php
 use function Laravel\Prompts\password;

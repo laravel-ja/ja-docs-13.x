@@ -146,7 +146,7 @@ SFTPドライバを使用する前に、Composerパッケージマネージャ�
 composer require league/flysystem-sftp-v3 "^3.0"
 ```
 
-LaravelのFlysystemの統合は、SFTPでもうまく動作しますが、フレームワークのデフォルトの`config/filesystems.php`設定ファイルにサンプル設定は、用意していません。SFTPファイルシステムを設定する必要がある場合は、以下の設定例を使用してください：
+LaravelのFlysystemの統合は、SFTPでもうまく動作しますが、フレームワークのデフォルトの`config/filesystems.php`設定ファイルにサンプル設定は、用意していません。SFTPファイルシステムを設定する必要がある場合は、以下の設定例を使用してください。
 
 ```php
 'sftp' => [

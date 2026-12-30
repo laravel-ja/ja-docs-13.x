@@ -196,7 +196,7 @@ $this->artisan('users:all')
 <a name="console-events"></a>
 ## コンソールイベント
 
-デフォルトでは、アプリケーションのテスト実行中は、`Illuminate\Console\Events\CommandStarting`と`Illuminate\Console\Events\CommandFinished`はデフォルトでディスパッチしません。しかし、テストクラスへ`Illuminate\Foundation\Testing\WithConsoleEvents`トレイトを追加すれば、これらのイベントを有効にできます：
+デフォルトでは、アプリケーションのテスト実行中は、`Illuminate\Console\Events\CommandStarting`と`Illuminate\Console\Events\CommandFinished`はデフォルトでディスパッチしません。しかし、テストクラスへ`Illuminate\Foundation\Testing\WithConsoleEvents`トレイトを追加すれば、これらのイベントを有効にできます。
 
 ```php tab=Pest
 <?php

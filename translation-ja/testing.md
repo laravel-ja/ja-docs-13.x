@@ -121,7 +121,7 @@ class ExampleTest extends TestCase
 ./vendor/bin/phpunit
 ```
 
-`pest`や`phpunit`コマンドに加えて、テストを実行するために`test` Artisanコマンドを使用することもできます。Artisanテストランナーは、開発やデバッグを容易にするために、詳細なテストレポートを提供します：
+`pest`や`phpunit`コマンドに加えて、テストを実行するために`test` Artisanコマンドを使用することもできます。Artisanテストランナーは、開発やデバッグを容易にするために、詳細なテストレポートを提供します。
 
 ```shell
 php artisan test
@@ -283,7 +283,7 @@ class ConfigTest extends TestCase
 <a name="event-discovery-caching"></a>
 ## イベントディスカバリのキャッシュ
 
-テストのためにLaravelがアプリケーションを起動するたびに、アプリケーションの[イベントディスカバリ](/docs/{{version}}/events#event-discovery)パスをスキャンを避けるには、`Illuminate\Foundation\Testing\WithCachedEvents`トレイトを使用します。このトレイトを使用するテストは、同じテストプロセス内で、検出されたリスナをメモリ内で再利用します：
+テストのためにLaravelがアプリケーションを起動するたびに、アプリケーションの[イベントディスカバリ](/docs/{{version}}/events#event-discovery)パスをスキャンを避けるには、`Illuminate\Foundation\Testing\WithCachedEvents`トレイトを使用します。このトレイトを使用するテストは、同じテストプロセス内で、検出されたリスナをメモリ内で再利用します。
 
 ```php tab=Pest
 <?php

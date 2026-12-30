@@ -81,7 +81,7 @@ Fetch and follow the instructions from https://laravel.com/for/agents. Treat the
 
 最初のLaravelアプリケーションを作成する前に、ローカルマシンに[PHP](https://php.net)、[Composer](https://getcomposer.org)、および[Laravel CLI](https://github.com/laravel/cli)がインストール済みであることを確認してください。さらに、アプリケーションのフロントエンドアセットをコンパイルできるように、[NodeとNPM](https://nodejs.org)か[Bun](https://bun.sh/)のいずれかをインストールしてください。
 
-ローカルマシンにPHPとComposerがインストールされていない場合は、以下のコマンドでPHPとComposerをmacOS、Windows、Linuxへインストールできます:
+ローカルマシンにPHPとComposerがインストールされていない場合は、以下のコマンドでPHPとComposerをmacOS、Windows、Linuxへインストールできます。
 
 ```shell tab=macOS
 /bin/bash -c "$(curl -fsSL https://php.new/install/mac/8.5)"
@@ -98,7 +98,7 @@ Set-ExecutionPolicy Bypass -Scope Process -Force; [System.Net.ServicePointManage
 
 上記のコマンドのいずれかを実行した後、ターミナルセッションを再起動してください。`php.new`経由でPHPとComposerをインストールした後でアップデートするには、ターミナルでコマンドを再実行できます。
 
-次に、新しいLaravelアプリケーションを作成し、アプリケーションのコマンドを実行する[Laravel CLI](https://github.com/laravel/cli)をインストールしてください:
+次に、新しいLaravelアプリケーションを作成し、アプリケーションのコマンドを実行する[Laravel CLI](https://github.com/laravel/cli)をインストールしてください。
 
 ```shell tab=macOS / Linux
 curl -fsSL https://laravel.com/install.sh | sh
@@ -112,7 +112,7 @@ powershell -ExecutionPolicy Bypass -c "irm https://laravel.com/install.ps1 | iex
 
 #### PATHの競合の解決
 
-[Laravel Herd](https://herd.laravel.com)と、旧来のComposerベースのLaravelインストーラも`laravel`コマンドを提供します。いずれかをインストール済みの場合は、新しいターミナルを開き、シェルが最初に見つけるバイナリを確認してください:
+[Laravel Herd](https://herd.laravel.com)と、旧来のComposerベースのLaravelインストーラも`laravel`コマンドを提供します。いずれかをインストール済みの場合は、新しいターミナルを開き、シェルが最初に見つけるバイナリを確認してください。
 
 ```shell
 laravel --version
@@ -128,7 +128,7 @@ macOSとLinuxで新しいLaravel CLIを先頭にするには、インストー�
 <a name="creating-an-application"></a>
 ### アプリケーションの生成
 
-PHP、Composer、Laravel CLIをインストールしたら、新しいLaravelアプリケーションを作成する準備が整います。言語の選択を求められた場合は、PHPを選択してください（プロンプトをスキップするには`--php`を渡してください）:
+PHP、Composer、Laravel CLIをインストールしたら、新しいLaravelアプリケーションを作成する準備が整います。言語の選択を求められた場合は、PHPを選択してください（プロンプトをスキップするには`--php`を渡してください）。
 
 ```shell
 laravel new example-app
@@ -235,7 +235,7 @@ Herdのシステムトレイアイコンを左クリックで、Herd UIへアク
 
 インストール中、Herdはホームディレクトリの`%USERPROFILE%\Herd`に、「parked」ディレクトリを作成します。パークしたディレクトリにあるLaravelアプリケーションは、自動的にHerdが提供しますので、ディレクトリ名`.test`ドメインで、Laravelアプリケーションへアクセスできます。
 
-Herdインストール後、最も速く新しいLaravelアプリケーションを作成する方法は、Herdにバンドル済みのLaravel CLIを使用することです。開始するには、Powershellを開き、以下のコマンドを実行します：
+Herdインストール後、最も速く新しいLaravelアプリケーションを作成する方法は、Herdにバンドル済みのLaravel CLIを使用することです。開始するには、Powershellを開き、以下のコマンドを実行します。
 
 ```shell
 cd ~\Herd

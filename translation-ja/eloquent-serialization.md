@@ -126,7 +126,7 @@ class User extends Model
 <a name="temporarily-modifying-attribute-visibility"></a>
 #### 属性の可視性を一時的に変更
 
-特定のモデルインスタンスで通常は非表示になっている属性を表示したい場合は、`makeVisible`や`mergeVisible`メソッドを使用します。`makeVisible`メソッドはモデルインスタンスを返します:
+特定のモデルインスタンスで通常は非表示になっている属性を表示したい場合は、`makeVisible`や`mergeVisible`メソッドを使用します。`makeVisible`メソッドはモデルインスタンスを返します。
 
 ```php
 return $user->makeVisible('attribute')->toArray();

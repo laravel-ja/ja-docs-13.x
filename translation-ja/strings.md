@@ -577,7 +577,7 @@ $doesntContain = Str::doesntContain('This is name', 'MY', ignoreCase: true);
 <a name="method-deduplicate"></a>
 #### `Str::deduplicate()` {.collection-method}
 
-`Str::deduplicate`メソッドは、指定文字列内の連続する文字を、その文字の単一のインスタンスに置き換えます。デフォルトでは、このメソッドはスペースを重複除去します：
+`Str::deduplicate`メソッドは、指定文字列内の連続する文字を、その文字の単一のインスタンスに置き換えます。デフォルトでは、このメソッドはスペースを重複除去します。
 
 ```php
 use Illuminate\Support\Str;
@@ -2327,7 +2327,7 @@ $decrypted = $encrypted->decrypt();
 <a name="method-fluent-str-deduplicate"></a>
 #### `deduplicate` {.collection-method}
 
-`Str::deduplicate`メソッドは、指定文字列内の連続する文字を、その文字の単一のインスタンスに置き換えます。デフォルトでは、このメソッドはスペースを重複除去します：
+`Str::deduplicate`メソッドは、指定文字列内の連続する文字を、その文字の単一のインスタンスに置き換えます。デフォルトでは、このメソッドはスペースを重複除去します。
 
 ```php
 use Illuminate\Support\Str;

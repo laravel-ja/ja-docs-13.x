@@ -297,7 +297,7 @@ Passportはこのビューを返す`/oauth/authorize`ルートを自動的に定
 php artisan passport:client
 ```
 
-クライアントへ複数のリダイレクトURIを許したい場合は、`passport:client`コマンドでURIの入力を求められたときに、カンマ区切りのリストを使って指定してください。カンマを含むURIはすべてURIエンコードされている必要があります：
+クライアントへ複数のリダイレクトURIを許したい場合は、`passport:client`コマンドでURIの入力を求められたときに、カンマ区切りのリストを使って指定してください。カンマを含むURIはすべてURIエンコードされている必要があります。
 
 ```shell
 https://third-party-app.com/callback,https://example.com/oauth/redirect

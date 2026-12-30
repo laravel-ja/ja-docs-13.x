@@ -122,7 +122,7 @@ server {
 <a name="frankenphp"></a>
 ### FrankenPHP
 
-[FrankenPHP](https://frankenphp.dev/)は、Laravelアプリケーションのサーバとしても使用できます。FrankenPHPはGoで書かれたモダンなPHPアプリケーションサーバです。FrankenPHPを利用してLaravelのPHPアプリケーションを提供するには、`php-server`コマンドを実行するだけです：
+[FrankenPHP](https://frankenphp.dev/)は、Laravelアプリケーションのサーバとしても使用できます。FrankenPHPはGoで書かれたモダンなPHPアプリケーションサーバです。FrankenPHPを利用してLaravelのPHPアプリケーションを提供するには、`php-server`コマンドを実行するだけです。
 
 ```shell
 frankenphp php-server -r public/
@@ -138,7 +138,7 @@ Laravelは、`bootstrap/cache`と`storage`ディレクトリに書き込む必�
 <a name="optimization"></a>
 ## 最適化
 
-アプリケーションを本番環境にデプロイする際は、設定、イベント、ルート、ビューなど、キャッシュすべき様々なファイルがあります。Laravelはこれらのファイルをすべてキャッシュする便利な`optimize` Artisanコマンドを提供しています。このコマンドは通常、アプリケーションのデプロイプロセスの一部として起動する必要があります：
+アプリケーションを本番環境にデプロイする際は、設定、イベント、ルート、ビューなど、キャッシュすべき様々なファイルがあります。Laravelはこれらのファイルをすべてキャッシュする便利な`optimize` Artisanコマンドを提供しています。このコマンドは通常、アプリケーションのデプロイプロセスの一部として起動する必要があります。
 
 ```shell
 php artisan optimize
@@ -203,7 +203,7 @@ php artisan view:cache
 > [!NOTE]
 > [Laravel Cloud](https://cloud.laravel.com)へのデプロイ時には、`reload`コマンドを使用する必要はありません。すべてのサービスの正常な再読み込みは自動的に処理されます。
 
-アプリケーションの新バージョンをデプロイした後、キューワーカ、Laravel Reverb、Laravel Octaneなどの長時間実行されるサービスは、新しいコードを使用するために再読み込み/再起動する必要があります。Laravelは、これらのサービスを終了させる単一の`reload` Artisanコマンドを提供しています：
+アプリケーションの新バージョンをデプロイした後、キューワーカ、Laravel Reverb、Laravel Octaneなどの長時間実行されるサービスは、新しいコードを使用するために再読み込み/再起動する必要があります。Laravelは、これらのサービスを終了させる単一の`reload` Artisanコマンドを提供しています。
 
 ```shell
 php artisan reload

@@ -596,7 +596,7 @@ return $this->throughCars()->hasOwner();
 <a name="has-many-through"></a>
 ### Has Many Through
 
-"has-many-through"リレーションは、中間リレーションを介して別のリレーションへアクセスする便利な方法を提供します。例えば、[Laravel Cloud](https://cloud.laravel.com)のようなデプロイメントプラットフォームを構築しているとします。`Application`モデルは中間の`Environment`モデルを介して多くの`Deployment`モデルへアクセスするかもしれません。この例を使い、あるアプリケーションのすべてのデプロイメントを簡単に集めることができます。このリレーションを定義するために必要なテーブルを見てみましょう：
+"has-many-through"リレーションは、中間リレーションを介して別のリレーションへアクセスする便利な方法を提供します。例えば、[Laravel Cloud](https://cloud.laravel.com)のようなデプロイメントプラットフォームを構築しているとします。`Application`モデルは中間の`Environment`モデルを介して多くの`Deployment`モデルへアクセスするかもしれません。この例を使い、あるアプリケーションのすべてのデプロイメントを簡単に集めることができます。このリレーションを定義するために必要なテーブルを見てみましょう。
 
 ```text
 applications
@@ -614,7 +614,7 @@ deployments
     commit_hash - string
 ```
 
-リレーションのテーブル構造を調べたので、`Application`モデルにリレーションを定義してみましょう：
+リレーションのテーブル構造を調べたので、`Application`モデルにリレーションを定義してみましょう。
 
 ```php
 <?php
@@ -1720,7 +1720,7 @@ use App\Models\Post;
 $posts = Post::whereRelation('comments', 'is_approved', false)->get();
 ```
 
-オペレータを指定することもできます:
+オペレータを指定することもできます。
 
 ```php
 $posts = Post::whereRelation(
@@ -1728,7 +1728,7 @@ $posts = Post::whereRelation(
 )->get();
 ```
 
-クエリビルダの`where`メソッドとは異なり、オペレータを省略した場合、`whereRelation`、`orWhereRelation`、`whereDoesntHaveRelation`、`orWhereDoesntHaveRelation`、`whereMorphRelation`、`orWhereMorphRelation`、`whereMorphDoesntHaveRelation`、`orWhereMorphDoesntHaveRelation`の各メソッドは、`<>`のような値をオペレータとして解釈する場合があります。その値がユーザー入力から得られる場合は、オペレータを常に明示的に指定してください:
+クエリビルダの`where`メソッドとは異なり、オペレータを省略した場合、`whereRelation`、`orWhereRelation`、`whereDoesntHaveRelation`、`orWhereDoesntHaveRelation`、`whereMorphRelation`、`orWhereMorphRelation`、`whereMorphDoesntHaveRelation`、`orWhereMorphDoesntHaveRelation`の各メソッドは、`<>`のような値をオペレータとして解釈する場合があります。その値がユーザー入力から得られる場合は、オペレータを常に明示的に指定してください。
 
 ```php
 $posts = Post::whereRelation('comments', 'author_id', '=', $request->input('author'))->get();

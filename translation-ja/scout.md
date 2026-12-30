@@ -121,7 +121,7 @@ Scout::removeFromSearchUsing(RemoveFromSearchUniquely::class);
 <a name="job-attempts-and-backoff"></a>
 #### ジョブの試行回数とバックオフ
 
-検索エンジンが一時的に利用できなくなったり応答が遅くなったりすると、Scoutのインデックス作成ジョブが失敗することがあります。検索エンジンが回復する時間を確保するため、`config/scout.php`設定ファイルに`jobs`オプションを追加して、`MakeSearchable`および`RemoveFromSearch`ジョブの[最大試行回数](/docs/{{version}}/queues#max-attempts)、[バックオフ](/docs/{{version}}/queues#dealing-with-failed-jobs)、[最大例外数](/docs/{{version}}/queues#max-exceptions)を設定できます:
+検索エンジンが一時的に利用できなくなったり応答が遅くなったりすると、Scoutのインデックス作成ジョブが失敗することがあります。検索エンジンが回復する時間を確保するため、`config/scout.php`設定ファイルに`jobs`オプションを追加して、`MakeSearchable`および`RemoveFromSearch`ジョブの[最大試行回数](/docs/{{version}}/queues#max-attempts)、[バックオフ](/docs/{{version}}/queues#dealing-with-failed-jobs)、[最大例外数](/docs/{{version}}/queues#max-exceptions)を設定できます。
 
 ```php
 'jobs' => [
@@ -246,7 +246,7 @@ class Post extends Model
 }
 ```
 
-あるいは、`SearchUsing`属性を使用してモデルの検索可能フィールドを列挙することもできます。Scoutはこれらのフィールドからモデルの検索可能配列を構築するため、`toSearchableArray`メソッドを定義する必要はありません。関連モデルの属性はドット記法で、JSONカラム内の値は`->`オペレータで含めることができます:
+あるいは、`SearchUsing`属性を使用してモデルの検索可能フィールドを列挙することもできます。Scoutはこれらのフィールドからモデルの検索可能配列を構築するため、`toSearchableArray`メソッドを定義する必要はありません。関連モデルの属性はドット記法で、JSONカラム内の値は`->`オペレータで含めることができます。
 
 ```php
 <?php
@@ -268,7 +268,7 @@ class Post extends Model
 
 `SearchUsing`属性は継承されるため、`Post`を継承するモデルも同じフィールドを使用して検索されます。
 
-関連フィールドとJSONフィールドはネストされたオブジェクトとしてインデックス化されるため、上記の検索可能配列には`name`キーを持つ`author`オブジェクトが含まれます。代わりにフィールドをネストしない名前でインデックス化したい場合は、文字列キーを使用してエイリアスを付与します:
+関連フィールドとJSONフィールドはネストされたオブジェクトとしてインデックス化されるため、上記の検索可能配列には`name`キーを持つ`author`オブジェクトが含まれます。代わりにフィールドをネストしない名前でインデックス化したい場合は、文字列キーを使用してエイリアスを付与します。
 
 ```php
 #[SearchUsing(['title', 'body', 'subtitle' => 'meta->subtitle', 'author' => 'author.name', 'tags' => 'tags.name'])]
@@ -278,7 +278,7 @@ class Post extends Model
 }
 ```
 
-エイリアスが付与されたフィールドはそのエイリアス名でインデックス化されるため、このモデルの検索可能配列には`subtitle`、`author`、`tags`キーが含まれます。エイリアスはすべてのエンジンで[where句](#where-clauses)に使用でき、`SearchUsingPrefix`属性など、フィールドのパスを指定できる箇所でも使用できます。データベースエンジンまたはコレクションエンジンを使用する場合、Scoutはエイリアスに対するwhere句を、関連モデルまたはJSONカラムに対するクエリに変換します:
+エイリアスが付与されたフィールドはそのエイリアス名でインデックス化されるため、このモデルの検索可能配列には`subtitle`、`author`、`tags`キーが含まれます。エイリアスはすべてのエンジンで[where句](#where-clauses)に使用でき、`SearchUsingPrefix`属性など、フィールドのパスを指定できる箇所でも使用できます。データベースエンジンまたはコレクションエンジンを使用する場合、Scoutはエイリアスに対するwhere句を、関連モデルまたはJSONカラムに対するクエリに変換します。
 
 ```php
 $posts = Post::search('Laravel')->where('author', 'Taylor Otwell')->get();
@@ -382,7 +382,7 @@ public function toSearchableArray(): array
 }
 ```
 
-これらの属性は、[SearchUsing](#configuring-searchable-data)属性と同様にモデルクラスにも割り当てることができます。`toSearchableArray`メソッドに同じ属性が割り当てられている場合、メソッドの属性が優先されます:
+これらの属性は、[SearchUsing](#configuring-searchable-data)属性と同様にモデルクラスにも割り当てることができます。`toSearchableArray`メソッドに同じ属性が割り当てられている場合、メソッドの属性が優先されます。
 
 ```php
 use Laravel\Scout\Attributes\SearchUsing;
@@ -1079,7 +1079,7 @@ $orders->searchable();
 <a name="modifying-records-before-importing"></a>
 #### インポート前のレコードの変更
 
-時には検索可能にする前に、モデルのコレクションを準備する必要が起きる場合があります。例えば、関連するデータを効率よく検索インデックスに追加するため、リレーションをEagerロードしたいと思うでしょう。これを実現するには、対応するモデル上に、`makeSearchableUsing`メソッドを定義します：
+時には検索可能にする前に、モデルのコレクションを準備する必要が起きる場合があります。例えば、関連するデータを効率よく検索インデックスに追加するため、リレーションをEagerロードしたいと思うでしょう。これを実現するには、対応するモデル上に、`makeSearchableUsing`メソッドを定義します。
 
 ```php
 use Illuminate\Database\Eloquent\Collection;

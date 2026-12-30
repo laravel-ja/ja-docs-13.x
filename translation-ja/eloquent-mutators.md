@@ -666,7 +666,7 @@ class Flight extends Model
 <a name="enum-casting"></a>
 ### Enumキャスト
 
-Eloquentでは、属性の値をPHPの[Enum](https://www.php.net/manual/ja/language.enumerations.backed.php)へキャストすることもできます。これを行うには、モデルの`casts`メソッドでキャストしたい属性と列挙型を指定します：
+Eloquentでは、属性の値をPHPの[Enum](https://www.php.net/manual/ja/language.enumerations.backed.php)へキャストすることもできます。これを行うには、モデルの`casts`メソッドでキャストしたい属性と列挙型を指定します。
 
 ```php
 use App\Enums\ServerStatus;

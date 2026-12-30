@@ -24,7 +24,7 @@ Agent KitにはWebフロントエンドやユーザー認証は含まれてい�
 <a name="creating-an-application"></a>
 ## アプリケーションの作成
 
-Agent KitにはPHP 8.4以上が必要です。Composerの`create-project`コマンドを使用して、新しいアプリケーションを作成してください:
+Agent KitにはPHP 8.4以上が必要です。Composerの`create-project`コマンドを使用して、新しいアプリケーションを作成してください。
 
 ```shell
 composer create-project laravel/agent-kit my-agent
@@ -35,7 +35,7 @@ composer create-project laravel/agent-kit my-agent
 <a name="configuring-your-ai-provider"></a>
 ### AIプロバイダの設定
 
-新しいアプリケーションではデフォルトでOpenAIを使用します。`.env`にOpenAI APIキーを追加してください:
+新しいアプリケーションではデフォルトでOpenAIを使用します。`.env`にOpenAI APIキーを追加してください。
 
 ```ini
 OPENAI_API_KEY=sk-your-key
@@ -46,7 +46,7 @@ AI SDKが[サポートするプロバイダ](/docs/{{version}}/ai-sdk#provider-s
 <a name="application-structure"></a>
 ### アプリケーション構成
 
-Agent KitはLaravelの[ディレクトリ構成](/docs/{{version}}/structure)に沿っていますが、エージェント向けに簡素化し、いくつかの要素を追加しています:
+Agent KitはLaravelの[ディレクトリ構成](/docs/{{version}}/structure)に沿っていますが、エージェント向けに簡素化し、いくつかの要素を追加しています。
 
 <div class="content-list" markdown="1">
 
@@ -65,7 +65,7 @@ Agent KitはLaravelの[ディレクトリ構成](/docs/{{version}}/structure)に
 <a name="writing-the-instructions"></a>
 ### 指示の作成
 
-新しいアプリケーションは`app/Ai/Agents/Assistant.php`の`Assistant`エージェントから始まります。このクラスでは、エージェントが従う指示と、呼び出せるツールが定義されています:
+新しいアプリケーションは`app/Ai/Agents/Assistant.php`の`Assistant`エージェントから始まります。このクラスでは、エージェントが従う指示と、呼び出せるツールが定義されています。
 
 ```php
 <?php
@@ -111,7 +111,7 @@ class Assistant implements Agent, Conversational, HasTools
 
 [`RemembersConversations`](/docs/{{version}}/ai-sdk#remembering-conversations)トレイトは各会話をデータベースに保存するため、エージェントはSlackスレッドでの以前のメッセージを会話履歴として保持します。
 
-エージェントの`instructions`メソッドは、プレーンな文字列または[Bladeビュー](/docs/{{version}}/blade)を返すことができます。ビューを返すことで、プロンプトにその日の日付などのリアルタイムのアプリケーションデータを直接含めることができます。新しいアプリケーションには`resources`ディレクトリが含まれていませんが、`resources/views/instructions/assistant.blade.php`を作成してください:
+エージェントの`instructions`メソッドは、プレーンな文字列または[Bladeビュー](/docs/{{version}}/blade)を返すことができます。ビューを返すことで、プロンプトにその日の日付などのリアルタイムのアプリケーションデータを直接含めることができます。新しいアプリケーションには`resources`ディレクトリが含まれていませんが、`resources/views/instructions/assistant.blade.php`を作成してください。
 
 ```blade
 You are a weather assistant for a team spread across many cities.
@@ -123,7 +123,7 @@ Always name the city a reading is for.
 Today is {{ now()->toFormattedDateString() }}.
 ```
 
-次に、`instructions`メソッドがそのビューを返すように`app/Ai/Agents/Assistant.php`を更新してください:
+次に、`instructions`メソッドがそのビューを返すように`app/Ai/Agents/Assistant.php`を更新してください。
 
 ```php
 /**
@@ -138,13 +138,13 @@ public function instructions(): Stringable|string
 <a name="giving-the-agent-a-tool"></a>
 ### エージェントにツールを与える
 
-ツールにより、エージェントはリアルタイムのデータを検索したり、アクションを実行したりできます。ツールがない場合、モデルはトレーニング中に学習したことしか参照できないため、今日の天気を確認する方法がありません。`make:tool` Artisanコマンドを使用して天気ツールを作成してください:
+ツールにより、エージェントはリアルタイムのデータを検索したり、アクションを実行したりできます。ツールがない場合、モデルはトレーニング中に学習したことしか参照できないため、今日の天気を確認する方法がありません。`make:tool` Artisanコマンドを使用して天気ツールを作成してください。
 
 ```shell
 php artisan make:tool CurrentWeatherTool
 ```
 
-すべてのツールは3つのメソッドを定義します。`description`はツールの機能を説明し、`schema`は受け入れる引数を宣言し、`handle`はモデルがツールを呼び出したときに実行されます。このツールは、無料でAPIキーを必要としない[Open-Meteo](https://open-meteo.com)からリアルタイムの天気データを取得します。`app/Ai/Tools/CurrentWeatherTool.php`の内容を次のコードで置き替えてください:
+すべてのツールは3つのメソッドを定義します。`description`はツールの機能を説明し、`schema`は受け入れる引数を宣言し、`handle`はモデルがツールを呼び出したときに実行されます。このツールは、無料でAPIキーを必要としない[Open-Meteo](https://open-meteo.com)からリアルタイムの天気データを取得します。`app/Ai/Tools/CurrentWeatherTool.php`の内容を次のコードで置き替えてください。
 
 ```php
 <?php
@@ -208,7 +208,7 @@ class CurrentWeatherTool implements Tool
 
 最初のリクエストでは都市の座標を取得し、2番目のリクエストではその座標における現在の気温と風速を取得します。Open-Meteoで都市が見つからない場合、ツールはプレーンなメッセージを返すため、モデルはユーザーにスペルの確認を求められます。モデルは、ツールをいつ呼び出すか、どのような引数を渡すかを判断するために、`description`と`schema`の引数の説明を読み取ります。
 
-次に、`tools`メソッドからツールを返すことで、`app/Ai/Agents/Assistant.php`にツールを登録してください:
+次に、`tools`メソッドからツールを返すことで、`app/Ai/Agents/Assistant.php`にツールを登録してください。
 
 ```php
 use App\Ai\Tools\CurrentWeatherTool;
@@ -226,7 +226,7 @@ public function tools(): iterable
 }
 ```
 
-AI SDKは各ツールをクラス名でモデルに渡すため、プロンプト内で`CurrentWeatherTool`を名前で参照できます。すべての天気に関する質問でこのツールを使用するよう、`resources/views/instructions/assistant.blade.php`を更新してください:
+AI SDKは各ツールをクラス名でモデルに渡すため、プロンプト内で`CurrentWeatherTool`を名前で参照できます。すべての天気に関する質問でこのツールを使用するよう、`resources/views/instructions/assistant.blade.php`を更新してください。
 
 ```blade
 You are a weather assistant for a team spread across many cities.
@@ -244,7 +244,7 @@ Today is {{ now()->toFormattedDateString() }}.
 <a name="registering-the-bot"></a>
 ### ボットの登録
 
-[ボット](/docs/{{version}}/converse#defining-bots)は、エージェントを1つ以上のチャットプラットフォームに接続します。ボットは`routes/bot.php`に登録し、各ボットに名前、エージェントクラス、リスンする接続を指定します。新しいアプリケーションでは、`Assistant`がプラットフォーム接続なしで`assistant`として登録されています。ボットの名前を`weather`とし、`slack`接続を有効にするよう`routes/bot.php`を置き替えてください:
+[ボット](/docs/{{version}}/converse#defining-bots)は、エージェントを1つ以上のチャットプラットフォームに接続します。ボットは`routes/bot.php`に登録し、各ボットに名前、エージェントクラス、リスンする接続を指定します。新しいアプリケーションでは、`Assistant`がプラットフォーム接続なしで`assistant`として登録されています。ボットの名前を`weather`とし、`slack`接続を有効にするよう`routes/bot.php`を置き替えてください。
 
 ```php
 <?php
@@ -258,13 +258,13 @@ Converse::agent('weather', Assistant::class)
 
 ボットの名前はWebhookパスの一部になるため、このボットは`/converse/weather/slack`でSlackイベントを受信します。接続が完了すると、ボットはダイレクトメッセージやチャンネルのメンションに返信します。チャンネルスレッドで誰かがボットをメンションした後、Converseはボットをそのスレッドにサブスクライブするため、フォローアップの返信で再度メンションする必要はありません。
 
-ボットの登録を確認するには、`converse:list` Artisanコマンドを実行してください:
+ボットの登録を確認するには、`converse:list` Artisanコマンドを実行してください。
 
 ```shell
 php artisan converse:list
 ```
 
-出力では、`weather`が`slack`と`terminal`をリスンする`agent`ボットとして表示されます。Converseはコマンドラインからチャットできるよう、`terminal`接続をすべてのボットに自動的に付加します:
+出力では、`weather`が`slack`と`terminal`をリスンする`agent`ボットとして表示されます。Converseはコマンドラインからチャットできるよう、`terminal`接続をすべてのボットに自動的に付加します。
 
 ```text
 +---------+-------+-------------------------+-----------------+----------+-----------+
@@ -277,13 +277,13 @@ php artisan converse:list
 <a name="chatting-with-the-agent"></a>
 ### エージェントとのチャット
 
-エージェントをSlackに接続する前に、`converse:chat`を使用してターミナルでローカルに試してください。ターミナルチャットはシェル内で同期的に実行されるため、キュー・ワーカ、デプロイ、Slack Appは必要ありません:
+エージェントをSlackに接続する前に、`converse:chat`を使用してターミナルでローカルに試してください。ターミナルチャットはシェル内で同期的に実行されるため、キュー・ワーカ、デプロイ、Slack Appは必要ありません。
 
 ```shell
 php artisan converse:chat weather
 ```
 
-天気について質問をしてください。エージェントが応答するにつれて、ターミナルには各ツール呼び出しとその出力に続いて、エージェントの返信、トークン数、経過時間が表示されます:
+天気について質問をしてください。エージェントが応答するにつれて、ターミナルには各ツール呼び出しとその出力に続いて、エージェントの返信、トークン数、経過時間が表示されます。
 
 ```text
  ┌ You ─────────────────────────────────────────────────────────┐
@@ -306,7 +306,7 @@ php artisan converse:chat weather
 <a name="evaluating-the-agent"></a>
 ### エージェントの評価
 
-エージェントの表現は実行ごとに異なるため、正確な文字列アサーションは脆くなります。eval（評価）は実際のプロンプトをエージェントに送信し、各回答が指定した基準を満たしているかどうかをモデルに採点させます。Agent Kitには[Pest](https://pestphp.com)のevalプラグインが含まれており、`toSatisfy` expectationを提供します。`tests/Evals/AssistantTest.php`のサンプルのevalを天気エージェントのテストで置き替えてください:
+エージェントの表現は実行ごとに異なるため、正確な文字列アサーションは脆くなります。eval（評価）は実際のプロンプトをエージェントに送信し、各回答が指定した基準を満たしているかどうかをモデルに採点させます。Agent Kitには[Pest](https://pestphp.com)のevalプラグインが含まれており、`toSatisfy` expectationを提供します。`tests/Evals/AssistantTest.php`のサンプルのevalを天気エージェントのテストで置き替えてください。
 
 ```php
 <?php
@@ -322,7 +322,7 @@ it('reports the weather for a city', function () {
 
 このevalはConverseスレッドを介さず`Assistant`へ直接プロンプトを送るため、エージェントはチャット中に受信する、Converseが追加する[組み込みツール](/docs/{{version}}/converse#agent-tools)（`ListMessages`など）を受け取りません。
 
-Pestは通常のテスト実行時にはevalをスキップするため、ユニットテストを高速に保ち、コストもかかりません。`test` Composerスクリプトに`--evals`を渡してevalを実行してください:
+Pestは通常のテスト実行時にはevalをスキップするため、ユニットテストを高速に保ち、コストもかかりません。`test` Composerスクリプトに`--evals`を渡してevalを実行してください。
 
 ```shell
 composer test -- --evals
@@ -338,7 +338,7 @@ composer test -- --evals
 
 アプリケーションをGitHub、GitLab、BitbucketのいずれかのGitリポジトリへプッシュし、そのリポジトリからLaravel Cloudアプリケーションを作成してください。環境の設定で、データベースを割り当て、キュー・ワーカを有効にし、デプロイ前に`OPENAI_API_KEY`環境変数を追加してください。Converseは受信したすべてのSlackイベントをキューで処理するため、ボットが返信するにはキュー・ワーカが実行されている必要があります。
 
-デプロイが完了すると、ボットのSlack Webhook URLは環境のドメインにボットのWebhookパスを続けたものになります:
+デプロイが完了すると、ボットのSlack Webhook URLは環境のドメインにボットのWebhookパスを続けたものになります。
 
 ```text
 https://weather-agent.laravel.cloud/converse/weather/slack
@@ -350,7 +350,7 @@ https://weather-agent.laravel.cloud/converse/weather/slack
 <a name="connecting-the-agent-to-slack"></a>
 ### Slackへのエージェントの接続
 
-Converseは`converse:setup` Artisanコマンドを介してボットをチャットプラットフォームに接続します。Converseは、ボットが登録されていない接続へのWebhookに対して`404`ステータスコードを返すため、ボットが`routes/bot.php`の`slack`接続にすでに登録されていることを確認してください。Slack用のセットアップコマンドを実行してください:
+Converseは`converse:setup` Artisanコマンドを介してボットをチャットプラットフォームに接続します。Converseは、ボットが登録されていない接続へのWebhookに対して`404`ステータスコードを返すため、ボットが`routes/bot.php`の`slack`接続にすでに登録されていることを確認してください。Slack用のセットアップコマンドを実行してください。
 
 ```shell
 php artisan converse:setup slack
@@ -374,7 +374,7 @@ php artisan converse:setup slack
 
 インタラクティブカードの送信、スラッシュコマンドの処理、チャットでのメッセージへのリアクションについては、[Converseのドキュメント](/docs/{{version}}/converse)を参照してください。[AIエージェント](/docs/{{version}}/converse#ai-agents)セクションでは、[組み込みエージェントツール](/docs/{{version}}/converse#agent-tools)、[ツール承認](/docs/{{version}}/converse#tool-approvals)、[スケジュールされたターン](/docs/{{version}}/converse#scheduled-turns)について説明しています。
 
-ボットを[Telegram](/docs/{{version}}/converse#telegram)、[GitHub](/docs/{{version}}/converse#github)、[Microsoft Teams](/docs/{{version}}/converse#microsoft-teams)に接続することもできます。接続は`routes/bot.php`に追加してください:
+ボットを[Telegram](/docs/{{version}}/converse#telegram)、[GitHub](/docs/{{version}}/converse#github)、[Microsoft Teams](/docs/{{version}}/converse#microsoft-teams)に接続することもできます。接続は`routes/bot.php`に追加してください。
 
 ```php
 use App\Ai\Agents\Assistant;
@@ -386,7 +386,7 @@ Converse::agent('weather', Assistant::class)
 
 次に、新しい接続ごとに`converse:setup`を実行してください。例：`php artisan converse:setup telegram`。
 
-Agent Kitには[Laravel MCP](/docs/{{version}}/mcp)も同梱されており、`config/mcp.php`にはすでにGitHub、Linear、Playwright用のクライアントが定義されています。エージェントに[MCPサーバのツール](/docs/{{version}}/ai-sdk#mcp-tools)を使わせるには、`app/Ai/Agents/Assistant.php`の`tools`メソッドからそれらを返してください:
+Agent Kitには[Laravel MCP](/docs/{{version}}/mcp)も同梱されており、`config/mcp.php`にはすでにGitHub、Linear、Playwright用のクライアントが定義されています。エージェントに[MCPサーバのツール](/docs/{{version}}/ai-sdk#mcp-tools)を使わせるには、`app/Ai/Agents/Assistant.php`の`tools`メソッドからそれらを返してください。
 
 ```php
 use App\Ai\Tools\CurrentWeatherTool;
