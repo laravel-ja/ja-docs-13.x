@@ -8,6 +8,7 @@
     - [テストカバレージのレポート](#reporting-test-coverage)
     - [テストのプロファイル](#profiling-tests)
 - [設定のキャッシュ](#configuration-caching)
+- [イベントディスカバリのキャッシュ](#event-discovery-caching)
 
 <a name="introduction"></a>
 ## イントロダクション
@@ -278,3 +279,36 @@ class ConfigTest extends TestCase
     // ...
 }
 ```
+
+<a name="event-discovery-caching"></a>
+## イベントディスカバリのキャッシュ
+
+テストのためにLaravelがアプリケーションを起動するたびに、アプリケーションの[イベントディスカバリ](/docs/{{version}}/events#event-discovery)パスをスキャンを避けるには、`Illuminate\Foundation\Testing\WithCachedEvents`トレイトを使用します。このトレイトを使用するテストは、同じテストプロセス内で、検出されたリスナをメモリ内で再利用します：
+
+```php tab=Pest
+<?php
+
+use Illuminate\Foundation\Testing\WithCachedEvents;
+
+pest()->use(WithCachedEvents::class);
+
+// ...
+```
+
+```php tab=PHPUnit
+<?php
+
+namespace Tests\Feature;
+
+use Illuminate\Foundation\Testing\WithCachedEvents;
+use Tests\TestCase;
+
+class EventTest extends TestCase
+{
+    use WithCachedEvents;
+
+    // ...
+}
+```
+
+テストが異なる[動的に検出されたリスナ](/docs/{{version}}/events#dynamic-event-discovery)に依存している場合は、それらのテストではこのトレイトを使用しないでください。その場合、Laravelは毎回リスナを検出します。

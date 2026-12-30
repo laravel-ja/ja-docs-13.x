@@ -167,7 +167,7 @@ php artisan folio:page "users/[...ids]"
 <a name="route-model-binding"></a>
 ## ルートモデル結合
 
-ページテンプレートのファイル名のワイルドカードセグメントが、アプリケーションのEloquentモデルに対応する場合、Folioは自動的にLaravelのルートモデルバインディング機能を利用し、依存解決したモデルインスタンスをページに注入しようとします。
+ページテンプレートのファイル名に含まれるワイルドカードセグメントがアプリケーションのEloquentモデルのいずれかに対応する場合、FolioはLaravelのルートモデル結合機能を自動的に活用し、解決されたモデルインスタンスをページに注入しようとします。
 
 ```shell
 php artisan folio:page "users/[User]"
