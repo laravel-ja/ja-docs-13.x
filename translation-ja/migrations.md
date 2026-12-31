@@ -36,7 +36,7 @@ Laravelの`Schema`[ファサード](/docs/{{version}}/facades)は、Laravelが�
 
 `make:migration` [Artisanコマンド](/docs/{{version}}/artisan)を使用して、データベースマイグレーションを生成します。新しいマイグレーションは、`database/migrations`ディレクトリに配置されます。各マイグレーションファイル名には、Laravelがマイグレーションの順序を決定できるようにするタイムスタンプを含めています。
 
-```shell移行
+```shell
 php artisan make:migration create_flights_table
 ```
 
@@ -52,7 +52,7 @@ Laravelは、マイグレーションの名前からテーブル名と新しい�
 
 アプリケーションを構築していくにつれ、時間の経過とともに段々と多くのマイグレーションが蓄積されていく可能性があります。これにより、`database/migrations`ディレクトリが数百のマイグレーションで肥大化する可能性があります。必要に応じて、マイグレーションを単一のSQLファイルに「圧縮」できます。利用するには、`schema:dump`コマンドを実行します。
 
-```shell移行
+```shell
 php artisan schema:dump
 
 # 現在のデータベーススキームをダンプし、既存のマイグレーションをすべて整理する..
@@ -63,7 +63,7 @@ php artisan schema:dump --prune
 
 アプリケーションのテストで、ローカル開発時に通常使用するものとは異なるデータベース接続を使用する場合、そのデータベース接続を使用してスキーマファイルをダンプし、テストでデータベースを構築できるようにする必要があります。この作業は、ローカル開発で通常使用するデータベース接続をダンプした後に行うとよいでしょう。
 
-```shell移行
+```shell
 php artisan schema:dump
 php artisan schema:dump --database=testing --prune
 ```
@@ -157,25 +157,25 @@ public function shouldRun(): bool
 
 未処理のマイグレーションをすべて実行するには、`migrate` Artisanコマンドを実行します。
 
-```shell移行
+```shell
 php artisan migrate
 ```
 
 既に実行済みのマイグレーションと未処理のマイグレーションを確認したい場合は、`migrate:status` Artisanコマンドを使用します。
 
-```shell移行
+```shell
 php artisan migrate:status
 ```
 
 `migrate`コマンドに`--step`オプションを指定すると、コマンドは各マイグレーションを個別のバッチとして実行します。これにより、後で`migrate:rollback`コマンドを使用して個々のマイグレーションをロールバックできます。
 
-```shell移行
+```shell
 php artisan migrate --step
 ```
 
 マイグレーションが実行するSQL文を実際に実行せずに確認したい場合は、`migrate`コマンドに`--pretend`フラグを指定してください。
 
-```shell移行
+```shell
 php artisan migrate --pretend
 ```
 
@@ -186,7 +186,7 @@ php artisan migrate --pretend
 
 `isolated`オプションを指定すると、Laravelはアプリケーションのキャッシュドライバを使用してアトミックロックを取得してから、マイグレーションを実行しようとします。ロックがかかっている間、他のすべての`migrate`コマンドの実行はできません。
 
-```shell移行
+```shell
 php artisan migrate --isolated
 ```
 
@@ -198,7 +198,7 @@ php artisan migrate --isolated
 
 一部のマイグレーション操作は破壊的です。つまり、データーが失われる可能性を持っています。本番データベースに対してこれらのコマンドを実行しないように保護するために、コマンドを実行する前に確認を求めるプロンプトが表示されます。プロンプトなしでコマンドを強制的に実行するには、`--force`フラグを使用します。
 
-```shell移行
+```shell
 php artisan migrate --force
 ```
 
@@ -207,31 +207,31 @@ php artisan migrate --force
 
 最新のマイグレーション操作をロールバックするには、`rollback` Artisanコマンドを使用します。このコマンドは、マイグレーションの最後の「バッチ」をロールバックします。これは、複数のマイグレーションファイルを含む場合があります。
 
-```shell移行
+```shell
 php artisan migrate:rollback
 ```
 
 `rollback`コマンドに`step`オプションを提供することにより、限られた数のマイグレーションをロールバックできます。たとえば、次のコマンドは最後の5つのマイグレーションをロールバックします。
 
-```shell移行
+```shell
 php artisan migrate:rollback --step=5
 ```
 
 `rollback`コマンドで`batch`オプションを指定し、特定の 「バッチ」のマイグレーションをロールバックできます。このとき、`batch`オプションはアプリケーションの`migrations`データベーステーブル内のバッチの値に対応します。例えば、次のコマンドはバッチ3のすべてのマイグレーションをロールバックします。
 
-```shell移行
+```shell
 php artisan migrate:rollback --batch=3
 ```
 
 実際にマイグレーションを実行せず、そのマイグレーションが実行するSQL文を確認したい場合は、`--pretend`フラグを`migrate:rollback`コマンドへ指定します。
 
-```shell移行
+```shell
 php artisan migrate:rollback --pretend
 ```
 
 `migrate:reset`コマンドは、アプリケーションのすべてのマイグレーションをロールバックします。
 
-```shell移行
+```shell
 php artisan migrate:reset
 ```
 
@@ -240,7 +240,7 @@ php artisan migrate:reset
 
 `migrate:refresh`コマンドは、すべてのマイグレーションをロールバックしてから、`migrate`コマンドを実行します。このコマンドは、データベース全体を効果的に再作成します。
 
-```shell移行
+```shell
 php artisan migrate:refresh
 
 # データベースを真新しくし、データベースの初期設定を実行する
@@ -249,7 +249,7 @@ php artisan migrate:refresh --seed
 
 `refresh`コマンドに`step`オプションを指定し、特定の数のマイグレーションをロールバックしてから再マイグレーションできます。たとえば、次のコマンドは、最後の５マイグレーションをロールバックして再マイグレーションします。
 
-```shell移行
+```shell
 php artisan migrate:refresh --step=5
 ```
 
@@ -258,7 +258,7 @@ php artisan migrate:refresh --step=5
 
 `migrate:fresh`コマンドは、データベースからすべてのテーブルを削除したあと、`migrate`コマンドを実行します。
 
-```shell移行
+```shell
 php artisan migrate:fresh
 
 php artisan migrate:fresh --seed
@@ -266,7 +266,7 @@ php artisan migrate:fresh --seed
 
 デフォルトで`migrate:fresh`コマンドは、デフォルトのデータベース接続からテーブルを削除するだけです。しかし、`--database`オプションを使用すれば、マイグレートするデータベース接続を指定できます。データベース接続名は、アプリケーションの`database`[設定ファイル](/docs/{{version}}/configuration)で定義している接続と対応させる必要があります。
 
-```shell移行
+```shell
 php artisan migrate:fresh --database=admin
 ```
 
