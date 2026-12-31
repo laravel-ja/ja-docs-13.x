@@ -1,114 +1,114 @@
 # Laravel Cashier (Paddle)
 
-- [Introduction](#introduction)
-- [Upgrading Cashier](#upgrading-cashier)
-- [Installation](#installation)
-    - [Paddle Sandbox](#paddle-sandbox)
-- [Configuration](#configuration)
-    - [Billable Model](#billable-model)
-    - [API Keys](#api-keys)
+- [イントロダクション](#introduction)
+- [Cashierのアップデート](#upgrading-cashier)
+- [インストール](#installation)
+    - [Paddleサンドボックス](#paddle-sandbox)
+- [設定](#configuration)
+    - [Billableモデル](#billable-model)
+    - [APIキー](#api-keys)
     - [Paddle JS](#paddle-js)
-    - [Currency Configuration](#currency-configuration)
-    - [Overriding Default Models](#overriding-default-models)
-- [Quickstart](#quickstart)
-    - [Selling Products](#quickstart-selling-products)
-    - [Selling Subscriptions](#quickstart-selling-subscriptions)
-- [Checkout Sessions](#checkout-sessions)
-    - [Overlay Checkout](#overlay-checkout)
-    - [Inline Checkout](#inline-checkout)
-    - [Guest Checkouts](#guest-checkouts)
-- [Price Previews](#price-previews)
-    - [Customer Price Previews](#customer-price-previews)
-    - [Discounts](#price-discounts)
-- [Customers](#customers)
-    - [Customer Defaults](#customer-defaults)
-    - [Retrieving Customers](#retrieving-customers)
-    - [Creating Customers](#creating-customers)
-- [Subscriptions](#subscriptions)
-    - [Creating Subscriptions](#creating-subscriptions)
-    - [Checking Subscription Status](#checking-subscription-status)
-    - [Subscription Single Charges](#subscription-single-charges)
-    - [Updating Payment Information](#updating-payment-information)
-    - [Changing Plans](#changing-plans)
-    - [Subscription Quantity](#subscription-quantity)
-    - [Subscriptions With Multiple Products](#subscriptions-with-multiple-products)
-    - [Multiple Subscriptions](#multiple-subscriptions)
-    - [Pausing Subscriptions](#pausing-subscriptions)
-    - [Canceling Subscriptions](#canceling-subscriptions)
-- [Subscription Trials](#subscription-trials)
-    - [With Payment Method Up Front](#with-payment-method-up-front)
-    - [Without Payment Method Up Front](#without-payment-method-up-front)
-    - [Extend or Activate a Trial](#extend-or-activate-a-trial)
-- [Handling Paddle Webhooks](#handling-paddle-webhooks)
-    - [Defining Webhook Event Handlers](#defining-webhook-event-handlers)
-    - [Verifying Webhook Signatures](#verifying-webhook-signatures)
-- [Single Charges](#single-charges)
-    - [Charging for Products](#charging-for-products)
-    - [Refunding Transactions](#refunding-transactions)
-    - [Crediting Transactions](#crediting-transactions)
-- [Transactions](#transactions)
-    - [Past and Upcoming Payments](#past-and-upcoming-payments)
-- [Testing](#testing)
+    - [通貨設定](#currency-configuration)
+    - [デフォルトモデルのオーバーライド](#overriding-default-models)
+- [クイックスタート](#quickstart)
+    - [プロダクトの販売](#quickstart-selling-products)
+    - [サブスクリプションの販売](#quickstart-selling-subscriptions)
+- [チェックアウトセッション](#checkout-sessions)
+    - [オーバーレイチェックアウト](#overlay-checkout)
+    - [インラインチェックアウト](#inline-checkout)
+    - [ゲストの支払い](#guest-checkouts)
+- [価格プレビュー](#price-previews)
+    - [顧客の価格プレビュー](#customer-price-previews)
+    - [割引](#price-discounts)
+- [顧客](#customers)
+    - [顧客のデフォルト](#customer-defaults)
+    - [顧客の取得](#retrieving-customers)
+    - [顧客の作成](#creating-customers)
+- [サブスクリプション](#subscriptions)
+    - [サブスクリプションの作成](#creating-subscriptions)
+    - [サブスクリプション状態のチェック](#checking-subscription-status)
+    - [サブスクリプションの一回限りの支払い](#subscription-single-charges)
+    - [支払い情報の更新](#updating-payment-information)
+    - [プランの変更](#changing-plans)
+    - [サブスクリプション数量](#subscription-quantity)
+    - [複数商品のサブスクリプション](#subscriptions-with-multiple-products)
+    - [複数のサブスクリプション](#multiple-subscriptions)
+    - [サブスクリプションの一時停止](#pausing-subscriptions)
+    - [サブスクリプションのキャンセル](#canceling-subscriptions)
+- [サブスクリプションの無料トライアル期間](#subscription-trials)
+    - [支払い方法の事前登録](#with-payment-method-up-front)
+    - [支払い方法事前登録なし](#without-payment-method-up-front)
+    - [トライアルの延長または有効化](#extend-or-activate-a-trial)
+- [Paddle Webフックの処理](#handling-paddle-webhooks)
+    - [Webフックイベントハンドラの定義](#defining-webhook-event-handlers)
+    - [Webフック署名の確認](#verifying-webhook-signatures)
+- [一回限りの支払い](#single-charges)
+    - [商品の課金](#charging-for-products)
+    - [トランザクションの返金](#refunding-transactions)
+    - [トランザクションのクレジット](#crediting-transactions)
+- [トランザクション](#transactions)
+    - [過去と今後の支払い](#past-and-upcoming-payments)
+- [テスト](#testing)
 
 <a name="introduction"></a>
-## Introduction
+## イントロダクション
 
 > [!WARNING]
-> This documentation is for Cashier Paddle 2.x's integration with Paddle Billing. If you're still using Paddle Classic, you should use [Cashier Paddle 1.x](https://github.com/laravel/cashier-paddle/tree/1.x).
+> このドキュメントは、Cashier Paddle 2.xのPaddle Billing統合について説明しています。Paddle Classicをまだ使用している場合は、[Cashier Paddle 1.x](https://github.com/laravel/cashier-paddle/tree/1.x)を使用してください。
 
-[Laravel Cashier Paddle](https://github.com/laravel/cashier-paddle) provides an expressive, fluent interface to [Paddle's](https://paddle.com) subscription billing services. It handles almost all of the boilerplate subscription billing code you are dreading. In addition to basic subscription management, Cashier can handle: swapping subscriptions, subscription "quantities", subscription pausing, cancelation grace periods, and more.
+[Laravel Cashier Paddle](https://github.com/laravel/cashier-paddle)は、[Paddle](https://paddle.com)のサブスクリプション課金サービスに対する表現力豊かで流暢なインターフェイスを提供します。書くのが面倒なサブスクリプション課金の定型コードのほとんどを処理します。基本的なサブスクリプション管理に加えて、Cashierは、サブスクリプションの交換、サブスクリプションの「数量」、サブスクリプションの一時停止、キャンセルの猶予期間などを処理できます。
 
-Before digging into Cashier Paddle, we recommend you also review Paddle's [concept guides](https://developer.paddle.com/concepts/overview) and [API documentation](https://developer.paddle.com/api-reference/overview).
+Cashier Paddleを使い始める前に、Paddleの[コンセプトガイド](https://developer.paddle.com/concepts/overview)と[APIドキュメント](https://developer.paddle.com/api-reference/overview)も確認することをおすすめします。
 
 <a name="upgrading-cashier"></a>
-## Upgrading Cashier
+## Cashierのアップデート
 
-When upgrading to a new version of Cashier, it's important that you carefully review [the upgrade guide](https://github.com/laravel/cashier-paddle/blob/master/UPGRADE.md).
+Cashierの新しいバージョンにアップデートする場合は、[アップグレードガイド](https://github.com/laravel/cashier-paddle/blob/master/UPGRADE.md)をよく確認することが重要です。
 
 <a name="installation"></a>
-## Installation
+## インストール
 
-First, install the Cashier package for Paddle using the Composer package manager:
+まず、Composerパッケージマネージャを使用して、Paddle用のCashierパッケージをインストールします。
 
 ```shell
 composer require laravel/cashier-paddle
 ```
 
-Next, you should publish the Cashier migration files using the `vendor:publish` Artisan command:
+次に、`vendor:publish` Artisanコマンドを使用して、Cashierのマイグレーションファイルをパブリッシュします。
 
 ```shell
 php artisan vendor:publish --tag="cashier-migrations"
 ```
 
-Then, you should run your application's database migrations. The Cashier migrations will create a new `customers` table. In addition, new `subscriptions` and `subscription_items` tables will be created to store all of your customer's subscriptions. Lastly, a new `transactions` table will be created to store all of the Paddle transactions associated with your customers:
+次に、アプリケーションのデータベースマイグレーションを実行します。Cashierのマイグレーションは、新しい`customers`テーブルを作成します。さらに、顧客のすべてのサブスクリプションを格納するための新しい`subscriptions`と`subscription_items`テーブルを作成します。最後に、顧客に関連付けられたすべてのPaddleトランザクションを格納するため、新しい`transactions`テーブルを作成します。
 
 ```shell
 php artisan migrate
 ```
 
 > [!WARNING]
-> To ensure Cashier properly handles all Paddle events, remember to [set up Cashier's webhook handling](#handling-paddle-webhooks).
+> CashierがすべてのPaddleイベントを正しく処理するように、[CashierのWebフック処理を設定](#handling-paddle-webhooks)することを忘れないでください。
 
 <a name="paddle-sandbox"></a>
-### Paddle Sandbox
+### Paddleサンドボックス
 
-During local and staging development, you should [register a Paddle Sandbox account](https://sandbox-login.paddle.com/signup). This account will give you a sandboxed environment to test and develop your applications without making actual payments. You may use Paddle's [test card numbers](https://developer.paddle.com/concepts/payment-methods/credit-debit-card#test-payment-method) to simulate various payment scenarios.
+ローカルおよびステージング環境での開発中は、[Paddleサンドボックスアカウントを登録](https://sandbox-login.paddle.com/signup)してください。このアカウントにより、実際の支払いを行わずにアプリケーションをテスト・開発できるサンドボックス環境を利用できます。Paddleの[テストカード番号](https://developer.paddle.com/concepts/payment-methods/credit-debit-card#test-payment-method)を使用して、さまざまな支払いシナリオをシミュレートできます。
 
-When using the Paddle Sandbox environment, you should set the `PADDLE_SANDBOX` environment variable to `true` within your application's `.env` file:
+Paddleサンドボックス環境を使用する場合は、アプリケーションの`.env`ファイルで`PADDLE_SANDBOX`環境変数を`true`に設定してください。
 
 ```ini
 PADDLE_SANDBOX=true
 ```
 
-After you have finished developing your application you may [apply for a Paddle vendor account](https://paddle.com). Before your application is placed into production, Paddle will need to approve your application's domain.
+アプリケーションの開発が完了したら、[Paddleベンダーアカウントに申請](https://paddle.com)できます。アプリケーションを本番環境に配置する前に、Paddleがアプリケーションのドメインを承認する必要があります。
 
 <a name="configuration"></a>
-## Configuration
+## 設定
 
 <a name="billable-model"></a>
-### Billable Model
+### Billableモデル
 
-Before using Cashier, you must add the `Billable` trait to your user model definition. This trait provides various methods to allow you to perform common billing tasks, such as creating subscriptions and updating payment method information:
+Cashierを使用する前に、ユーザーモデルの定義に`Billable`トレイトを追加する必要があります。このトレイトは、サブスクリプションの作成や支払い方法情報の更新など、一般的な課金タスクを実行できるようにする各種メソッドを提供します。
 
 ```php
 use Laravel\Paddle\Billable;
@@ -119,7 +119,7 @@ class User extends Authenticatable
 }
 ```
 
-If you have billable entities that are not users, you may also add the trait to those classes:
+ユーザー以外に請求対象のエンティティがある場合は、それらのクラスにもトレイトを追加できます。
 
 ```php
 use Illuminate\Database\Eloquent\Model;
@@ -132,9 +132,9 @@ class Team extends Model
 ```
 
 <a name="api-keys"></a>
-### API Keys
+### APIキー
 
-Next, you should configure your Paddle keys in your application's `.env` file. You can retrieve your Paddle API keys from the Paddle control panel:
+次に、アプリケーションの`.env`ファイルでPaddleキーを設定します。Paddle APIキーはPaddleコントロールパネルから取得できます。
 
 ```ini
 PADDLE_CLIENT_SIDE_TOKEN=your-paddle-client-side-token
@@ -144,14 +144,14 @@ PADDLE_WEBHOOK_SECRET="your-paddle-webhook-secret"
 PADDLE_SANDBOX=true
 ```
 
-The `PADDLE_SANDBOX` environment variable should be set to `true` when you are using [Paddle's Sandbox environment](#paddle-sandbox). The `PADDLE_SANDBOX` variable should be set to `false` if you are deploying your application to production and are using Paddle's live vendor environment.
+`PADDLE_SANDBOX`環境変数は、[Paddleのサンドボックス環境](#paddle-sandbox)を使用している場合は`true`に設定してください。アプリケーションを本番環境にデプロイし、Paddleのライブベンダー環境を使用している場合は、`PADDLE_SANDBOX`変数を`false`に設定してください。
 
-The `PADDLE_RETAIN_KEY` is optional and should only be set if you're using Paddle with [Retain](https://developer.paddle.com/concepts/retain/overview).
+`PADDLE_RETAIN_KEY`は任意であり、[Retain](https://developer.paddle.com/concepts/retain/overview)と組み合わせてPaddleを使用する場合にのみ設定してください。
 
 <a name="paddle-js"></a>
 ### Paddle JS
 
-Paddle relies on its own JavaScript library to initiate the Paddle checkout widget. You can load the JavaScript library by placing the `@paddleJS` Blade directive right before your application layout's closing `</head>` tag:
+Paddleは、Paddleチェックアウトウィジェットを初期化するために独自のJavaScriptライブラリに依存しています。アプリケーションのレイアウトの閉じタグ`</head>`の直前に`@paddleJS` Bladeディレクティブを置くと、JavaScriptライブラリを読み込めます。
 
 ```blade
 <head>
@@ -162,21 +162,21 @@ Paddle relies on its own JavaScript library to initiate the Paddle checkout widg
 ```
 
 <a name="currency-configuration"></a>
-### Currency Configuration
+### 通貨設定
 
-You can specify a locale to be used when formatting money values for display on invoices. Internally, Cashier utilizes [PHP's `NumberFormatter` class](https://www.php.net/manual/en/class.numberformatter.php) to set the currency locale:
+請求書に表示する金額のフォーマットに使用するロケールを指定できます。Cashierは内部で[PHPの`NumberFormatter`クラス](https://www.php.net/manual/en/class.numberformatter.php)を利用して通貨ロケールを設定します。
 
 ```ini
 CASHIER_CURRENCY_LOCALE=nl_BE
 ```
 
 > [!WARNING]
-> In order to use locales other than `en`, ensure the `ext-intl` PHP extension is installed and configured on your server.
+> `en`以外のロケールを使用する場合は、`ext-intl` PHP拡張機能がサーバにインストールされ設定されていることを確認してください。
 
 <a name="overriding-default-models"></a>
-### Overriding Default Models
+### デフォルトモデルのオーバーライド
 
-You are free to extend the models used internally by Cashier by defining your own model and extending the corresponding Cashier model:
+独自のモデルを定義して対応するCashierモデルを拡張することで、Cashierが内部で使用するモデルを自由に拡張できます。
 
 ```php
 use Laravel\Paddle\Subscription as CashierSubscription;
@@ -187,7 +187,7 @@ class Subscription extends CashierSubscription
 }
 ```
 
-After defining your model, you may instruct Cashier to use your custom model via the `Laravel\Paddle\Cashier` class. Typically, you should inform Cashier about your custom models in the `boot` method of your application's `App\Providers\AppServiceProvider` class:
+モデルを定義したら、`Laravel\Paddle\Cashier`クラスを使用してカスタムモデルを使うようCashierへ指示できます。通常は、アプリケーションの`App\Providers\AppServiceProvider`クラスの`boot`メソッドでカスタムモデルをCashierへ通知します。
 
 ```php
 use App\Models\Cashier\Subscription;
@@ -204,17 +204,17 @@ public function boot(): void
 ```
 
 <a name="quickstart"></a>
-## Quickstart
+## クイックスタート
 
 <a name="quickstart-selling-products"></a>
-### Selling Products
+### プロダクトの販売
 
 > [!NOTE]
-> Before utilizing Paddle Checkout, you should define Products with fixed prices in your Paddle dashboard. In addition, you should [configure Paddle's webhook handling](#handling-paddle-webhooks).
+> Paddle Checkoutを利用する前に、Paddleダッシュボードで固定価格の商品を定義してください。さらに、[PaddleのWebフック処理を設定](#handling-paddle-webhooks)する必要があります。
 
-Offering product and subscription billing via your application can be intimidating. However, thanks to Cashier and [Paddle's Checkout Overlay](https://developer.paddle.com/concepts/sell/overlay-checkout), you can easily build modern, robust payment integrations.
+アプリケーションで商品とサブスクリプションの課金を提供するのは、敷居が高いと感じるかもしれません。しかし、Cashierと[PaddleのCheckout Overlay](https://developer.paddle.com/concepts/sell/overlay-checkout)があれば、モダンで堅牢な決済統合を簡単に構築できます。
 
-To charge customers for non-recurring, single-charge products, we'll utilize Cashier to charge customers with Paddle's Checkout Overlay, where they will provide their payment details and confirm their purchase. Once the payment has been made via the Checkout Overlay, the customer will be redirected to a success URL of your choosing within your application:
+定期的でない一回限りの商品を顧客に課金するには、PaddleのCheckout Overlayを使った決済にCashierを利用します。顧客はそこで支払いの詳細を入力し、購入を確認します。Checkout Overlayで支払いが完了すると、顧客をアプリケーション内で選択した成功URLへリダイレクトします。
 
 ```php
 use Illuminate\Http\Request;
@@ -227,11 +227,11 @@ Route::get('/buy', function (Request $request) {
 })->name('checkout');
 ```
 
-As you can see in the example above, we will utilize Cashier's provided `checkout` method to create a checkout object to present the customer the Paddle Checkout Overlay for a given "price identifier". When using Paddle, "prices" refer to [defined prices for specific products](https://developer.paddle.com/build/products/create-products-prices).
+上の例でわかるように、Cashierが提供する`checkout`メソッドを利用してチェックアウトオブジェクトを作成し、指定した「価格識別子」で顧客にPaddleのCheckout Overlayを表示します。Paddleを使用する場合、「価格」は[特定の商品に対して定義した価格](https://developer.paddle.com/build/products/create-products-prices)を意味します。
 
-If necessary, the `checkout` method will automatically create a customer in Paddle and connect that Paddle customer record to the corresponding user in your application's database. After completing the checkout session, the customer will be redirected to a dedicated success page where you can display an informational message to the customer.
+必要に応じて、`checkout`メソッドは自動的にPaddleに顧客を作成し、Paddleの顧客レコードをアプリケーションのデータベースの対応するユーザーと関連付けます。チェックアウトセッションの完了後、顧客を専用の成功ページへリダイレクトし、そこで情報メッセージを表示できます。
 
-In the `buy` view, we will include a button to display the Checkout Overlay. The `paddle-button` Blade component is included with Cashier Paddle; however, you may also [manually render an overlay checkout](#manually-rendering-an-overlay-checkout):
+`buy`ビューでは、Checkout Overlayを表示するボタンを含めます。`paddle-button` BladeコンポーネントはCashier Paddleに含まれていますが、[オーバーレイチェックアウトを手作業でレンダリング](#manually-rendering-an-overlay-checkout)することもできます。
 
 ```html
 <x-paddle-button :checkout="$checkout" class="px-8 py-4">
@@ -240,11 +240,11 @@ In the `buy` view, we will include a button to display the Checkout Overlay. The
 ```
 
 <a name="providing-meta-data-to-paddle-checkout"></a>
-#### Providing Meta Data to Paddle Checkout
+#### Paddle Checkoutへのメタデータ提供
 
-When selling products, it's common to keep track of completed orders and purchased products via `Cart` and `Order` models defined by your own application. When redirecting customers to Paddle's Checkout Overlay to complete a purchase, you may need to provide an existing order identifier so that you can associate the completed purchase with the corresponding order when the customer is redirected back to your application.
+商品を販売する場合、アプリケーションで定義した`Cart`と`Order`モデルを使って、完了した注文と購入した商品を追跡するのが一般的です。購入を完了するためPaddleのCheckout Overlayへ顧客をリダイレクトする際、顧客がアプリケーションへ戻ったときに完了した購入を対応する注文と関連付けられるよう、既存の注文識別子を提供する必要があるかもしれません。
 
-To accomplish this, you may provide an array of custom data to the `checkout` method. Let's imagine that a pending `Order` is created within our application when a user begins the checkout process. Remember, the `Cart` and `Order` models in this example are illustrative and not provided by Cashier. You are free to implement these concepts based on the needs of your own application:
+これを行うには、`checkout`メソッドへカスタムデータの配列を渡します。ユーザーがチェックアウト処理を開始したときに、保留中の`Order`をアプリケーション内で作成するとしましょう。この例の`Cart`と`Order`モデルは説明用であり、Cashierが提供するものではないことに注意してください。こうした概念はアプリケーションのニーズに合わせて自由に実装できます。
 
 ```php
 use App\Models\Cart;
@@ -265,11 +265,11 @@ Route::get('/cart/{cart}/checkout', function (Request $request, Cart $cart) {
 })->name('checkout');
 ```
 
-As you can see in the example above, when a user begins the checkout process, we will provide all of the cart / order's associated Paddle price identifiers to the `checkout` method. Of course, your application is responsible for associating these items with the "shopping cart" or order as a customer adds them. We also provide the order's ID to the Paddle Checkout Overlay via the `customData` method.
+上の例でわかるように、ユーザーがチェックアウト処理を開始すると、カート／注文に関連するPaddleの価格識別子をすべて`checkout`メソッドへ渡します。もちろん、顧客がアイテムを追加したときにこれらのアイテムを「ショッピングカート」や注文と関連付けるのはアプリケーションの役割です。また、注文のIDを`customData`メソッド経由でPaddleのCheckout Overlayへ渡します。
 
-Of course, you will likely want to mark the order as "complete" once the customer has finished the checkout process. To accomplish this, you may listen to the webhooks dispatched by Paddle and raised via events by Cashier to store order information in your database.
+もちろん、顧客がチェックアウト処理を終えたら注文を「完了」にしたいと考えるでしょう。これを行うには、PaddleがディスパッチしCashierがイベントとして発行するWebフックをリッスンして、注文情報をデータベースへ保存します。
 
-To get started, listen for the `TransactionCompleted` event dispatched by Cashier. Typically, you should register the event listener in the `boot` method of your application's `AppServiceProvider`:
+始めるには、Cashierがディスパッチする`TransactionCompleted`イベントをリッスンします。通常、イベントリスナはアプリケーションの`AppServiceProvider`の`boot`メソッドで登録します。
 
 ```php
 use App\Listeners\CompleteOrder;
@@ -285,7 +285,7 @@ public function boot(): void
 }
 ```
 
-In this example, the `CompleteOrder` listener might look like the following:
+この例では、`CompleteOrder`リスナは次のようになります。
 
 ```php
 namespace App\Listeners;
@@ -297,7 +297,7 @@ use Laravel\Paddle\Events\TransactionCompleted;
 class CompleteOrder
 {
     /**
-     * Handle the incoming Cashier webhook event.
+     * 受信したCashier Webフックイベントの処理
      */
     public function handle(TransactionCompleted $event): void
     {
@@ -310,19 +310,19 @@ class CompleteOrder
 }
 ```
 
-Please refer to Paddle's documentation for more information on the [data contained by the `transaction.completed` event](https://developer.paddle.com/webhooks/transactions/transaction-completed).
+[`transaction.completed`イベントに含まれるデータ](https://developer.paddle.com/webhooks/transactions/transaction-completed)について詳しくは、Paddleのドキュメントを参照してください。
 
 <a name="quickstart-selling-subscriptions"></a>
-### Selling Subscriptions
+### サブスクリプションの販売
 
 > [!NOTE]
-> Before utilizing Paddle Checkout, you should define Products with fixed prices in your Paddle dashboard. In addition, you should [configure Paddle's webhook handling](#handling-paddle-webhooks).
+> Paddle Checkoutを利用する前に、Paddleダッシュボードで固定価格の商品を定義してください。さらに、[PaddleのWebフック処理を設定](#handling-paddle-webhooks)する必要があります。
 
-Offering product and subscription billing via your application can be intimidating. However, thanks to Cashier and [Paddle's Checkout Overlay](https://developer.paddle.com/concepts/sell/overlay-checkout), you can easily build modern, robust payment integrations.
+アプリケーションで商品とサブスクリプションの課金を提供するのは、敷居が高いと感じるかもしれません。しかし、Cashierと[PaddleのCheckout Overlay](https://developer.paddle.com/concepts/sell/overlay-checkout)があれば、モダンで堅牢な決済統合を簡単に構築できます。
 
-To learn how to sell subscriptions using Cashier and Paddle's Checkout Overlay, let's consider the simple scenario of a subscription service with a basic monthly (`price_basic_monthly`) and yearly (`price_basic_yearly`) plan. These two prices could be grouped under a "Basic" product (`pro_basic`) in our Paddle dashboard. In addition, our subscription service might offer an "Expert" plan as `pro_expert`.
+CashierとPaddleのCheckout Overlayを使ってサブスクリプションを販売する方法を学ぶため、月額（`price_basic_monthly`）と年額（`price_basic_yearly`）プランのある基本的なサブスクリプションサービスを例に考えてみましょう。これら2つの価格は、Paddleダッシュボードで「Basic」商品（`pro_basic`）の下にまとめられます。さらに、サブスクリプションサービスは「Expert」プランを`pro_expert`として提供しているかもしれません。
 
-First, let's discover how a customer can subscribe to our services. Of course, you can imagine the customer might click a "subscribe" button for the Basic plan on our application's pricing page. This button will invoke a Paddle Checkout Overlay for their chosen plan. To get started, let's initiate a checkout session via the `checkout` method:
+まず、顧客が私たちのサービスへサブスクリプション登録する方法を見てみましょう。顧客がアプリケーションの料金ページでBasicプランの「登録」ボタンをクリックする場面を想像してみましょう。このボタンは、選択したプランのPaddle Checkout Overlayを呼び出します。始めるには、`checkout`メソッドでチェックアウトセッションを開始します。
 
 ```php
 use Illuminate\Http\Request;
@@ -335,7 +335,7 @@ Route::get('/subscribe', function (Request $request) {
 })->name('subscribe');
 ```
 
-In the `subscribe` view, we will include a button to display the Checkout Overlay. The `paddle-button` Blade component is included with Cashier Paddle; however, you may also [manually render an overlay checkout](#manually-rendering-an-overlay-checkout):
+`subscribe`ビューでは、Checkout Overlayを表示するボタンを含めます。`paddle-button` BladeコンポーネントはCashier Paddleに含まれていますが、[オーバーレイチェックアウトを手作業でレンダリング](#manually-rendering-an-overlay-checkout)することもできます。
 
 ```html
 <x-paddle-button :checkout="$checkout" class="px-8 py-4">
@@ -343,9 +343,9 @@ In the `subscribe` view, we will include a button to display the Checkout Overla
 </x-paddle-button>
 ```
 
-Now, when the Subscribe button is clicked, the customer will be able to enter their payment details and initiate their subscription. To know when their subscription has actually started (since some payment methods require a few seconds to process), you should also [configure Cashier's webhook handling](#handling-paddle-webhooks).
+これで、「登録」ボタンをクリックすると、顧客は支払いの詳細を入力してサブスクリプションを開始できます。（支払い方法によっては処理に数秒かかるものもあるため）サブスクリプションが実際に開始したことを知るには、[CashierのWebフック処理を設定](#handling-paddle-webhooks)する必要があります。
 
-Now that customers can start subscriptions, we need to restrict certain portions of our application so that only subscribed users can access them. Of course, we can always determine a user's current subscription status via the `subscribed` method provided by Cashier's `Billable` trait:
+顧客がサブスクリプションを開始できるようになったので、登録済みユーザーだけがアクセスできるようにアプリケーションの一部を制限する必要があります。もちろん、Cashierの`Billable`トレイトが提供する`subscribed`メソッドで、ユーザーの現在のサブスクリプション状態をいつでも判定できます。
 
 ```blade
 @if ($user->subscribed())
@@ -353,7 +353,7 @@ Now that customers can start subscriptions, we need to restrict certain portions
 @endif
 ```
 
-We can even easily determine if a user is subscribed to specific product or price:
+特定の商品や価格にサブスクリプション登録しているかを簡単に判定することもできます。
 
 ```blade
 @if ($user->subscribedToProduct('pro_basic'))
@@ -366,9 +366,9 @@ We can even easily determine if a user is subscribed to specific product or pric
 ```
 
 <a name="quickstart-building-a-subscribed-middleware"></a>
-#### Building a Subscribed Middleware
+#### サブスクリプション登録済みミドルウェアの作成
 
-For convenience, you may wish to create a [middleware](/docs/{{version}}/middleware) which determines if the incoming request is from a subscribed user. Once this middleware has been defined, you may easily assign it to a route to prevent users that are not subscribed from accessing the route:
+[ミドルウェア](/docs/{{version}}/middleware)を作成し、受信リクエストがサブスクリプション登録済みユーザーからのものか判定できると便利です。このミドルウェアを定義したら、サブスクリプション未登録のユーザーがルートへアクセスできないようにルートへ割り当てられます。
 
 ```php
 <?php
@@ -387,7 +387,7 @@ class Subscribed
     public function handle(Request $request, Closure $next): Response
     {
         if (! $request->user()?->subscribed()) {
-            // Redirect user to billing page and ask them to subscribe...
+            // ユーザーを課金ページへリダイレクトし、サブスクリプション登録を促す…
             return redirect('/subscribe');
         }
 
@@ -396,7 +396,7 @@ class Subscribed
 }
 ```
 
-Once the middleware has been defined, you may assign it to a route:
+ミドルウェアを定義したら、ルートへ割り当てます。
 
 ```php
 use App\Http\Middleware\Subscribed;
@@ -407,21 +407,21 @@ Route::get('/dashboard', function () {
 ```
 
 <a name="quickstart-allowing-customers-to-manage-their-billing-plan"></a>
-#### Allowing Customers to Manage Their Billing Plan
+#### 顧客に請求プランを管理させる
 
-Of course, customers may want to change their subscription plan to another product or "tier". In our example from above, we'd want to allow the customer to change their plan from a monthly subscription to a yearly subscription. For this you'll need to implement something like a button that leads to the below route:
+もちろん、顧客はサブスクリプションプランを別の商品や「ティア」に変更したくなるかもしれません。上の例では、顧客が月額サブスクリプションから年額サブスクリプションへ変更できるようにしたくなります。そのためには、以下のルートへ誘導するボタンのようなものを実装する必要があります。
 
 ```php
 use Illuminate\Http\Request;
 
 Route::put('/subscription/{price}/swap', function (Request $request, $price) {
-    $user->subscription()->swap($price); // With "$price" being "price_basic_yearly" for this example.
+    $user->subscription()->swap($price); // この例では、"$price"は"price_basic_yearly"
 
     return redirect()->route('dashboard');
 })->name('subscription.swap');
 ```
 
-Besides swapping plans you'll also need to allow your customers to cancel their subscription. Like swapping plans, provide a button that leads to the following route:
+プランの交換に加えて、顧客がサブスクリプションをキャンセルできるようにする必要もあります。プランの交換と同様に、次のルートへ誘導するボタンを用意します。
 
 ```php
 use Illuminate\Http\Request;
@@ -433,22 +433,22 @@ Route::put('/subscription/cancel', function (Request $request, $price) {
 })->name('subscription.cancel');
 ```
 
-And now your subscription will get canceled at the end of its billing period.
+これで、サブスクリプションは請求期間の終了時にキャンセルされます。
 
 > [!NOTE]
-> As long as you have configured Cashier's webhook handling, Cashier will automatically keep your application's Cashier-related database tables in sync by inspecting the incoming webhooks from Paddle. So, for example, when you cancel a customer's subscription via Paddle's dashboard, Cashier will receive the corresponding webhook and mark the subscription as "canceled" in your application's database.
+> CashierのWebフック処理を設定しておけば、CashierはPaddleから届くWebフックを検査して、アプリケーションのCashier関連データベーステーブルを自動的に同期し続けます。たとえば、Paddleダッシュボード経由で顧客のサブスクリプションをキャンセルすると、Cashierは対応するWebフックを受け取り、アプリケーションのデータベースでそのサブスクリプションを「canceled」としてマークします。
 
 <a name="checkout-sessions"></a>
-## Checkout Sessions
+## チェックアウトセッション
 
-Most operations to bill customers are performed using "checkouts" via Paddle's [Checkout Overlay widget](https://developer.paddle.com/build/checkout/build-overlay-checkout) or by utilizing [inline checkout](https://developer.paddle.com/build/checkout/build-branded-inline-checkout).
+顧客への課金操作のほとんどは、Paddleの[Checkout Overlayウィジェット](https://developer.paddle.com/build/checkout/build-overlay-checkout)か[インラインチェックアウト](https://developer.paddle.com/build/checkout/build-branded-inline-checkout)を使った「チェックアウト」で行います。
 
-Before processing checkout payments using Paddle, you should define your application's [default payment link](https://developer.paddle.com/build/transactions/default-payment-link#set-default-link) in your Paddle checkout settings dashboard.
+Paddleでチェックアウト決済を処理する前に、Paddleのチェックアウト設定ダッシュボードでアプリケーションの[デフォルト支払いリンク](https://developer.paddle.com/build/transactions/default-payment-link#set-default-link)を定義する必要があります。
 
 <a name="overlay-checkout"></a>
-### Overlay Checkout
+### オーバーレイチェックアウト
 
-Before displaying the Checkout Overlay widget, you must generate a checkout session using Cashier. A checkout session will inform the checkout widget of the billing operation that should be performed:
+Checkout Overlayウィジェットを表示する前に、Cashierでチェックアウトセッションを生成する必要があります。チェックアウトセッションは、実行すべき課金処理をチェックアウトウィジェットへ伝えます。
 
 ```php
 use Illuminate\Http\Request;
@@ -461,7 +461,7 @@ Route::get('/buy', function (Request $request) {
 });
 ```
 
-Cashier includes a `paddle-button` [Blade component](/docs/{{version}}/blade#components). You may pass the checkout session to this component as a "prop". Then, when this button is clicked, Paddle's checkout widget will be displayed:
+Cashierには、`paddle-button` [Bladeコンポーネント](/docs/{{version}}/blade#components)が含まれています。チェックアウトセッションをこのコンポーネントへ「プロパティ」として渡せます。このボタンをクリックすると、Paddleのチェックアウトウィジェットが表示されます。
 
 ```html
 <x-paddle-button :checkout="$checkout" class="px-8 py-4">
@@ -469,7 +469,7 @@ Cashier includes a `paddle-button` [Blade component](/docs/{{version}}/blade#com
 </x-paddle-button>
 ```
 
-By default, this will display the widget using Paddle's default styling. You can customize the widget by adding [Paddle supported attributes](https://developer.paddle.com/paddlejs/html-data-attributes) like the `data-theme='light'` attribute to the component:
+デフォルトでは、Paddleのデフォルトスタイルでウィジェットを表示します。`data-theme='light'`属性のような[Paddleがサポートする属性](https://developer.paddle.com/paddlejs/html-data-attributes)をコンポーネントへ追加して、ウィジェットをカスタマイズできます。
 
 ```html
 <x-paddle-button :checkout="$checkout" class="px-8 py-4" data-theme="light">
@@ -477,15 +477,15 @@ By default, this will display the widget using Paddle's default styling. You can
 </x-paddle-button>
 ```
 
-The Paddle checkout widget is asynchronous. Once the user creates a subscription within the widget, Paddle will send your application a webhook so that you may properly update the subscription state in your application's database. Therefore, it's important that you properly [set up webhooks](#handling-paddle-webhooks) to accommodate for state changes from Paddle.
+Paddleのチェックアウトウィジェットは非同期です。ユーザーがウィジェット内でサブスクリプションを作成すると、PaddleはアプリケーションへWebフックを送信し、アプリケーションのデータベースのサブスクリプション状態を正しく更新できます。そのため、Paddleからの状態変化に対応できるよう、[Webフックを正しく設定](#handling-paddle-webhooks)することが重要です。
 
 > [!WARNING]
-> After a subscription state change, the delay for receiving the corresponding webhook is typically minimal but you should account for this in your application by considering that your user's subscription might not be immediately available after completing the checkout.
+> サブスクリプションの状態変更後、対応するWebフックの受信までの遅延は通常わずかですが、チェックアウト完了直後にユーザーのサブスクリプションがすぐ利用できるとは限らないことを考慮して、アプリケーション側で対処してください。
 
 <a name="manually-rendering-an-overlay-checkout"></a>
-#### Manually Rendering an Overlay Checkout
+#### オーバーレイチェックアウトを手作業でレンダリング
 
-You may also manually render an overlay checkout without using Laravel's built-in Blade components. To get started, generate the checkout session [as demonstrated in previous examples](#overlay-checkout):
+Laravelの組込みBladeコンポーネントを使わずに、オーバーレイチェックアウトを手作業でレンダリングすることもできます。始めるには、[前の例で示したように](#overlay-checkout)チェックアウトセッションを生成します。
 
 ```php
 use Illuminate\Http\Request;
@@ -498,7 +498,7 @@ Route::get('/buy', function (Request $request) {
 });
 ```
 
-Next, you may use Paddle.js to initialize the checkout. In this example, we will create a link that is assigned the `paddle_button` class. Paddle.js will detect this class and display the overlay checkout when the link is clicked:
+次に、Paddle.jsを使ってチェックアウトを初期化します。この例では、`paddle_button`クラスを割り当てたリンクを作成します。Paddle.jsはこのクラスを検出し、リンクをクリックするとオーバーレイチェックアウトを表示します。
 
 ```blade
 <?php
@@ -520,11 +520,11 @@ $custom = $checkout->getCustomData();
 ```
 
 <a name="inline-checkout"></a>
-### Inline Checkout
+### インラインチェックアウト
 
-If you don't want to make use of Paddle's "overlay" style checkout widget, Paddle also provides the option to display the widget inline. While this approach does not allow you to adjust any of the checkout's HTML fields, it allows you to embed the widget within your application.
+Paddleの「オーバーレイ」スタイルのチェックアウトウィジェットを使いたくない場合、Paddleにはウィジェットをインラインで表示するオプションもあります。この方法ではチェックアウトのHTMLフィールドを調整できませんが、ウィジェットをアプリケーション内に埋め込めます。
 
-To make it easy for you to get started with inline checkout, Cashier includes a `paddle-checkout` Blade component. To get started, you should [generate a checkout session](#overlay-checkout):
+インラインチェックアウトをすぐに始められるよう、Cashierには`paddle-checkout` Bladeコンポーネントが含まれています。始めるには、[チェックアウトセッションを生成](#overlay-checkout)します。
 
 ```php
 use Illuminate\Http\Request;
@@ -537,24 +537,24 @@ Route::get('/buy', function (Request $request) {
 });
 ```
 
-Then, you may pass the checkout session to the component's `checkout` attribute:
+次に、チェックアウトセッションをコンポーネントの`checkout`属性へ渡します。
 
 ```blade
 <x-paddle-checkout :checkout="$checkout" class="w-full" />
 ```
 
-To adjust the height of the inline checkout component, you may pass the `height` attribute to the Blade component:
+インラインチェックアウトコンポーネントの高さを調整するには、Bladeコンポーネントへ`height`属性を渡します。
 
 ```blade
 <x-paddle-checkout :checkout="$checkout" class="w-full" height="500" />
 ```
 
-Please consult Paddle's [guide on Inline Checkout](https://developer.paddle.com/build/checkout/build-branded-inline-checkout) and [available checkout settings](https://developer.paddle.com/build/checkout/set-up-checkout-default-settings) for further details on the inline checkout's customization options.
+インラインチェックアウトのカスタマイズオプションの詳細については、Paddleの[インラインチェックアウトのガイド](https://developer.paddle.com/build/checkout/build-branded-inline-checkout)と[利用可能なチェックアウト設定](https://developer.paddle.com/build/checkout/set-up-checkout-default-settings)を参照してください。
 
 <a name="manually-rendering-an-inline-checkout"></a>
-#### Manually Rendering an Inline Checkout
+#### インラインチェックアウトを手作業でレンダリング
 
-You may also manually render an inline checkout without using Laravel's built-in Blade components. To get started, generate the checkout session [as demonstrated in previous examples](#inline-checkout):
+Laravelの組込みBladeコンポーネントを使わずに、インラインチェックアウトを手作業でレンダリングすることもできます。始めるには、[前の例で示したように](#inline-checkout)チェックアウトセッションを生成します。
 
 ```php
 use Illuminate\Http\Request;
@@ -567,7 +567,7 @@ Route::get('/buy', function (Request $request) {
 });
 ```
 
-Next, you may use Paddle.js to initialize the checkout. In this example, we will demonstrate this using [Alpine.js](https://github.com/alpinejs/alpine); however, you are free to modify this example for your own frontend stack:
+次に、Paddle.jsを使ってチェックアウトを初期化します。この例では[Alpine.js](https://github.com/alpinejs/alpine)を使って示しますが、独自のフロントエンドスタックに合わせて自由に修正できます。
 
 ```blade
 <?php
@@ -584,9 +584,9 @@ $options['settings']['frameInitialHeight'] = 366;
 ```
 
 <a name="guest-checkouts"></a>
-### Guest Checkouts
+### ゲストの支払い
 
-Sometimes, you may need to create a checkout session for users that do not need an account with your application. To do so, you may use the `guest` method:
+アプリケーションのアカウントを必要としないユーザー向けにチェックアウトセッションを作成する必要がある場合があります。その場合は、`guest`メソッドを使用します。
 
 ```php
 use Illuminate\Http\Request;
@@ -600,12 +600,12 @@ Route::get('/buy', function (Request $request) {
 });
 ```
 
-Then, you may provide the checkout session to the [Paddle button](#overlay-checkout) or [inline checkout](#inline-checkout) Blade components.
+次に、チェックアウトセッションを[Paddleボタン](#overlay-checkout)または[インラインチェックアウト](#inline-checkout)のBladeコンポーネントへ渡します。
 
 <a name="price-previews"></a>
-## Price Previews
+## 価格プレビュー
 
-Paddle allows you to customize prices per currency, essentially allowing you to configure different prices for different countries. Cashier Paddle allows you to retrieve all of these prices using the `previewPrices` method. This method accepts the price IDs you wish to retrieve prices for:
+Paddleでは通貨ごとに価格をカスタマイズできるため、実質的に国ごとに異なる価格を設定できます。Cashier Paddleでは、`previewPrices`メソッドを使ってこれらすべての価格を取得できます。このメソッドは、価格を取得したい価格IDを受け取ります。
 
 ```php
 use Laravel\Paddle\Cashier;
@@ -613,7 +613,7 @@ use Laravel\Paddle\Cashier;
 $prices = Cashier::previewPrices(['pri_123', 'pri_456']);
 ```
 
-The currency will be determined based on the IP address of the request; however, you may optionally provide a specific country to retrieve prices for:
+通貨はリクエストのIPアドレスに基づいて決まります。ただし、必要に応じて価格を取得する特定の国を指定できます。
 
 ```php
 use Laravel\Paddle\Cashier;
@@ -624,7 +624,7 @@ $prices = Cashier::previewPrices(['pri_123', 'pri_456'], ['address' => [
 ]]);
 ```
 
-After retrieving the prices you may display them however you wish:
+価格を取得した後は、自由に表示できます。
 
 ```blade
 <ul>
@@ -634,7 +634,7 @@ After retrieving the prices you may display them however you wish:
 </ul>
 ```
 
-You may also display the subtotal price and tax amount separately:
+小計価格と税額を別々に表示することもできます。
 
 ```blade
 <ul>
@@ -644,12 +644,12 @@ You may also display the subtotal price and tax amount separately:
 </ul>
 ```
 
-For more information, [checkout Paddle's API documentation regarding price previews](https://developer.paddle.com/api-reference/pricing-preview/preview-prices).
+詳しくは、[価格プレビューに関するPaddleのAPIドキュメント](https://developer.paddle.com/api-reference/pricing-preview/preview-prices)を確認してください。
 
 <a name="customer-price-previews"></a>
-### Customer Price Previews
+### 顧客の価格プレビュー
 
-If a user is already a customer and you would like to display the prices that apply to that customer, you may do so by retrieving the prices directly from the customer instance:
+ユーザーがすでに顧客であり、その顧客に適用する価格を表示したい場合は、顧客インスタンスから直接価格を取得できます。
 
 ```php
 use App\Models\User;
@@ -657,12 +657,12 @@ use App\Models\User;
 $prices = User::find(1)->previewPrices(['pri_123', 'pri_456']);
 ```
 
-Internally, Cashier will use the user's customer ID to retrieve the prices in their currency. So, for example, a user living in the United States will see prices in US dollars while a user in Belgium will see prices in Euros. If no matching currency can be found, the default currency of the product will be used. You can customize all prices of a product or subscription plan in the Paddle control panel.
+Cashierは内部でユーザーの顧客IDを使用し、その通貨建てで価格を取得します。たとえば、米国在住のユーザーには米ドルで、ベルギー在住のユーザーにはユーロで価格が表示されます。一致する通貨が見つからない場合は、商品のデフォルト通貨を使用します。商品やサブスクリプションプランのすべての価格は、Paddleコントロールパネルでカスタマイズできます。
 
 <a name="price-discounts"></a>
-### Discounts
+### 割引
 
-You may also choose to display prices after a discount. When calling the `previewPrices` method, you provide the discount ID via the `discount_id` option:
+割引後の価格を表示することもできます。`previewPrices`メソッドを呼び出すとき、`discount_id`オプションで割引IDを指定します。
 
 ```php
 use Laravel\Paddle\Cashier;
@@ -672,7 +672,7 @@ $prices = Cashier::previewPrices(['pri_123', 'pri_456'], [
 ]);
 ```
 
-Then, display the calculated prices:
+次に、計算した価格を表示します。
 
 ```blade
 <ul>
@@ -683,16 +683,16 @@ Then, display the calculated prices:
 ```
 
 <a name="customers"></a>
-## Customers
+## 顧客
 
 <a name="customer-defaults"></a>
-### Customer Defaults
+### 顧客のデフォルト
 
-Cashier allows you to define some useful defaults for your customers when creating checkout sessions. Setting these defaults allow you to pre-fill a customer's email address and name so that they can immediately move on to the payment portion of the checkout widget. You can set these defaults by overriding the following methods on your billable model:
+Cashierでは、チェックアウトセッションを作成するときに顧客へ設定する便利なデフォルトを定義できます。これらのデフォルトを設定すると、顧客のメールアドレスや名前を事前に入力できるため、顧客はすぐにチェックアウトウィジェットの支払い部分へ進めます。デフォルトは、Billableモデルの以下のメソッドをオーバーライドして設定します。
 
 ```php
 /**
- * Get the customer's name to associate with Paddle.
+ * Paddleに関連付ける顧客名の取得
  */
 public function paddleName(): string|null
 {
@@ -700,7 +700,7 @@ public function paddleName(): string|null
 }
 
 /**
- * Get the customer's email address to associate with Paddle.
+ * Paddleに関連付ける顧客のメールアドレスの取得
  */
 public function paddleEmail(): string|null
 {
@@ -708,12 +708,12 @@ public function paddleEmail(): string|null
 }
 ```
 
-These defaults will be used for every action in Cashier that generates a [checkout session](#checkout-sessions).
+Cashierが[チェックアウトセッション](#checkout-sessions)を生成するすべての操作は、これらのデフォルトを使用します。
 
 <a name="retrieving-customers"></a>
-### Retrieving Customers
+### 顧客の取得
 
-You can retrieve a customer by their Paddle Customer ID using the `Cashier::findBillable` method. This method will return an instance of the billable model:
+`Cashier::findBillable`メソッドを使うと、Paddleの顧客IDで顧客を取得できます。このメソッドはBillableモデルのインスタンスを返します。
 
 ```php
 use Laravel\Paddle\Cashier;
@@ -722,27 +722,27 @@ $user = Cashier::findBillable($customerId);
 ```
 
 <a name="creating-customers"></a>
-### Creating Customers
+### 顧客の作成
 
-Occasionally, you may wish to create a Paddle customer without beginning a subscription. You may accomplish this using the `createAsCustomer` method:
+サブスクリプションを開始せずにPaddleの顧客を作成したい場合があります。その場合は`createAsCustomer`メソッドを使用します。
 
 ```php
 $customer = $user->createAsCustomer();
 ```
 
-An instance of `Laravel\Paddle\Customer` is returned. Once the customer has been created in Paddle, you may begin a subscription at a later date. You may provide an optional `$options` array to pass in any additional [customer creation parameters that are supported by the Paddle API](https://developer.paddle.com/api-reference/customers/create-customer):
+このメソッドは`Laravel\Paddle\Customer`のインスタンスを返します。Paddleに顧客を作成した後は、後日サブスクリプションを開始できます。任意の`$options`配列を渡して、[Paddle APIがサポートする顧客作成パラメータ](https://developer.paddle.com/api-reference/customers/create-customer)を追加できます。
 
 ```php
 $customer = $user->createAsCustomer($options);
 ```
 
 <a name="subscriptions"></a>
-## Subscriptions
+## サブスクリプション
 
 <a name="creating-subscriptions"></a>
-### Creating Subscriptions
+### サブスクリプションの作成
 
-To create a subscription, first retrieve an instance of your billable model from your database, which will typically be an instance of `App\Models\User`. Once you have retrieved the model instance, you may use the `subscribe` method to create the model's checkout session:
+サブスクリプションを作成するには、まずデータベースからBillableモデルのインスタンスを取得します。これは通常`App\Models\User`のインスタンスです。モデルのインスタンスを取得したら、`subscribe`メソッドを使ってそのモデルのチェックアウトセッションを作成します。
 
 ```php
 use Illuminate\Http\Request;
@@ -755,9 +755,9 @@ Route::get('/user/subscribe', function (Request $request) {
 });
 ```
 
-The first argument given to the `subscribe` method is the specific price the user is subscribing to. This value should correspond to the price's identifier in Paddle. The `returnTo` method accepts a URL that your user will be redirected to after they successfully complete the checkout. The second argument passed to the `subscribe` method should be the internal "type" of the subscription. If your application only offers a single subscription, you might call this `default` or `primary`. This subscription type is only for internal application usage and is not meant to be displayed to users. In addition, it should not contain spaces and it should never be changed after creating the subscription.
+`subscribe`メソッドの第1引数は、ユーザーがサブスクリプション登録する具体的な価格です。この値はPaddleの価格の識別子に対応している必要があります。`returnTo`メソッドは、ユーザーがチェックアウトを正常に完了した後にリダイレクトするURLを受け取ります。`subscribe`メソッドの第2引数は、サブスクリプションの内部「タイプ」です。アプリケーションが単一のサブスクリプションのみを提供する場合は、これを`default`または`primary`と呼びます。このサブスクリプションタイプはアプリケーション内部でのみ使用するもので、ユーザーに表示するためのものではありません。また、スペースを含めてはならず、サブスクリプションを作成した後は決して変更しないでください。
 
-You may also provide an array of custom metadata regarding the subscription using the `customData` method:
+また、`customData`メソッドを使って、サブスクリプションに関するカスタムメタデータの配列を渡すこともできます。
 
 ```php
 $checkout = $request->user()->subscribe($premium = 'pri_123', 'default')
@@ -765,7 +765,7 @@ $checkout = $request->user()->subscribe($premium = 'pri_123', 'default')
     ->returnTo(route('home'));
 ```
 
-Once a subscription checkout session has been created, the checkout session may be provided to the `paddle-button` [Blade component](#overlay-checkout) that is included with Cashier Paddle:
+サブスクリプションのチェックアウトセッションを作成したら、Cashier Paddleに含まれる`paddle-button` [Bladeコンポーネント](#overlay-checkout)へそのチェックアウトセッションを渡します。
 
 ```blade
 <x-paddle-button :checkout="$checkout" class="px-8 py-4">
@@ -773,12 +773,12 @@ Once a subscription checkout session has been created, the checkout session may 
 </x-paddle-button>
 ```
 
-After the user has finished their checkout, a `subscription_created` webhook will be dispatched from Paddle. Cashier will receive this webhook and set up the subscription for your customer. In order to make sure all webhooks are properly received and handled by your application, ensure you have properly [set up webhook handling](#handling-paddle-webhooks).
+ユーザーがチェックアウトを終えると、Paddleは`subscription_created` Webフックをディスパッチします。CashierはこのWebフックを受け取り、顧客のサブスクリプションを設定します。すべてのWebフックをアプリケーションが正しく受信・処理できるように、[Webフック処理を正しく設定](#handling-paddle-webhooks)してください。
 
 <a name="checking-subscription-status"></a>
-### Checking Subscription Status
+### サブスクリプション状態のチェック
 
-Once a user is subscribed to your application, you may check their subscription status using a variety of convenient methods. First, the `subscribed` method returns `true` if the user has a valid subscription, even if the subscription is currently within its trial period:
+ユーザーがアプリケーションへサブスクリプション登録すると、さまざまな便利なメソッドでそのサブスクリプション状態を確認できます。まず、`subscribed`メソッドは、サブスクリプションが現在トライアル期間内であっても、ユーザーが有効なサブスクリプションを持っていれば`true`を返します。
 
 ```php
 if ($user->subscribed()) {
@@ -786,7 +786,7 @@ if ($user->subscribed()) {
 }
 ```
 
-If your application offers multiple subscriptions, you may specify the subscription when invoking the `subscribed` method:
+アプリケーションが複数のサブスクリプションを提供している場合は、`subscribed`メソッドを呼び出すときにサブスクリプションを指定できます。
 
 ```php
 if ($user->subscribed('default')) {
@@ -794,7 +794,7 @@ if ($user->subscribed('default')) {
 }
 ```
 
-The `subscribed` method also makes a great candidate for a [route middleware](/docs/{{version}}/middleware), allowing you to filter access to routes and controllers based on the user's subscription status:
+`subscribed`メソッドは[ルートミドルウェア](/docs/{{version}}/middleware)の優れた候補にもなり、ユーザーのサブスクリプション状態に基づいてルートとコントローラへのアクセスをフィルタリングできます。
 
 ```php
 <?php
@@ -815,7 +815,7 @@ class EnsureUserIsSubscribed
     public function handle(Request $request, Closure $next): Response
     {
         if ($request->user() && ! $request->user()->subscribed()) {
-            // This user is not a paying customer...
+            // このユーザーは、課金していない顧客…
             return redirect('/billing');
         }
 
@@ -824,7 +824,7 @@ class EnsureUserIsSubscribed
 }
 ```
 
-If you would like to determine if a user is still within their trial period, you may use the `onTrial` method. This method can be useful for determining if you should display a warning to the user that they are still on their trial period:
+ユーザーがまだ無料トライアル期間内であるかどうかを確認したい場合は、`onTrial`メソッドを使用します。このメソッドは、ユーザーがまだ無料トライアル期間中であるという警告をユーザーに表示する必要があるかどうかを判断するのに役立ちます。
 
 ```php
 if ($user->subscription()->onTrial()) {
@@ -832,7 +832,7 @@ if ($user->subscription()->onTrial()) {
 }
 ```
 
-The `subscribedToPrice` method may be used to determine if the user is subscribed to a given plan based on a given Paddle price ID. In this example, we will determine if the user's `default` subscription is actively subscribed to the monthly price:
+`subscribedToPrice`メソッドは、ユーザーが指定したPaddle価格IDに基づいて特定のプランへサブスクリプション登録しているかを判定するために使用します。この例では、ユーザーの`default`サブスクリプションが月額価格にアクティブに登録されているかを判定します。
 
 ```php
 if ($user->subscribedToPrice($monthly = 'pri_123', 'default')) {
@@ -840,7 +840,7 @@ if ($user->subscribedToPrice($monthly = 'pri_123', 'default')) {
 }
 ```
 
-The `recurring` method may be used to determine if the user is currently on an active subscription and is no longer within their trial period or on a grace period:
+`recurring`メソッドは、ユーザーがアクティブなサブスクリプションに現在加入しており、トライアル期間や猶予期間をもう過ぎているかを判定するために使用します。
 
 ```php
 if ($user->subscription()->recurring()) {
@@ -849,9 +849,9 @@ if ($user->subscription()->recurring()) {
 ```
 
 <a name="canceled-subscription-status"></a>
-#### Canceled Subscription Status
+#### キャンセルしたサブスクリプションの状態
 
-To determine if the user was once an active subscriber but has canceled their subscription, you may use the `canceled` method:
+ユーザーがかつてアクティブなサブスクリプション会員であったが、そのサブスクリプションをキャンセルしたかを判定するには、`canceled`メソッドを使用します。
 
 ```php
 if ($user->subscription()->canceled()) {
@@ -859,7 +859,7 @@ if ($user->subscription()->canceled()) {
 }
 ```
 
-You may also determine if a user has canceled their subscription, but are still on their "grace period" until the subscription fully expires. For example, if a user cancels a subscription on March 5th that was originally scheduled to expire on March 10th, the user is on their "grace period" until March 10th. In addition, the `subscribed` method will still return `true` during this time:
+また、ユーザーがサブスクリプションをキャンセルしたが、サブスクリプションが完全に期限切れになるまで「猶予期間」にあるかどうかも判定できます。たとえば、3月10日に期限切れになる予定だったサブスクリプションを3月5日にキャンセルした場合、ユーザーは3月10日まで「猶予期間」にあります。また、この期間中は`subscribed`メソッドが引き続き`true`を返します。
 
 ```php
 if ($user->subscription()->onGracePeriod()) {
@@ -868,9 +868,9 @@ if ($user->subscription()->onGracePeriod()) {
 ```
 
 <a name="past-due-status"></a>
-#### Past Due Status
+#### 期限超過の状態
 
-If a payment fails for a subscription, it will be marked as `past_due`. When your subscription is in this state it will not be active until the customer has updated their payment information. You may determine if a subscription is past due using the `pastDue` method on the subscription instance:
+サブスクリプションの支払いに失敗すると、そのサブスクリプションは`past_due`になります。この状態にあるサブスクリプションは、顧客が支払い情報を更新するまでアクティブになりません。サブスクリプションインスタンスの`pastDue`メソッドを使って、サブスクリプションが期限超過かどうかを判定できます。
 
 ```php
 if ($user->subscription()->pastDue()) {
@@ -878,9 +878,9 @@ if ($user->subscription()->pastDue()) {
 }
 ```
 
-When a subscription is past due, you should instruct the user to [update their payment information](#updating-payment-information).
+サブスクリプションが期限超過の場合、ユーザーへ[支払い情報を更新する](#updating-payment-information)よう指示してください。
 
-If you would like subscriptions to still be considered valid when they are `past_due`, you may use the `keepPastDueSubscriptionsActive` method provided by Cashier. Typically, this method should be called in the `register` method of your `AppServiceProvider`:
+`past_due`の状態でもサブスクリプションを有効とみなしたい場合は、Cashierが提供する`keepPastDueSubscriptionsActive`メソッドを使用します。通常、このメソッドは`AppServiceProvider`の`register`メソッドで呼び出します。
 
 ```php
 use Laravel\Paddle\Cashier;
@@ -895,22 +895,22 @@ public function register(): void
 ```
 
 > [!WARNING]
-> When a subscription is in a `past_due` state it cannot be changed until payment information has been updated. Therefore, the `swap` and `updateQuantity` methods will throw an exception when the subscription is in a `past_due` state.
+> サブスクリプションが`past_due`状態の間は、顧客が支払い情報を更新するまで変更できません。そのため、サブスクリプションが`past_due`状態のときは`swap`メソッドと`updateQuantity`メソッドが例外を投げます。
 
 <a name="subscription-scopes"></a>
-#### Subscription Scopes
+#### サブスクリプションのスコープ
 
-Most subscription states are also available as query scopes so that you may easily query your database for subscriptions that are in a given state:
+ほとんどのサブスクリプション状態はクエリスコープとしても利用できるため、特定の状態にあるサブスクリプションはデータベースから簡単にクエリできます。
 
 ```php
-// Get all valid subscriptions...
+// 有効なサブスクリプションをすべて取得…
 $subscriptions = Subscription::query()->valid()->get();
 
-// Get all of the canceled subscriptions for a user...
+// ユーザーがキャンセルしたサブスクリプションをすべて取得
 $subscriptions = $user->subscriptions()->canceled()->get();
 ```
 
-A complete list of available scopes is available below:
+使用可能なスコープの完全なリストは、以下のとおりです。
 
 ```php
 Subscription::query()->valid();
@@ -931,28 +931,28 @@ Subscription::query()->notOnGracePeriod();
 ```
 
 <a name="subscription-single-charges"></a>
-### Subscription Single Charges
+### サブスクリプションの一回限りの支払い
 
-Subscription single charges allow you to charge subscribers with a one-time charge on top of their subscriptions. You must provide one or multiple price ID's when invoking the `charge` method:
+サブスクリプションの一回限りの支払いでは、サブスクリプションに加えて、サブスクリプション契約者へ一回限りの追加課金ができます。`charge`メソッドを呼び出すとき、1つまたは複数の価格IDを指定する必要があります。
 
 ```php
-// Charge a single price...
+// 単一の価格を課金…
 $response = $user->subscription()->charge('pri_123');
 
-// Charge multiple prices at once...
+// 複数の価格を一度に課金…
 $response = $user->subscription()->charge(['pri_123', 'pri_456']);
 ```
 
-The `charge` method will not actually charge the customer until the next billing interval of their subscription. If you would like to bill the customer immediately, you may use the `chargeAndInvoice` method instead:
+`charge`メソッドは、サブスクリプションの次の請求期間まで実際に顧客へ課金しません。顧客にすぐ請求したい場合は、代わりに`chargeAndInvoice`メソッドを使用します。
 
 ```php
 $response = $user->subscription()->chargeAndInvoice('pri_123');
 ```
 
 <a name="updating-payment-information"></a>
-### Updating Payment Information
+### 支払い情報の更新
 
-Paddle always saves a payment method per subscription. If you want to update the default payment method for a subscription, you should redirect your customer to Paddle's hosted payment method update page using the `redirectToUpdatePaymentMethod` method on the subscription model:
+Paddleはサブスクリプションごとに支払い方法を常に保存します。サブスクリプションのデフォルト支払い方法を更新したい場合は、サブスクリプションモデルの`redirectToUpdatePaymentMethod`メソッドを使って、顧客をPaddleがホストする支払い方法更新ページへリダイレクトしてください。
 
 ```php
 use Illuminate\Http\Request;
@@ -964,12 +964,12 @@ Route::get('/update-payment-method', function (Request $request) {
 });
 ```
 
-When a user has finished updating their information, a `subscription_updated` webhook will be dispatched by Paddle and the subscription details will be updated in your application's database.
+ユーザーが情報の更新を終えると、Paddleは`subscription_updated` Webフックをディスパッチし、アプリケーションのデータベースのサブスクリプション詳細を更新します。
 
 <a name="changing-plans"></a>
-### Changing Plans
+### プランの変更
 
-After a user has subscribed to your application, they may occasionally want to change to a new subscription plan. To update the subscription plan for a user, you should pass the Paddle price's identifier to the subscription's `swap` method:
+ユーザーがアプリケーションへサブスクリプション登録した後、新しいサブスクリプションプランに変更したくなる場合があります。ユーザーのサブスクリプションプランを更新するには、Paddleの価格の識別子をサブスクリプションの`swap`メソッドへ渡します。
 
 ```php
 use App\Models\User;
@@ -979,7 +979,7 @@ $user = User::find(1);
 $user->subscription()->swap($premium = 'pri_456');
 ```
 
-If you would like to swap plans and immediately invoice the user instead of waiting for their next billing cycle, you may use the `swapAndInvoice` method:
+次の請求サイクルを待たずにプランを交換してすぐに請求したい場合は、`swapAndInvoice`メソッドを使用します。
 
 ```php
 $user = User::find(1);
@@ -988,74 +988,74 @@ $user->subscription()->swapAndInvoice($premium = 'pri_456');
 ```
 
 <a name="prorations"></a>
-#### Prorations
+#### 比例按分
 
-By default, Paddle prorates charges when swapping between plans. The `noProrate` method may be used to update the subscriptions without prorating the charges:
+デフォルトで、Paddleはプランを交換するときに料金を比例按分します。`noProrate`メソッドを使用すると、料金を比例按分せずにサブスクリプションを更新できます。
 
 ```php
 $user->subscription('default')->noProrate()->swap($premium = 'pri_456');
 ```
 
-If you would like to disable proration and invoice customers immediately, you may use the `swapAndInvoice` method in combination with `noProrate`:
+比例按分を無効にして顧客へすぐに請求したい場合は、`noProrate`と組み合わせて`swapAndInvoice`メソッドを使用します。
 
 ```php
 $user->subscription('default')->noProrate()->swapAndInvoice($premium = 'pri_456');
 ```
 
-Or, to not bill your customer for a subscription change, you may utilize the `doNotBill` method:
+または、サブスクリプションの変更について顧客へ請求しない場合は、`doNotBill`メソッドを使用します。
 
 ```php
 $user->subscription('default')->doNotBill()->swap($premium = 'pri_456');
 ```
 
-For more information on Paddle's proration policies, please consult Paddle's [proration documentation](https://developer.paddle.com/concepts/subscriptions/proration).
+Paddleの比例按分ポリシーの詳細については、Paddleの[比例按分ドキュメント](https://developer.paddle.com/concepts/subscriptions/proration)を参照してください。
 
 <a name="subscription-quantity"></a>
-### Subscription Quantity
+### サブスクリプション数量
 
-Sometimes subscriptions are affected by "quantity". For example, a project management application might charge $10 per month per project. To easily increment or decrement your subscription's quantity, use the `incrementQuantity` and `decrementQuantity` methods:
+サブスクリプションが「数量」の影響を受けることがあります。たとえば、プロジェクト管理アプリケーションでは、1プロジェクトあたり月額10ドルを請求するかもしれません。サブスクリプションの数量を簡単に増減するには、`incrementQuantity`メソッドと`decrementQuantity`メソッドを使用します。
 
 ```php
 $user = User::find(1);
 
 $user->subscription()->incrementQuantity();
 
-// Add five to the subscription's current quantity...
+// サブスクリプションの現在の数量に５を加算
 $user->subscription()->incrementQuantity(5);
 
 $user->subscription()->decrementQuantity();
 
-// Subtract five from the subscription's current quantity...
+// サブスクリプションの現在の数量から５を減算
 $user->subscription()->decrementQuantity(5);
 ```
 
-Alternatively, you may set a specific quantity using the `updateQuantity` method:
+または、`updateQuantity`メソッドを使用して特定の数量を設定することもできます。
 
 ```php
 $user->subscription()->updateQuantity(10);
 ```
 
-The `noProrate` method may be used to update the subscription's quantity without prorating the charges:
+`noProrate`メソッドを使用すると、料金を比例按分せずにサブスクリプションの数量を更新できます。
 
 ```php
 $user->subscription()->noProrate()->updateQuantity(10);
 ```
 
 <a name="quantities-for-subscription-with-multiple-products"></a>
-#### Quantities for Subscriptions With Multiple Products
+#### 複数商品サブスクリプション時の数量
 
-If your subscription is a [subscription with multiple products](#subscriptions-with-multiple-products), you should pass the ID of the price whose quantity you wish to increment or decrement as the second argument to the increment / decrement methods:
+サブスクリプションが[複数商品を持つサブスクリプション](#subscriptions-with-multiple-products)であれば、数量を増加／減少させたい価格のIDを増分／減分メソッドの第２引数へ渡す必要があります。
 
 ```php
 $user->subscription()->incrementQuantity(1, 'price_chat');
 ```
 
 <a name="subscriptions-with-multiple-products"></a>
-### Subscriptions With Multiple Products
+### 複数商品のサブスクリプション
 
-[Subscription with multiple products](https://developer.paddle.com/build/subscriptions/add-remove-products-prices-addons) allow you to assign multiple billing products to a single subscription. For example, imagine you are building a customer service "helpdesk" application that has a base subscription price of $10 per month but offers a live chat add-on product for an additional $15 per month.
+[複数商品のサブスクリプション](https://developer.paddle.com/build/subscriptions/add-remove-products-prices-addons)では、単一のサブスクリプションに複数の請求商品を割り当てられます。たとえば、基本サブスクリプション料金が月額10ドルで、ライブチャットのアドオン商品を月額15ドルで追加提供するカスタマーサービス向け「ヘルプデスク」アプリケーションを構築しているとします。
 
-When creating subscription checkout sessions, you may specify multiple products for a given subscription by passing an array of prices as the first argument to the `subscribe` method:
+サブスクリプションのチェックアウトセッションを作成するとき、`subscribe`メソッドの第1引数に価格の配列を渡して、指定したサブスクリプションへ複数の商品を指定できます。
 
 ```php
 use Illuminate\Http\Request;
@@ -1070,7 +1070,7 @@ Route::post('/user/subscribe', function (Request $request) {
 });
 ```
 
-In the example above, the customer will have two prices attached to their `default` subscription. Both prices will be charged on their respective billing intervals. If necessary, you may pass an associative array of key / value pairs to indicate a specific quantity for each price:
+上の例では、顧客の`default`サブスクリプションへ2つの価格を関連付けます。どちらの価格もそれぞれの請求間隔で請求されます。必要に応じて、価格ごとに特定の数量を示すキー／値の連想配列を渡せます。
 
 ```php
 $user = User::find(1);
@@ -1078,7 +1078,7 @@ $user = User::find(1);
 $checkout = $user->subscribe(['price_monthly', 'price_chat' => 5]);
 ```
 
-If you would like to add another price to an existing subscription, you must use the subscription's `swap` method. When invoking the `swap` method, you should also include the subscription's current prices and quantities as well:
+既存のサブスクリプションへ別の価格を追加する場合は、サブスクリプションの`swap`メソッドを使用する必要があります。`swap`メソッドを呼び出すときは、サブスクリプションの現在の価格と数量も含めてください。
 
 ```php
 $user = User::find(1);
@@ -1086,27 +1086,27 @@ $user = User::find(1);
 $user->subscription()->swap(['price_chat', 'price_original' => 2]);
 ```
 
-The example above will add the new price, but the customer will not be billed for it until their next billing cycle. If you would like to bill the customer immediately you may use the `swapAndInvoice` method:
+上の例は新しい価格を追加しますが、顧客には次の請求サイクルまでその価格を請求しません。顧客へすぐに請求したい場合は、`swapAndInvoice`メソッドを使用します。
 
 ```php
 $user->subscription()->swapAndInvoice(['price_chat', 'price_original' => 2]);
 ```
 
-You may remove prices from subscriptions using the `swap` method and omitting the price you want to remove:
+`swap`メソッドで削除したい価格を省略すると、サブスクリプションから価格を削除できます。
 
 ```php
 $user->subscription()->swap(['price_original' => 2]);
 ```
 
 > [!WARNING]
-> You may not remove the last price on a subscription. Instead, you should simply cancel the subscription.
+> サブスクリプションの最後の価格は削除できません。代わりに、単にサブスクリプションをキャンセルしてください。
 
 <a name="multiple-subscriptions"></a>
-### Multiple Subscriptions
+### 複数のサブスクリプション
 
-Paddle allows your customers to have multiple subscriptions simultaneously. For example, you may run a gym that offers a swimming subscription and a weight-lifting subscription, and each subscription may have different pricing. Of course, customers should be able to subscribe to either or both plans.
+Paddleでは顧客が複数のサブスクリプションを同時に持てます。たとえば、水泳とウェイトリフティングのサブスクリプションを提供するジムを運営し、各サブスクリプションに異なる料金を設定できます。もちろん、顧客はどちらか一方、または両方のプランへ登録できます。
 
-When your application creates subscriptions, you may provide the type of the subscription to the `subscribe` method as the second argument. The type may be any string that represents the type of subscription the user is initiating:
+アプリケーションでサブスクリプションを作成するとき、`subscribe`メソッドの第2引数でサブスクリプションのタイプを指定します。タイプは、ユーザーが開始するサブスクリプションの種類を表す任意の文字列です。
 
 ```php
 use Illuminate\Http\Request;
@@ -1118,48 +1118,48 @@ Route::post('/swimming/subscribe', function (Request $request) {
 });
 ```
 
-In this example, we initiated a monthly swimming subscription for the customer. However, they may want to swap to a yearly subscription at a later time. When adjusting the customer's subscription, we can simply swap the price on the `swimming` subscription:
+この例は、顧客に月ごとの水泳サブスクリプションを開始しました。しかし、彼らは後で年間サブスクリプションに変更したいと思うかもしれません。顧客のサブスクリプションを調整するときは、単純に`swimming`サブスクリプションの価格を交換できます。
 
 ```php
 $user->subscription('swimming')->swap($swimmingYearly = 'pri_456');
 ```
 
-Of course, you may also cancel the subscription entirely:
+もちろん、完全に解約することも可能です。
 
 ```php
 $user->subscription('swimming')->cancel();
 ```
 
 <a name="pausing-subscriptions"></a>
-### Pausing Subscriptions
+### サブスクリプションの一時停止
 
-To pause a subscription, call the `pause` method on the user's subscription:
+サブスクリプションを一時停止するには、ユーザーのサブスクリプションの`pause`メソッドを呼び出します。
 
 ```php
 $user->subscription()->pause();
 ```
 
-When a subscription is paused, Cashier will automatically set the `paused_at` column in your database. This column is used to determine when the `paused` method should begin returning `true`. For example, if a customer pauses a subscription on March 1st, but the subscription was not scheduled to recur until March 5th, the `paused` method will continue to return `false` until March 5th. This is because a user is typically allowed to continue using an application until the end of their billing cycle.
+サブスクリプションを一時停止すると、Cashierはデータベースの`paused_at`カラムを自動的に設定します。このカラムは、`paused`メソッドがいつ`true`を返し始めるかを判定するために使用します。たとえば、顧客が3月1日にサブスクリプションを一時停止しても、サブスクリプションの再請求が予定されていたのが3月5日だった場合、`paused`メソッドは3月5日まで`false`を返し続けます。これは、ユーザーが通常、請求サイクルの終わりまでアプリケーションを使い続けられるためです。
 
-By default, pausing happens at the next billing interval so the customer can use the remainder of the period they paid for. If you want to pause a subscription immediately, you may use the `pauseNow` method:
+デフォルトでは、Cashierは顧客が支払い済みの残りの期間を使えるよう、次の請求間隔で一時停止します。サブスクリプションをすぐに一時停止したい場合は、`pauseNow`メソッドを使用します。
 
 ```php
 $user->subscription()->pauseNow();
 ```
 
-Using the `pauseUntil` method, you can pause the subscription until a specific moment in time:
+`pauseUntil`メソッドを使用すると、指定した時点までサブスクリプションを一時停止できます。
 
 ```php
 $user->subscription()->pauseUntil(now()->plus(months: 1));
 ```
 
-Or, you may use the `pauseNowUntil` method to immediately pause the subscription until a given point in time:
+または、`pauseNowUntil`メソッドを使用して、指定した時点までサブスクリプションをすぐに一時停止します。
 
 ```php
 $user->subscription()->pauseNowUntil(now()->plus(months: 1));
 ```
 
-You may determine if a user has paused their subscription but are still on their "grace period" using the `onPausedGracePeriod` method:
+`onPausedGracePeriod`メソッドを使って、ユーザーがサブスクリプションを一時停止しているが、まだ「猶予期間」にあるかどうかを判定できます。
 
 ```php
 if ($user->subscription()->onPausedGracePeriod()) {
@@ -1167,27 +1167,27 @@ if ($user->subscription()->onPausedGracePeriod()) {
 }
 ```
 
-To resume a paused subscription, you may invoke the `resume` method on the subscription:
+一時停止中のサブスクリプションを再開するには、サブスクリプションの`resume`メソッドを呼び出します。
 
 ```php
 $user->subscription()->resume();
 ```
 
 > [!WARNING]
-> A subscription cannot be modified while it is paused. If you want to swap to a different plan or update quantities you must resume the subscription first.
+> サブスクリプションは一時停止中に変更できません。別のプランへ交換したり数量を更新したりする場合は、先にサブスクリプションを再開する必要があります。
 
 <a name="canceling-subscriptions"></a>
-### Canceling Subscriptions
+### サブスクリプションのキャンセル
 
-To cancel a subscription, call the `cancel` method on the user's subscription:
+サブスクリプションをキャンセルするには、ユーザーのサブスクリプションで`cancel`メソッドを呼び出します。
 
 ```php
 $user->subscription()->cancel();
 ```
 
-When a subscription is canceled, Cashier will automatically set the `ends_at` column in your database. This column is used to determine when the `subscribed` method should begin returning `false`. For example, if a customer cancels a subscription on March 1st, but the subscription was not scheduled to end until March 5th, the `subscribed` method will continue to return `true` until March 5th. This is done because a user is typically allowed to continue using an application until the end of their billing cycle.
+サブスクリプションをキャンセルすると、Cashierはデータベースの`ends_at`カラムを自動的に設定します。このカラムは、`subscribed`メソッドがいつ`false`を返し始めるかを判定するために使用します。たとえば、顧客が3月1日にサブスクリプションをキャンセルしても、サブスクリプションの終了が3月5日予定だった場合、`subscribed`メソッドは3月5日まで`true`を返し続けます。これは、ユーザーが通常、請求サイクルの終わりまでアプリケーションを使い続けられるためです。
 
-You may determine if a user has canceled their subscription but are still on their "grace period" using the `onGracePeriod` method:
+`onGracePeriod`メソッドを使用して、ユーザーがサブスクリプションをキャンセルしたが、まだ「猶予期間」にあるかどうかを判断できます。
 
 ```php
 if ($user->subscription()->onGracePeriod()) {
@@ -1195,28 +1195,28 @@ if ($user->subscription()->onGracePeriod()) {
 }
 ```
 
-If you wish to cancel a subscription immediately, you may call the `cancelNow` method on the subscription:
+サブスクリプションをすぐにキャンセルしたい場合は、サブスクリプションの`cancelNow`メソッドを呼び出します。
 
 ```php
 $user->subscription()->cancelNow();
 ```
 
-To stop a subscription on its grace period from canceling, you may invoke the `stopCancelation` method:
+猶予期間にあるサブスクリプションのキャンセルを止めるには、`stopCancelation`メソッドを呼び出します。
 
 ```php
 $user->subscription()->stopCancelation();
 ```
 
 > [!WARNING]
-> Paddle's subscriptions cannot be resumed after cancelation. If your customer wishes to resume their subscription, they will have to create a new subscription.
+> Paddleのサブスクリプションはキャンセル後に再開できません。顧客がサブスクリプションを再開したい場合は、新しいサブスクリプションを作成する必要があります。
 
 <a name="subscription-trials"></a>
-## Subscription Trials
+## サブスクリプションの無料トライアル期間
 
 <a name="with-payment-method-up-front"></a>
-### With Payment Method Up Front
+### 支払い方法の事前登録
 
-If you would like to offer trial periods to your customers while still collecting payment method information up front, you should use set a trial time in the Paddle dashboard on the price your customer is subscribing to. Then, initiate the checkout session as normal:
+支払い方法の情報を事前に収集したうえで顧客にトライアル期間を提供したい場合は、顧客が登録する価格にPaddleダッシュボードでトライアル期間を設定します。その後、通常どおりチェックアウトセッションを開始します。
 
 ```php
 use Illuminate\Http\Request;
@@ -1230,12 +1230,12 @@ Route::get('/user/subscribe', function (Request $request) {
 });
 ```
 
-When your application receives the `subscription_created` event, Cashier will set the trial period ending date on the subscription record within your application's database as well as instruct Paddle to not begin billing the customer until after this date.
+アプリケーションが`subscription_created`イベントを受け取ると、Cashierはアプリケーションのデータベース内のサブスクリプションレコードにトライアル期間の終了日を設定し、その日付まで顧客への請求を開始しないようPaddleに指示します。
 
 > [!WARNING]
-> If the customer's subscription is not canceled before the trial ending date they will be charged as soon as the trial expires, so you should be sure to notify your users of their trial ending date.
+> 無料トライアル期間の終了日より前に顧客がそのサブスクリプションをキャンセルしなかった場合、無料トライアル期間の終了時にすぐ課金されるため、無料トライアル期間の終了日をユーザーに必ず通知する必要があります。
 
-You may determine if the user is within their trial period using either the `onTrial` method of the user instance:
+ユーザーインスタンスの`onTrial`メソッドを使って、ユーザーがトライアル期間内かどうかを判定できます。
 
 ```php
 if ($user->onTrial()) {
@@ -1243,7 +1243,7 @@ if ($user->onTrial()) {
 }
 ```
 
-To determine if an existing trial has expired, you may use the `hasExpiredTrial` methods:
+既存のトライアル期間が切れているかを判断するには、`hasExpiredTrial`メソッドを使用します。
 
 ```php
 if ($user->hasExpiredTrial()) {
@@ -1251,7 +1251,7 @@ if ($user->hasExpiredTrial()) {
 }
 ```
 
-To determine if a user is on trial for a specific subscription type, you may provide the type to the `onTrial` or `hasExpiredTrial` methods:
+ユーザーが特定のサブスクリプションタイプのトライアル中かどうかを判定するには、`onTrial`または`hasExpiredTrial`メソッドへタイプを渡します。
 
 ```php
 if ($user->onTrial('default')) {
@@ -1264,9 +1264,9 @@ if ($user->hasExpiredTrial('default')) {
 ```
 
 <a name="without-payment-method-up-front"></a>
-### Without Payment Method Up Front
+### 支払い方法事前登録なし
 
-If you would like to offer trial periods without collecting the user's payment method information up front, you may set the `trial_ends_at` column on the customer record attached to your user to your desired trial ending date. This is typically done during user registration:
+ユーザーの支払い方法情報を事前に収集せずにトライアル期間を提供したい場合は、ユーザーに紐付く顧客レコードの`trial_ends_at`カラムを、希望するトライアル終了日に設定します。これは通常、ユーザー登録時に行います。
 
 ```php
 use App\Models\User;
@@ -1280,15 +1280,15 @@ $user->createAsCustomer([
 ]);
 ```
 
-Cashier refers to this type of trial as a "generic trial", since it is not attached to any existing subscription. The `onTrial` method on the `User` instance will return `true` if the current date is not past the value of `trial_ends_at`:
+Cashierはこの種のトライアルを、既存のサブスクリプションに関連付けられていないため「ジェネリックトライアル」と呼びます。`User`インスタンスの`onTrial`メソッドは、現在日付が`trial_ends_at`の値より過去であれば`true`を返します。
 
 ```php
 if ($user->onTrial()) {
-    // User is within their trial period...
+    // ユーザーはトライアル期間内…
 }
 ```
 
-Once you are ready to create an actual subscription for the user, you may use the `subscribe` method as usual:
+ユーザーに実際のサブスクリプションを作成する準備ができたら、通常どおり`subscribe`メソッドを使用します。
 
 ```php
 use Illuminate\Http\Request;
@@ -1302,7 +1302,7 @@ Route::get('/user/subscribe', function (Request $request) {
 });
 ```
 
-To retrieve the user's trial ending date, you may use the `trialEndsAt` method. This method will return a Carbon date instance if a user is on a trial or `null` if they aren't. You may also pass an optional subscription type parameter if you would like to get the trial ending date for a specific subscription other than the default one:
+ユーザーの無料トライアル終了日を取得するには、`trialEndsAt`メソッドを使用します。このメソッドは、ユーザーがトライアル中の場合はCarbon日付インスタンスを返し、そうでない場合は`null`を返します。デフォルト以外の特定のサブスクリプションのトライアル終了日を取得する場合は、オプションのサブスクリプションタイプパラメータを渡すこともできます。
 
 ```php
 if ($user->onTrial('default')) {
@@ -1310,53 +1310,53 @@ if ($user->onTrial('default')) {
 }
 ```
 
-You may use the `onGenericTrial` method if you wish to know specifically that the user is within their "generic" trial period and has not created an actual subscription yet:
+ユーザーが「ジェネリック」トライアル期間内にあり、まだ実際のサブスクリプションを作成していないことを判定したい場合は、`onGenericTrial`メソッドを使用します。
 
 ```php
 if ($user->onGenericTrial()) {
-    // User is within their "generic" trial period...
+    // ユーザーは「ジェネリック」トライアル期間内…
 }
 ```
 
 <a name="extend-or-activate-a-trial"></a>
-### Extend or Activate a Trial
+### トライアルの延長または有効化
 
-You can extend an existing trial period on a subscription by invoking the `extendTrial` method and specifying the moment in time that the trial should end:
+サブスクリプションの既存トライアル期間を延長するには、`extendTrial`メソッドを呼び出し、トライアルを終了する時点を指定します。
 
 ```php
 $user->subscription()->extendTrial(now()->plus(days: 5));
 ```
 
-Or, you may immediately activate a subscription by ending its trial by calling the `activate` method on the subscription:
+または、サブスクリプションの`activate`メソッドを呼び出してトライアルを終了し、サブスクリプションをすぐに有効にできます。
 
 ```php
 $user->subscription()->activate();
 ```
 
 <a name="handling-paddle-webhooks"></a>
-## Handling Paddle Webhooks
+## PaddleのWebフックの処理
 
-Paddle can notify your application of a variety of events via webhooks. By default, a route that points to Cashier's webhook controller is registered by the Cashier service provider. This controller will handle all incoming webhook requests.
+PaddleはWebフックを通じてさまざまなイベントをアプリケーションへ通知できます。デフォルトでは、Cashierサービスプロバイダが、CashierのWebフックコントローラを指すルートを登録します。このコントローラは、受信するすべてのWebフックリクエストを処理します。
 
-By default, this controller will automatically handle canceling subscriptions that have too many failed charges, subscription updates, and payment method changes; however, as we'll soon discover, you can extend this controller to handle any Paddle webhook event you like.
+デフォルトでは、このコントローラは、失敗した課金が多すぎるサブスクリプションのキャンセル、サブスクリプションの更新、支払い方法の変更を自動的に処理します。しかし後述するように、このコントローラを拡張して任意のPaddle Webフックイベントを処理できます。
 
-To ensure your application can handle Paddle webhooks, be sure to [configure the webhook URL in the Paddle control panel](https://vendors.paddle.com/notifications-v2). By default, Cashier's webhook controller responds to the `/paddle/webhook` URL path. The full list of all webhooks you should enable in the Paddle control panel are:
+アプリケーションがPaddle Webフックを処理できるように、[PaddleコントロールパネルでWebフックURLを設定](https://vendors.paddle.com/notifications-v2)してください。デフォルトで、CashierのWebフックコントローラは`/paddle/webhook`のURLパスへ応答します。Paddleコントロールパネルで有効にすべきWebフックの完全なリストは、次のとおりです。
 
-- Customer Updated
-- Transaction Completed
-- Transaction Updated
-- Subscription Created
-- Subscription Updated
-- Subscription Paused
-- Subscription Canceled
+- 顧客の更新
+- トランザクションの完了
+- トランザクションの更新
+- サブスクリプションの作成
+- サブスクリプションの更新
+- サブスクリプションの一時停止
+- サブスクリプションのキャンセル
 
 > [!WARNING]
-> Make sure you protect incoming requests with Cashier's included [webhook signature verification](/docs/{{version}}/cashier-paddle#verifying-webhook-signatures) middleware.
+> 受信リクエストを、Cashierに含まれる[Webフック署名の確認](/docs/{{version}}/cashier-paddle#verifying-webhook-signatures)ミドルウェアで保護してください。
 
 <a name="webhooks-csrf-protection"></a>
-#### Webhooks and CSRF Protection
+#### WebフックとCSRF保護
 
-Since Paddle webhooks need to bypass Laravel's [CSRF protection](/docs/{{version}}/csrf), you should ensure that Laravel does not attempt to verify the CSRF token for incoming Paddle webhooks. To accomplish this, you should exclude `paddle/*` from CSRF protection in your application's `bootstrap/app.php` file:
+PaddleのWebフックはLaravelの[CSRF保護](/docs/{{version}}/csrf)をバイパスする必要があるため、Laravelが受信するPaddle WebフックのCSRFトークンを検証しようとしないことを確認してください。これを行うには、アプリケーションの`bootstrap/app.php`ファイルでCSRF保護から`paddle/*`を除外します。
 
 ```php
 ->withMiddleware(function (Middleware $middleware): void {
@@ -1367,19 +1367,19 @@ Since Paddle webhooks need to bypass Laravel's [CSRF protection](/docs/{{version
 ```
 
 <a name="webhooks-local-development"></a>
-#### Webhooks and Local Development
+#### Webフックとローカル開発
 
-For Paddle to be able to send your application webhooks during local development, you will need to expose your application via a site sharing service such as [Ngrok](https://ngrok.com/) or [Expose](https://expose.dev/docs/introduction). If you are developing your application locally using [Laravel Sail](/docs/{{version}}/sail), you may use Sail's [site sharing command](/docs/{{version}}/sail#sharing-your-site).
+ローカル開発中にPaddleがアプリケーションへWebフックを送信できるようにするには、[Ngrok](https://ngrok.com/)や[Expose](https://expose.dev/docs/introduction)などのサイト共有サービス経由でアプリケーションを公開する必要があります。[Laravel Sail](/docs/{{version}}/sail)を使ってローカルでアプリケーションを開発している場合は、Sailの[サイト共有コマンド](/docs/{{version}}/sail#sharing-your-site)を使用できます。
 
 <a name="defining-webhook-event-handlers"></a>
-### Defining Webhook Event Handlers
+### Webフックイベントハンドラの定義
 
-Cashier automatically handles subscription cancelation on failed charges and other common Paddle webhooks. However, if you have additional webhook events you would like to handle, you may do so by listening to the following events that are dispatched by Cashier:
+Cashierは、課金失敗時のサブスクリプションのキャンセルや、その他の一般的なPaddle Webフックを自動的に処理します。ただし、追加で処理したいWebフックイベントがある場合は、Cashierがディスパッチする次のイベントをリッスンします。
 
 - `Laravel\Paddle\Events\WebhookReceived`
 - `Laravel\Paddle\Events\WebhookHandled`
 
-Both events contain the full payload of the Paddle webhook. For example, if you wish to handle the `transaction.billed` webhook, you may register a [listener](/docs/{{version}}/events#defining-listeners) that will handle the event:
+どちらのイベントにも、Paddle Webフックの完全なペイロードが含まれています。たとえば、`transaction.billed` Webフックを処理したい場合は、そのイベントを処理する[リスナ](/docs/{{version}}/events#defining-listeners)を登録します。
 
 ```php
 <?php
@@ -1391,18 +1391,18 @@ use Laravel\Paddle\Events\WebhookReceived;
 class PaddleEventListener
 {
     /**
-     * Handle received Paddle webhooks.
+     * 受信したPaddle Webフックの処理
      */
     public function handle(WebhookReceived $event): void
     {
         if ($event->payload['event_type'] === 'transaction.billed') {
-            // Handle the incoming event...
+            // 受信イベントの処理…
         }
     }
 }
 ```
 
-Cashier also emit events dedicated to the type of the received webhook. In addition to the full payload from Paddle, they also contain the relevant models that were used to process the webhook such as the billable model, the subscription, or the receipt:
+Cashierはまた、受信したWebフックの種類ごとに専用のイベントも発行します。Paddleからの完全なペイロードに加えて、Billableモデル、サブスクリプション、レシートなど、Webフックの処理に使用した関連モデルも含まれます。
 
 <div class="content-list" markdown="1">
 
@@ -1416,26 +1416,26 @@ Cashier also emit events dedicated to the type of the received webhook. In addit
 
 </div>
 
-You can also override the default, built-in webhook route by defining the `CASHIER_WEBHOOK` environment variable in your application's `.env` file. This value should be the full URL to your webhook route and needs to match the URL set in your Paddle control panel:
+アプリケーションの`.env`ファイルで`CASHIER_WEBHOOK`環境変数を定義すると、デフォルトの組込みWebフックルートをオーバーライドできます。この値にはWebフックルートの完全なURLを指定し、Paddleコントロールパネルで設定したURLと一致させる必要があります。
 
 ```ini
 CASHIER_WEBHOOK=https://example.com/my-paddle-webhook-url
 ```
 
 <a name="verifying-webhook-signatures"></a>
-### Verifying Webhook Signatures
+### Webフック署名の確認
 
-To secure your webhooks, you may use [Paddle's webhook signatures](https://developer.paddle.com/webhooks/signature-verification). For convenience, Cashier automatically includes a middleware which validates that the incoming Paddle webhook request is valid.
+Webフックを保護するには、[PaddleのWebフック署名](https://developer.paddle.com/webhooks/signature-verification)を使用できます。Cashierには、受信したPaddle Webフックリクエストが有効であることを検証するミドルウェアが自動的に含まれています。
 
-To enable webhook verification, ensure that the `PADDLE_WEBHOOK_SECRET` environment variable is defined in your application's `.env` file. The webhook secret may be retrieved from your Paddle account dashboard.
+Webフックの確認を有効にするには、アプリケーションの`.env`ファイルで`PADDLE_WEBHOOK_SECRET`環境変数が定義されていることを確認してください。WebフックシークレットはPaddleアカウントのダッシュボードから取得できます。
 
 <a name="single-charges"></a>
-## Single Charges
+## 一回限りの支払い
 
 <a name="charging-for-products"></a>
-### Charging for Products
+### 商品の課金
 
-If you would like to initiate a product purchase for a customer, you may use the `checkout` method on a billable model instance to generate a checkout session for the purchase. The `checkout` method accepts one or multiple price ID's. If necessary, an associative array may be used to provide the quantity of the product that is being purchased:
+顧客へ商品の購入を開始したい場合は、Billableモデルインスタンスの`checkout`メソッドを使って、購入用のチェックアウトセッションを生成します。`checkout`メソッドは、1つまたは複数の価格IDを受け取ります。必要に応じて、連想配列を使って購入する商品の数量を指定できます。
 
 ```php
 use Illuminate\Http\Request;
@@ -1447,7 +1447,7 @@ Route::get('/buy', function (Request $request) {
 });
 ```
 
-After generating the checkout session, you may use Cashier's provided `paddle-button` [Blade component](#overlay-checkout) to allow the user to view the Paddle checkout widget and complete the purchase:
+チェックアウトセッションを生成した後は、Cashierが提供する`paddle-button` [Bladeコンポーネント](#overlay-checkout)を使って、ユーザーにPaddleのチェックアウトウィジェットを表示し、購入を完了してもらえます。
 
 ```blade
 <x-paddle-button :checkout="$checkout" class="px-8 py-4">
@@ -1455,7 +1455,7 @@ After generating the checkout session, you may use Cashier's provided `paddle-bu
 </x-paddle-button>
 ```
 
-A checkout session has a `customData` method, allowing you to pass any custom data you wish to the underlying transaction creation. Please consult [the Paddle documentation](https://developer.paddle.com/build/transactions/custom-data) to learn more about the options available to you when passing custom data:
+チェックアウトセッションには`customData`メソッドがあり、基盤となるトランザクション作成へ任意のカスタムデータを渡せます。カスタムデータを渡すときに利用できるオプションの詳細は、[Paddleのドキュメント](https://developer.paddle.com/build/transactions/custom-data)を参照してください。
 
 ```php
 $checkout = $user->checkout('pri_tshirt')
@@ -1465,11 +1465,11 @@ $checkout = $user->checkout('pri_tshirt')
 ```
 
 <a name="refunding-transactions"></a>
-### Refunding Transactions
+### トランザクションの返金
 
-Refunding transactions will return the refunded amount to your customer's payment method that was used at the time of purchase. If you need to refund a Paddle purchase, you may use the `refund` method on a `Cashier\Paddle\Transaction` model. This method accepts a reason as the first argument, one or more price ID's to refund with optional amounts as an associative array. You may retrieve the transactions for a given billable model using the `transactions` method.
+トランザクションを返金すると、返金額を購入時に使用した顧客の支払い方法へ戻します。Paddleの購入を返金する必要がある場合は、`Cashier\Paddle\Transaction`モデルの`refund`メソッドを使用します。このメソッドは、第1引数に理由、返金する1つ以上の価格IDを、任意の金額とともに連想配列で受け取ります。`transactions`メソッドを使って、指定したBillableモデルのトランザクションを取得できます。
 
-For example, imagine we want to refund a specific transaction for prices `pri_123` and `pri_456`. We want to fully refund `pri_123`, but only refund two dollars for `pri_456`:
+たとえば、価格`pri_123`と`pri_456`の特定のトランザクションを返金したいとします。`pri_123`は全額返金し、`pri_456`は2ドルだけ返金したい場合は、次のようにします。
 
 ```php
 use App\Models\User;
@@ -1479,43 +1479,43 @@ $user = User::find(1);
 $transaction = $user->transactions()->first();
 
 $response = $transaction->refund('Accidental charge', [
-    'pri_123', // Fully refund this price...
-    'pri_456' => 200, // Only partially refund this price...
+    'pri_123', // この価格を全額返金…
+    'pri_456' => 200, // この価格を一部のみ返金…
 ]);
 ```
 
-The example above refunds specific line items in a transaction. If you want to refund the entire transaction, simply provide a reason:
+上の例は、トランザクションの特定の明細を返金します。トランザクション全体を返金したい場合は、理由だけを指定します。
 
 ```php
 $response = $transaction->refund('Accidental charge');
 ```
 
-For more information on refunds, please consult [Paddle's refund documentation](https://developer.paddle.com/build/transactions/create-transaction-adjustments).
+返金の詳細については、[Paddleの返金ドキュメント](https://developer.paddle.com/build/transactions/create-transaction-adjustments)を参照してください。
 
 > [!WARNING]
-> Refunds must always be approved by Paddle before fully processing.
+> 返金は処理を完了する前に、必ずPaddleの承認を受ける必要があります。
 
 <a name="crediting-transactions"></a>
-### Crediting Transactions
+### トランザクションのクレジット
 
-Just like refunding, you can also credit transactions. Crediting transactions will add the funds to the customer's balance so it may be used for future purchases. Crediting transactions can only be done for manually-collected transactions and not for automatically-collected transactions (like subscriptions) since Paddle handles subscription credits automatically:
+返金と同様に、トランザクションへクレジットを付与することもできます。トランザクションにクレジットを付与すると、顧客の残高へ資金が追加され、今後の購入に使用できます。クレジットの付与は手作業で回収したトランザクションにのみ行え、サブスクリプションのような自動回収のトランザクションには行えません。Paddleがサブスクリプションのクレジットを自動で処理するためです。
 
 ```php
 $transaction = $user->transactions()->first();
 
-// Credit a specific line item fully...
+// 特定の明細を全額クレジット…
 $response = $transaction->credit('Compensation', 'pri_123');
 ```
 
-For more info, [see Paddle's documentation on crediting](https://developer.paddle.com/build/transactions/create-transaction-adjustments).
+詳しくは、[クレジットに関するPaddleのドキュメント](https://developer.paddle.com/build/transactions/create-transaction-adjustments)を参照してください。
 
 > [!WARNING]
-> Credits can only be applied for manually-collected transactions. Automatically-collected transactions are credited by Paddle themselves.
+> クレジットは、手作業で回収したトランザクションにのみ適用できます。自動で回収されたトランザクションは、Paddleが自らクレジットを付与します。
 
 <a name="transactions"></a>
-## Transactions
+## トランザクション
 
-You may easily retrieve an array of a billable model's transactions via the `transactions` property:
+`transactions`プロパティを使うと、Billableモデルのトランザクションの配列を簡単に取得できます。
 
 ```php
 use App\Models\User;
@@ -1525,9 +1525,9 @@ $user = User::find(1);
 $transactions = $user->transactions;
 ```
 
-Transactions represent payments for your products and purchases and are accompanied by invoices. Only completed transactions are stored in your application's database.
+トランザクションは商品や購入に対する支払いを表し、請求書を伴います。アプリケーションのデータベースには、完了したトランザクションのみを保存します。
 
-When listing the transactions for a customer, you may use the transaction instance's methods to display the relevant payment information. For example, you may wish to list every transaction in a table, allowing the user to easily download any of the invoices:
+顧客のトランザクションを一覧表示するときは、トランザクションインスタンスのメソッドを使って関連する支払い情報を表示できます。たとえば、すべてのトランザクションをテーブルで一覧表示し、ユーザーが任意の請求書を簡単にダウンロードできるようにすると良いでしょう。
 
 ```html
 <table>
@@ -1542,7 +1542,7 @@ When listing the transactions for a customer, you may use the transaction instan
 </table>
 ```
 
-The `download-invoice` route may look like the following:
+`download-invoice`ルートは次のようになります。
 
 ```php
 use Illuminate\Http\Request;
@@ -1554,9 +1554,9 @@ Route::get('/download-invoice/{transaction}', function (Request $request, Transa
 ```
 
 <a name="past-and-upcoming-payments"></a>
-### Past and Upcoming Payments
+### 過去と今後の支払い
 
-You may use the `lastPayment` and `nextPayment` methods to retrieve and display a customer's past or upcoming payments for recurring subscriptions:
+定期的なサブスクリプションの顧客の過去または今後の支払いを取得・表示するには、`lastPayment`メソッドと`nextPayment`メソッドを使用します。
 
 ```php
 use App\Models\User;
@@ -1569,15 +1569,15 @@ $lastPayment = $subscription->lastPayment();
 $nextPayment = $subscription->nextPayment();
 ```
 
-Both of these methods will return an instance of `Laravel\Paddle\Payment`; however, `lastPayment` will return `null` when transactions have not been synced by webhooks yet, while `nextPayment` will return `null` when the billing cycle has ended (such as when a subscription has been canceled):
+これらのメソッドはどちらも`Laravel\Paddle\Payment`のインスタンスを返しますが、`lastPayment`はまだWebフックがまだトランザクションを同期していない場合に`null`を返し、`nextPayment`は請求サイクルが終了した場合（サブスクリプションがキャンセルされた場合など）に`null`を返します。
 
 ```blade
 Next payment: {{ $nextPayment->amount() }} due on {{ $nextPayment->date()->format('d/m/Y') }}
 ```
 
 <a name="testing"></a>
-## Testing
+## テスト
 
-While testing, you should manually test your billing flow to make sure your integration works as expected.
+テスト中は、統合が期待どおり動作することを確認するため、課金フローを手作業でテストしてください。
 
-For automated tests, including those executed within a CI environment, you may use [Laravel's HTTP Client](/docs/{{version}}/http-client#testing) to fake HTTP calls made to Paddle. Although this does not test the actual responses from Paddle, it does provide a way to test your application without actually calling Paddle's API.
+CI環境内で実行するテストを含む自動テストでは、[LaravelのHTTPクライアント](/docs/{{version}}/http-client#testing)を使ってPaddleへのHTTP呼び出しを偽装できます。Paddleからの実際のレスポンスをテストするものではありませんが、PaddleのAPIを実際に呼び出さずにアプリケーションをテストする方法を提供します。
