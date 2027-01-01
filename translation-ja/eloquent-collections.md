@@ -350,7 +350,7 @@ use Illuminate\Database\Eloquent\Model;
 #[CollectedBy(UserCollection::class)]
 class User extends Model
 {
-    // ...
+    // …
 }
 ```
 

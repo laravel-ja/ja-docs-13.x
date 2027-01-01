@@ -54,7 +54,7 @@ Route::get('/token', function (Request $request) {
 
     $token = csrf_token();
 
-    // ...
+    // …
 });
 ```
 
@@ -64,7 +64,7 @@ Route::get('/token', function (Request $request) {
 <form method="POST" action="/profile">
     @csrf
 
-    <!-- Equivalent to... -->
+    <!-- ～と同等-->
     <input type="hidden" name="_token" value="{{ csrf_token() }}" />
 </form>
 ```

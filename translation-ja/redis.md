@@ -143,7 +143,7 @@ RedisクライアントはRedisサーバへ接続するとき、デフォルト�
         ],
     ],
 
-    // ...
+    // …
 ],
 ```
 
@@ -159,10 +159,10 @@ Predisを使用する場合、Laravelはクライアントサイドシャーデ�
     'client' => env('REDIS_CLIENT', 'phpredis'),
 
     'clusters' => [
-        // ...
+        // …
     ],
 
-    // ...
+    // …
 ],
 ```
 
@@ -176,7 +176,7 @@ Predisを使用する場合、Laravelはクライアントサイドシャーデ�
 
     'client' => env('REDIS_CLIENT', 'predis'),
 
-    // ...
+    // …
 ],
 ```
 
@@ -204,7 +204,7 @@ Predisを使用する場合、Laravelはクライアントサイドシャーデ�
 
     'client' => env('REDIS_CLIENT', 'phpredis'),
 
-    // ...
+    // …
 ],
 ```
 
@@ -250,7 +250,7 @@ Predisを使用する場合、Laravelはクライアントサイドシャーデ�
 
 ```php
 'default' => [
-    // ...
+    // …
     'command_retries' => env('REDIS_COMMAND_RETRIES', 0),
 ],
 ```
@@ -262,12 +262,12 @@ use Predis\Retry\Strategy\ExponentialBackoff;
 
 'default' => [
     'url' => env('REDIS_URL'),
-    // ...
+    // …
     'retry' => [
         ExponentialBackoff::class => [
             env('REDIS_BACKOFF_BASE', 100),
             env('REDIS_BACKOFF_CAP', 1000),
-            true, // Enable jitter...
+            true, // ジッタを有効にする
         ],
     ],
     'max_retries' => env('REDIS_MAX_RETRIES', 3),
@@ -281,7 +281,7 @@ use Predis\Retry\Strategy\NoBackoff;
 
 'clusters' => [
     'default' => [
-        // ...
+        // …
     ],
 ],
 
@@ -323,7 +323,7 @@ PhpRedis拡張モジュールは、様々なシリアライズや圧縮アルゴ
         'compression' => Redis::COMPRESSION_LZ4,
     ],
 
-    // ...
+    // …
 ],
 ```
 
@@ -495,7 +495,7 @@ class RedisSubscribe extends Command
 use Illuminate\Support\Facades\Redis;
 
 Route::get('/publish', function () {
-    // ...
+    // …
 
     Redis::publish('test-channel', json_encode([
         'name' => 'Adam Wathan'

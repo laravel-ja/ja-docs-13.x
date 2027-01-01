@@ -180,7 +180,7 @@ Laravelのグローバルミドルウェアスタックを手作業で管理し�
 use App\Http\Middleware\EnsureTokenIsValid;
 
 Route::get('/profile', function () {
-    // ...
+    // …
 })->middleware(EnsureTokenIsValid::class);
 ```
 
@@ -188,7 +188,7 @@ Route::get('/profile', function () {
 
 ```php
 Route::get('/', function () {
-    // ...
+    // …
 })->middleware([First::class, Second::class]);
 ```
 
@@ -202,11 +202,11 @@ use App\Http\Middleware\EnsureTokenIsValid;
 
 Route::middleware([EnsureTokenIsValid::class])->group(function () {
     Route::get('/', function () {
-        // ...
+        // …
     });
 
     Route::get('/profile', function () {
-        // ...
+        // …
     })->withoutMiddleware([EnsureTokenIsValid::class]);
 });
 ```
@@ -218,7 +218,7 @@ use App\Http\Middleware\EnsureTokenIsValid;
 
 Route::withoutMiddleware([EnsureTokenIsValid::class])->group(function () {
     Route::get('/profile', function () {
-        // ...
+        // …
     });
 });
 ```
@@ -251,11 +251,11 @@ use App\Http\Middleware\Second;
 
 ```php
 Route::get('/', function () {
-    // ...
+    // …
 })->middleware('group-name');
 
 Route::middleware(['group-name'])->group(function () {
-    // ...
+    // …
 });
 ```
 
@@ -377,7 +377,7 @@ use App\Http\Middleware\EnsureUserIsSubscribed;
 
 ```php
 Route::get('/profile', function () {
-    // ...
+    // …
 })->middleware('subscribed');
 ```
 
@@ -484,7 +484,7 @@ class EnsureUserHasRole
 use App\Http\Middleware\EnsureUserHasRole;
 
 Route::put('/post/{id}', function (string $id) {
-    // ...
+    // …
 })->middleware(EnsureUserHasRole::class.':editor');
 ```
 
@@ -492,7 +492,7 @@ Route::put('/post/{id}', function (string $id) {
 
 ```php
 Route::put('/post/{id}', function (string $id) {
-    // ...
+    // …
 })->middleware(EnsureUserHasRole::class.':editor,publisher');
 ```
 
@@ -527,7 +527,7 @@ class TerminatingMiddleware
      */
     public function terminate(Request $request, Response $response): void
     {
-        // ...
+        // …
     }
 }
 ```

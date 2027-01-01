@@ -68,7 +68,7 @@ Route::get('/greeting/{locale}', function (string $locale) {
 
     App::setLocale($locale);
 
-    // ...
+    // …
 });
 ```
 
@@ -83,7 +83,7 @@ use Illuminate\Support\Facades\App;
 $locale = App::currentLocale();
 
 if (App::isLocale('en')) {
-    // ...
+    // …
 }
 ```
 
@@ -112,7 +112,7 @@ public function boot(): void
 {
     Pluralizer::useLanguage('spanish');
 
-    // ...
+    // …
 }
 ```
 

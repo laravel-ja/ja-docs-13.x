@@ -183,7 +183,7 @@ use Laravel\Paddle\Subscription as CashierSubscription;
 
 class Subscription extends CashierSubscription
 {
-    // ...
+    // …
 }
 ```
 
@@ -402,7 +402,7 @@ class Subscribed
 use App\Http\Middleware\Subscribed;
 
 Route::get('/dashboard', function () {
-    // ...
+    // …
 })->middleware([Subscribed::class]);
 ```
 
@@ -782,7 +782,7 @@ $checkout = $request->user()->subscribe($premium = 'pri_123', 'default')
 
 ```php
 if ($user->subscribed()) {
-    // ...
+    // …
 }
 ```
 
@@ -790,7 +790,7 @@ if ($user->subscribed()) {
 
 ```php
 if ($user->subscribed('default')) {
-    // ...
+    // …
 }
 ```
 
@@ -828,7 +828,7 @@ class EnsureUserIsSubscribed
 
 ```php
 if ($user->subscription()->onTrial()) {
-    // ...
+    // …
 }
 ```
 
@@ -836,7 +836,7 @@ if ($user->subscription()->onTrial()) {
 
 ```php
 if ($user->subscribedToPrice($monthly = 'pri_123', 'default')) {
-    // ...
+    // …
 }
 ```
 
@@ -844,7 +844,7 @@ if ($user->subscribedToPrice($monthly = 'pri_123', 'default')) {
 
 ```php
 if ($user->subscription()->recurring()) {
-    // ...
+    // …
 }
 ```
 
@@ -855,7 +855,7 @@ if ($user->subscription()->recurring()) {
 
 ```php
 if ($user->subscription()->canceled()) {
-    // ...
+    // …
 }
 ```
 
@@ -863,7 +863,7 @@ if ($user->subscription()->canceled()) {
 
 ```php
 if ($user->subscription()->onGracePeriod()) {
-    // ...
+    // …
 }
 ```
 
@@ -874,7 +874,7 @@ if ($user->subscription()->onGracePeriod()) {
 
 ```php
 if ($user->subscription()->pastDue()) {
-    // ...
+    // …
 }
 ```
 
@@ -1163,7 +1163,7 @@ $user->subscription()->pauseNowUntil(now()->plus(months: 1));
 
 ```php
 if ($user->subscription()->onPausedGracePeriod()) {
-    // ...
+    // …
 }
 ```
 
@@ -1191,7 +1191,7 @@ $user->subscription()->cancel();
 
 ```php
 if ($user->subscription()->onGracePeriod()) {
-    // ...
+    // …
 }
 ```
 
@@ -1239,7 +1239,7 @@ Route::get('/user/subscribe', function (Request $request) {
 
 ```php
 if ($user->onTrial()) {
-    // ...
+    // …
 }
 ```
 
@@ -1247,7 +1247,7 @@ if ($user->onTrial()) {
 
 ```php
 if ($user->hasExpiredTrial()) {
-    // ...
+    // …
 }
 ```
 
@@ -1255,11 +1255,11 @@ if ($user->hasExpiredTrial()) {
 
 ```php
 if ($user->onTrial('default')) {
-    // ...
+    // …
 }
 
 if ($user->hasExpiredTrial('default')) {
-    // ...
+    // …
 }
 ```
 
@@ -1272,7 +1272,7 @@ if ($user->hasExpiredTrial('default')) {
 use App\Models\User;
 
 $user = User::create([
-    // ...
+    // …
 ]);
 
 $user->createAsCustomer([

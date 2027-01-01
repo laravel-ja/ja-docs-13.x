@@ -344,7 +344,7 @@ SCOUT_DRIVER=database
 Schema::ensureVectorExtensionExists();
 
 Schema::table('articles', function (Blueprint $table) {
-    // ...
+    // …
 
     $table->vector('embedding', dimensions: 1536)->nullable();
     $table->vectorIndex('embedding');
@@ -715,7 +715,7 @@ Meilisearchでセマンティック検索またはハイブリッド検索を使
 
 ```php
 'meilisearch' => [
-    // ...
+    // …
     'index-settings' => [
         Article::class => [
             'embedders' => [
@@ -819,7 +819,7 @@ Searchableモデルがソフトデリート可能な場合は、アプリケー�
 User::class => [
     'collection-schema' => [
         'fields' => [
-            // ...
+            // …
             [
                 'name' => '__soft_deleted',
                 'type' => 'int32',
@@ -886,7 +886,7 @@ Turbopufferは、各モデルのスキーマとSearchable属性を必要とし�
 use App\Models\Article;
 
 'turbopuffer' => [
-    // ...
+    // …
     'model-settings' => [
         Article::class => [
             'searchable-attributes' => [
@@ -909,7 +909,7 @@ use App\Models\Article;
 
 ```php
 'turbopuffer' => [
-    // ...
+    // …
     'model-settings' => [
         Article::class => [
             'searchable-attributes' => [
@@ -941,7 +941,7 @@ use App\Models\Article;
 ],
 
 'schema' => [
-    // ...
+    // …
     'embedding_text' => [
         'type' => 'string',
         'embed' => [
@@ -1012,7 +1012,7 @@ use App\Models\Order;
 
 $order = new Order;
 
-// ...
+// …
 
 $order->save();
 ```

@@ -64,7 +64,7 @@ Folio::path(resource_path('views/pages/admin'))
             'auth',
             'verified',
 
-            // ...
+            // …
         ],
     ]);
 ```
@@ -309,7 +309,7 @@ Folio::path(resource_path('views/pages'))->middleware([
         'auth',
         'verified',
 
-        // ...
+        // …
     ],
 ]);
 ```
@@ -327,7 +327,7 @@ Folio::path(resource_path('views/pages'))->middleware([
         'verified',
 
         function (Request $request, Closure $next) {
-            // ...
+            // …
 
             return $next($request);
         },

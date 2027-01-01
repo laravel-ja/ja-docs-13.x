@@ -929,7 +929,7 @@ $employees->duplicates('position');
 $collection = collect([1, 2, 3, 4]);
 
 $collection->each(function (int $item, int $key) {
-    // ...
+    // …
 });
 ```
 
@@ -952,7 +952,7 @@ $collection->each(function (int $item, int $key) {
 $collection = collect([['John Doe', 35], ['Jane Doe', 33]]);
 
 $collection->eachSpread(function (string $name, int $age) {
-    // ...
+    // …
 });
 ```
 
@@ -4381,7 +4381,7 @@ $lazyCollection->each(function (int $number) {
 
 // 1
 // 2
-// ...
+// …
 // 58
 // 59
 ```

@@ -206,7 +206,7 @@ composer require league/flysystem-read-only "^3.0"
 ```php
 's3-videos' => [
     'driver' => 's3',
-    // ...
+    // …
     'read-only' => true,
 ],
 ```
@@ -286,7 +286,7 @@ $orders = Storage::json('orders.json');
 
 ```php
 if (Storage::disk('s3')->exists('file.jpg')) {
-    // ...
+    // …
 }
 ```
 
@@ -294,7 +294,7 @@ if (Storage::disk('s3')->exists('file.jpg')) {
 
 ```php
 if (Storage::disk('s3')->missing('file.jpg')) {
-    // ...
+    // …
 }
 ```
 
@@ -499,7 +499,7 @@ if (! Storage::put('file.jpg', $contents)) {
 ```php
 'public' => [
     'driver' => 'local',
-    // ...
+    // …
     'throw' => true,
 ],
 ```
@@ -509,7 +509,7 @@ if (! Storage::put('file.jpg', $contents)) {
 ```php
 'public' => [
     'driver' => 'local',
-    // ...
+    // …
     'report' => true,
 ],
 ```
@@ -680,8 +680,8 @@ $extension = $file->getClientOriginalExtension();
 ```php
 $file = $request->file('avatar');
 
-$name = $file->hashName(); // Generate a unique, random name...
-$extension = $file->extension(); // Determine the file's extension based on the file's MIME type...
+$name = $file->hashName(); // 一意でランダムな名前を生成する
+$extension = $file->extension(); // ファイルの MIME タイプに基づいてファイルの拡張子を判定する
 ```
 
 <a name="file-visibility"></a>
@@ -940,7 +940,7 @@ class AppServiceProvider extends ServiceProvider
      */
     public function register(): void
     {
-        // ...
+        // …
     }
 
     /**

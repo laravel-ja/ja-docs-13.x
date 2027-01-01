@@ -105,7 +105,7 @@ use Illuminate\Http\Request;
 Route::post('/users', function (Request $request) {
     $previousUri = $request->session()->previousUri();
 
-    // ...
+    // …
 });
 ```
 
@@ -122,7 +122,7 @@ $previousRoute = $request->session()->previousRoute();
 
 ```php
 Route::get('/post/{post}', function (Post $post) {
-    // ...
+    // …
 })->name('post.show');
 ```
 
@@ -138,7 +138,7 @@ echo route('post.show', ['post' => 1]);
 
 ```php
 Route::get('/post/{post}/comment/{comment}', function (Post $post, Comment $comment) {
-    // ...
+    // …
 })->name('comment.show');
 
 echo route('comment.show', ['post' => 1, 'comment' => 3]);
@@ -205,7 +205,7 @@ Route::get('/unsubscribe/{user}', function (Request $request) {
         abort(401);
     }
 
-    // ...
+    // …
 })->name('unsubscribe');
 ```
 
@@ -221,7 +221,7 @@ if (! $request->hasValidSignatureWhileIgnoring(['page', 'order'])) {
 
 ```php
 Route::post('/unsubscribe/{user}', function (Request $request) {
-    // ...
+    // …
 })->name('unsubscribe')->middleware('signed');
 ```
 
@@ -229,7 +229,7 @@ Route::post('/unsubscribe/{user}', function (Request $request) {
 
 ```php
 Route::post('/unsubscribe/{user}', function (Request $request) {
-    // ...
+    // …
 })->name('unsubscribe')->middleware('signed:relative');
 ```
 
@@ -319,7 +319,7 @@ Fluent URIオブジェクトの操作の詳細は、[URIドキュメント](/doc
 
 ```php
 Route::get('/{locale}/posts', function () {
-    // ...
+    // …
 })->name('post.index');
 ```
 

@@ -115,7 +115,7 @@ PHPやLaravelなどのライブラリは、機能の一部が非推奨となり�
 ],
 
 'channels' => [
-    // ...
+    // …
 ]
 ```
 
@@ -301,7 +301,7 @@ class AssignRequestId
             'request-id' => $requestId
         ]);
 
-        // ...
+        // …
     }
 }
 ```
@@ -503,7 +503,7 @@ class CreateCustomLogger
      */
     public function __invoke(array $config): Logger
     {
-        return new Logger(/* ... */);
+        return new Logger(/* … */);
     }
 }
 ```

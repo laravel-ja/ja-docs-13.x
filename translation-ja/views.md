@@ -108,7 +108,7 @@ return View::first(['custom.admin', 'admin'], $data);
 use Illuminate\Support\Facades\View;
 
 if (View::exists('admin.profile')) {
-    // ...
+    // …
 }
 ```
 
@@ -151,7 +151,7 @@ class AppServiceProvider extends ServiceProvider
      */
     public function register(): void
     {
-        // ...
+        // …
     }
 
     /**
@@ -190,7 +190,7 @@ class AppServiceProvider extends ServiceProvider
      */
     public function register(): void
     {
-        // ...
+        // …
     }
 
     /**
@@ -203,11 +203,11 @@ class AppServiceProvider extends ServiceProvider
 
         // クロージャベースのコンポーザを使用
         Facades\View::composer('welcome', function (View $view) {
-            // ...
+            // …
         });
 
         Facades\View::composer('dashboard', function (View $view) {
-            // ...
+            // …
         });
     }
 }
@@ -266,7 +266,7 @@ use Illuminate\Support\Facades;
 use Illuminate\View\View;
 
 Facades\View::composer('*', function (View $view) {
-    // ...
+    // …
 });
 ```
 

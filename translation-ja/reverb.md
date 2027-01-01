@@ -60,7 +60,7 @@ REVERB_APP_SECRET=my-app-secret
     [
         'app_id' => 'my-app-id',
         'allowed_origins' => ['laravel.com'],
-        // ...
+        // …
     ]
 ]
 ```
@@ -76,11 +76,11 @@ REVERB_APP_SECRET=my-app-secret
 'apps' => [
     [
         'app_id' => 'my-app-one',
-        // ...
+        // …
     ],
     [
         'app_id' => 'my-app-two',
-        // ...
+        // …
     ],
 ],
 ```
@@ -177,7 +177,7 @@ use Laravel\Reverb\Pulse\Recorders\ReverbMessages;
         'sample_rate' => 1,
     ],
 
-    // ...
+    // …
 ],
 ```
 

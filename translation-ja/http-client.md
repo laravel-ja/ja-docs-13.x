@@ -227,10 +227,10 @@ $response = Http::withHeaders([
 
 ```php
 // BASIC認証
-$response = Http::withBasicAuth('taylor@laravel.com', 'secret')->post(/* ... */);
+$response = Http::withBasicAuth('taylor@laravel.com', 'secret')->post(/* … */);
 
 // ダイジェスト認証
-$response = Http::withDigestAuth('taylor@laravel.com', 'secret')->post(/* ... */);
+$response = Http::withDigestAuth('taylor@laravel.com', 'secret')->post(/* … */);
 ```
 
 <a name="bearer-tokens"></a>
@@ -239,7 +239,7 @@ $response = Http::withDigestAuth('taylor@laravel.com', 'secret')->post(/* ... */
 リクエストの`Authorization`ヘッダにベアラートークンをすばやく追加したい場合は、`withToken`メソッドを使用できます。
 
 ```php
-$response = Http::withToken('token')->post(/* ... */);
+$response = Http::withToken('token')->post(/* … */);
 ```
 
 <a name="timeout"></a>
@@ -248,7 +248,7 @@ $response = Http::withToken('token')->post(/* ... */);
 `timeout`メソッドを使用して、レスポンスを待機する最大秒数を指定できます。デフォルトでは、３０秒をすぎるとHTTPクライアントはタイム・アウトします。
 
 ```php
-$response = Http::timeout(3)->get(/* ... */);
+$response = Http::timeout(3)->get(/* … */);
 ```
 
 指定したタイムアウトを超えると、`Illuminate\Http\Client\ConnectionException`インスタンスを投げます。
@@ -256,7 +256,7 @@ $response = Http::timeout(3)->get(/* ... */);
 サーバへの接続を試みる最長待ち秒数を`connectTimeout`メソッドで指定できます。デフォルトは１０秒です。
 
 ```php
-$response = Http::connectTimeout(3)->get(/* ... */);
+$response = Http::connectTimeout(3)->get(/* … */);
 ```
 
 <a name="retries"></a>
@@ -265,7 +265,7 @@ $response = Http::connectTimeout(3)->get(/* ... */);
 クライアントまたはサーバのエラーが発生した場合に、HTTPクライアントがリクエストを自動的に再試行するようにしたい場合は、`retry`メソッドを使用します。`retry`メソッドは、リクエストを試行する最大回数とLaravelが試行の間に待機するミリ秒数を引数に取ります。
 
 ```php
-$response = Http::retry(3, 100)->post(/* ... */);
+$response = Http::retry(3, 100)->post(/* … */);
 ```
 
 試行間にスリープするミリ秒数を手作業で計算したい場合は、`retry`メソッドの第２引数へクロージャを渡してください。
@@ -275,13 +275,13 @@ use Exception;
 
 $response = Http::retry(3, function (int $attempt, Exception $exception) {
     return $attempt * 100;
-})->post(/* ... */);
+})->post(/* … */);
 ```
 
 使いやすいように、`retry`メソッドの第１引数へ配列を指定することもできます。この配列は、次の試行までの間に何ミリ秒スリープするか決めるために使われます。
 
 ```php
-$response = Http::retry([100, 200])->post(/* ... */);
+$response = Http::retry([100, 200])->post(/* … */);
 ```
 
 必要に応じて、`retry`メソッドに第３引数を渡すことができます。第３引数は、実際に再試行するかどうかを判定するコールバックである必要があります。たとえば、最初のリクエストで`ConnectionException`が発生した場合にのみ、リクエストを再試行したい場合があります。
@@ -293,7 +293,7 @@ use Throwable;
 
 $response = Http::retry(3, 100, function (Throwable $exception, PendingRequest $request) {
     return $exception instanceof ConnectionException;
-})->post(/* ... */);
+})->post(/* … */);
 ```
 
 リクエストの試行に失敗した場合、新しく試みる前にリクエストへ変更を加えたい場合があります。これを実現するには、`retry`メソッドに渡すコールバックのrequest引数を変更します。例えば、最初の試行が認証エラーを返した場合、新しい認証トークンを使ってリクエストを再試行したいと思います。
@@ -311,13 +311,13 @@ $response = Http::withToken($this->getToken())->retry(2, 0, function (Throwable 
     $request->withToken($this->getNewToken());
 
     return true;
-})->post(/* ... */);
+})->post(/* … */);
 ```
 
 すべてのリクエストが失敗した場合、 `Illuminate\Http\Client\RequestException`インスタンスを投げます。この動作を無効にする場合は、`throw`引数へ`false`を指定してください。無効にすると、すべての再試行のあと、クライアントが最後に受信したレスポンスを返します。
 
 ```php
-$response = Http::retry(3, 100, throw: false)->post(/* ... */);
+$response = Http::retry(3, 100, throw: false)->post(/* … */);
 ```
 
 > [!WARNING]
@@ -353,7 +353,7 @@ $response->onError(callable $callback);
 ```php
 use Illuminate\Http\Client\Response;
 
-$response = Http::post(/* ... */);
+$response = Http::post(/* … */);
 
 // クライアントまたはサーバのエラーが発生した場合は、例外を投げる
 $response->throw();
@@ -390,7 +390,7 @@ return $response['user']['id'];
 `throw`メソッドは、エラーが発生しなかった場合にレスポンスインスタンスを返すので、他の操作を`throw`メソッドにチェーンできます。
 
 ```php
-return Http::post(/* ... */)->throw()->json();
+return Http::post(/* … */)->throw()->json();
 ```
 
 例外がなげられる前に追加のロジックを実行したい場合は、`throw`メソッドにクロージャを渡せます。クロージャを呼び出した後に、例外を自動的に投げるため、クロージャ内から例外を再発行する必要はありません。
@@ -399,8 +399,8 @@ return Http::post(/* ... */)->throw()->json();
 use Illuminate\Http\Client\Response;
 use Illuminate\Http\Client\RequestException;
 
-return Http::post(/* ... */)->throw(function (Response $response, RequestException $e) {
-    // ...
+return Http::post(/* … */)->throw(function (Response $response, RequestException $e) {
+    // …
 })->json();
 ```
 
@@ -421,7 +421,7 @@ use Illuminate\Http\Client\RequestException;
 あるいは、`truncateExceptionsAt`メソッドを使い、リクエストごとに例外の切り捨て動作をカスタマイズすることもできます。
 
 ```php
-return Http::truncateExceptionsAt(240)->post(/* ... */);
+return Http::truncateExceptionsAt(240)->post(/* … */);
 ```
 
 <a name="guzzle-middleware"></a>
@@ -450,7 +450,7 @@ $response = Http::withResponseMiddleware(
     function (ResponseInterface $response) {
         $header = $response->getHeader('X-Example');
 
-        // ...
+        // …
 
         return $response;
     }
@@ -548,7 +548,7 @@ return $responses['first']->ok();
 
 ```php
 $responses = Http::pool(fn (Pool $pool) => [
-    // ...
+    // …
 ], concurrency: 5);
 ```
 
@@ -629,7 +629,7 @@ $responses = Http::batch(fn (Batch $batch) => [
 
 ```php
 $responses = Http::batch(fn (Batch $batch) => [
-    // ...
+    // …
 ])->concurrency(5)->send();
 ```
 
@@ -717,7 +717,7 @@ use Illuminate\Support\Facades\Http;
 
 Http::fake();
 
-$response = Http::post(/* ... */);
+$response = Http::post(/* … */);
 ```
 
 <a name="faking-specific-urls"></a>

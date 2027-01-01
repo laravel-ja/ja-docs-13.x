@@ -191,7 +191,7 @@ use Laravel\Passport\Client as PassportClient;
 
 class Client extends PassportClient
 {
-    // ...
+    // …
 }
 ```
 
@@ -670,7 +670,7 @@ public function boot(): void
         ])
     );
 
-    // ...
+    // …
 }
 ```
 
@@ -1087,7 +1087,7 @@ Route::get('/user', function () {
 
 ```php
 Route::get('/customer', function () {
-    // ...
+    // …
 })->middleware('auth:api-customers');
 ```
 
@@ -1256,7 +1256,7 @@ use Illuminate\Http\Request;
 
 Route::get('/orders', function (Request $request) {
     if ($request->user()->tokenCan('orders:create')) {
-        // ...
+        // …
     }
 });
 ```

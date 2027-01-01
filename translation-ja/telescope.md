@@ -306,7 +306,7 @@ Telescopeの「ワッチャー」は、リクエストまたはコンソール�
 'watchers' => [
     Watchers\CacheWatcher::class => true,
     Watchers\CommandWatcher::class => true,
-    // ...
+    // …
 ],
 ```
 
@@ -318,7 +318,7 @@ Telescopeの「ワッチャー」は、リクエストまたはコンソール�
         'enabled' => env('TELESCOPE_QUERY_WATCHER', true),
         'slow' => 100,
     ],
-    // ...
+    // …
 ],
 ```
 
@@ -343,7 +343,7 @@ Commandワッチャーは、Artisanコマンドが実行されるたびに、引
         'enabled' => env('TELESCOPE_COMMAND_WATCHER', true),
         'ignore' => ['key:generate'],
     ],
-    // ...
+    // …
 ],
 ```
 
@@ -373,7 +373,7 @@ Gateワッチャーは、アプリケーションによる[ゲートとポリシ
         'enabled' => env('TELESCOPE_GATE_WATCHER', true),
         'ignore_abilities' => ['viewNova'],
     ],
-    // ...
+    // …
 ],
 ```
 
@@ -401,7 +401,7 @@ Telescopeは、デフォルトで`error`レベル以上のログしか記録し�
         'level' => 'debug',
     ],
 
-    // ...
+    // …
 ],
 ```
 
@@ -421,7 +421,7 @@ Modelワッチャーは、Eloquent[モデルイベント](/docs/{{version}}/eloq
         'enabled' => env('TELESCOPE_MODEL_WATCHER', true),
         'events' => ['eloquent.created*', 'eloquent.updated*'],
     ],
-    // ...
+    // …
 ],
 ```
 
@@ -434,7 +434,7 @@ Modelワッチャーは、Eloquent[モデルイベント](/docs/{{version}}/eloq
         'events' => ['eloquent.created*', 'eloquent.updated*'],
         'hydrations' => true,
     ],
-    // ...
+    // …
 ],
 ```
 
@@ -454,7 +454,7 @@ Queryワッチャーは、アプリケーションが実行するすべてのク
         'enabled' => env('TELESCOPE_QUERY_WATCHER', true),
         'slow' => 50,
     ],
-    // ...
+    // …
 ],
 ```
 
@@ -474,7 +474,7 @@ Requestワッチャーは、アプリケーションが処理してリクエス�
         'enabled' => env('TELESCOPE_REQUEST_WATCHER', true),
         'size_limit' => env('TELESCOPE_RESPONSE_SIZE_LIMIT', 64),
     ],
-    // ...
+    // …
 ],
 ```
 
@@ -502,7 +502,7 @@ use Laravel\Telescope\Telescope;
  */
 public function register(): void
 {
-    // ...
+    // …
 
     Telescope::avatar(function (?string $id, ?string $email) {
         return ! is_null($id)

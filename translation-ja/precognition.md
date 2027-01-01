@@ -37,7 +37,7 @@ use App\Http\Requests\StoreUserRequest;
 use Illuminate\Foundation\Http\Middleware\HandlePrecognitiveRequests;
 
 Route::post('/users', function (StoreUserRequest $request) {
-    // ...
+    // …
 })->middleware([HandlePrecognitiveRequests::class]);
 ```
 
@@ -119,7 +119,7 @@ form.setValidationTimeout(3000);
 
 ```html
 <div v-if="form.hasErrors">
-    <!-- ... -->
+    <!-- … -->
 </div>
 ```
 
@@ -162,7 +162,7 @@ Precognitionでこれを行うには、`only`設定キーへ検証したいフ�
     @click="form.validate({
         only: ['name', 'email', 'phone'],
         onSuccess: (response) => nextStep(),
-        onValidationError: (response) => /* ... */,
+        onValidationError: (response) => /* … */,
     })"
 >Next Step</button>
 ```
@@ -201,7 +201,7 @@ use App\Http\Requests\StoreUserRequest;
 use Illuminate\Foundation\Http\Middleware\HandlePrecognitiveRequests;
 
 Route::post('/users', function (StoreUserRequest $request) {
-    // ...
+    // …
 })->middleware([HandlePrecognitiveRequests::class]);
 ```
 
@@ -317,7 +317,7 @@ Precognitionでこれを行うには、`only`設定キーへ検証したいフ�
     onClick={() => form.validate({
         only: ['name', 'email', 'phone'],
         onSuccess: (response) => nextStep(),
-        onValidationError: (response) => /* ... */,
+        onValidationError: (response) => /* … */,
     })}
 >Next Step</button>
 ```
@@ -360,7 +360,7 @@ use App\Http\Requests\CreateUserRequest;
 use Illuminate\Foundation\Http\Middleware\HandlePrecognitiveRequests;
 
 Route::post('/users', function (CreateUserRequest $request) {
-    // ...
+    // …
 })->middleware([HandlePrecognitiveRequests::class]);
 ```
 
@@ -477,7 +477,7 @@ Precognitionでこれを行うには、`only`設定キーへ検証したいフ�
     @click="form.validate({
         only: ['name', 'email', 'phone'],
         onSuccess: (response) => nextStep(),
-        onValidationError: (response) => /* ... */,
+        onValidationError: (response) => /* … */,
     })"
 >Next Step</button>
 ```
@@ -599,7 +599,7 @@ class StoreUserRequest extends FormRequest
                     ? Password::min(8)
                     : Password::min(8)->uncompromised(),
             ],
-            // ...
+            // …
         ];
     }
 }
@@ -627,7 +627,7 @@ public function rules()
             'mimes:jpg,png',
             'dimensions:ratio=3/2',
         ],
-        // ...
+        // …
     ];
 }
 ```

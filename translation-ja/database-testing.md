@@ -26,7 +26,7 @@ pest()->use(RefreshDatabase::class);
 test('basic example', function () {
     $response = $this->get('/');
 
-    // ...
+    // …
 });
 ```
 
@@ -49,7 +49,7 @@ class ExampleTest extends TestCase
     {
         $response = $this->get('/');
 
-        // ...
+        // …
     }
 }
 ```
@@ -71,7 +71,7 @@ use App\Models\User;
 test('models can be instantiated', function () {
     $user = User::factory()->create();
 
-    // ...
+    // …
 });
 ```
 
@@ -82,7 +82,7 @@ public function test_models_can_be_instantiated(): void
 {
     $user = User::factory()->create();
 
-    // ...
+    // …
 }
 ```
 
@@ -107,13 +107,13 @@ test('orders can be created', function () {
     // 指定のシーダを実行
     $this->seed(OrderStatusSeeder::class);
 
-    // ...
+    // …
 
     // 配列で指定のシーダを実行
     $this->seed([
         OrderStatusSeeder::class,
         TransactionStatusSeeder::class,
-        // ...
+        // …
     ]);
 });
 ```
@@ -143,13 +143,13 @@ class ExampleTest extends TestCase
         // 指定のシーダの実行
         $this->seed(OrderStatusSeeder::class);
 
-        // ...
+        // …
 
         // 配列で指定のシーダを実行
         $this->seed([
             OrderStatusSeeder::class,
             TransactionStatusSeeder::class,
-            // ...
+            // …
         ]);
     }
 }
@@ -188,7 +188,7 @@ class OrderTest extends TestCase
 {
     use RefreshDatabase;
 
-    // ...
+    // …
 }
 ```
 

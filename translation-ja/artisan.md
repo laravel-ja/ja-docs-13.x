@@ -211,7 +211,7 @@ Artisan::command('mail:send {user}', function (DripEmailer $drip, string $user) 
 
 ```php
 Artisan::command('mail:send {user}', function (string $user) {
-    // ...
+    // …
 })->purpose('Send a marketing email to a user');
 ```
 
@@ -233,7 +233,7 @@ use Illuminate\Contracts\Console\Isolatable;
 
 class SendEmails extends Command implements Isolatable
 {
-    // ...
+    // …
 }
 ```
 
@@ -446,7 +446,7 @@ class SendEmails extends Command implements PromptsForMissingInput
      */
     protected $signature = 'mail:send {user}';
 
-    // ...
+    // …
 }
 ```
 
@@ -480,7 +480,7 @@ return [
 use App\Models\User;
 use function Laravel\Prompts\search;
 
-// ...
+// …
 
 return [
     'user' => fn () => search(
@@ -503,7 +503,7 @@ use Symfony\Component\Console\Input\InputInterface;
 use Symfony\Component\Console\Output\OutputInterface;
 use function Laravel\Prompts\confirm;
 
-// ...
+// …
 
 /**
  * 不足していた引数をユーザーへ促した後に実行するアクション
@@ -563,7 +563,7 @@ public function handle(): void
 {
     $input = $this->input()->date('from');
 
-    // ...
+    // …
 }
 ```
 
@@ -589,7 +589,7 @@ public function handle(): void
 {
     $name = $this->ask('What is your name?');
 
-    // ...
+    // …
 }
 ```
 
@@ -612,7 +612,7 @@ $password = $this->secret('What is the password?');
 
 ```php
 if ($this->confirm('Do you wish to continue?')) {
-    // ...
+    // …
 }
 ```
 
@@ -620,7 +620,7 @@ if ($this->confirm('Do you wish to continue?')) {
 
 ```php
 if ($this->confirm('Do you wish to continue?', true)) {
-    // ...
+    // …
 }
 ```
 
@@ -682,7 +682,7 @@ $name = $this->choice(
  */
 public function handle(): void
 {
-    // ...
+    // …
 
     $this->info('The command was successful!');
 }
@@ -795,7 +795,7 @@ Route::post('/user/{user}/mail', function (string $user) {
         'user' => $user, '--queue' => 'default'
     ]);
 
-    // ...
+    // …
 });
 ```
 
@@ -846,7 +846,7 @@ Route::post('/user/{user}/mail', function (string $user) {
         'user' => $user, '--queue' => 'default'
     ]);
 
-    // ...
+    // …
 });
 ```
 
@@ -873,7 +873,7 @@ public function handle(): void
         'user' => 1, '--queue' => 'default'
     ]);
 
-    // ...
+    // …
 }
 ```
 
@@ -899,7 +899,7 @@ public function handle(): void
     $this->trap(SIGTERM, fn () => $this->shouldKeepRunning = false);
 
     while ($this->shouldKeepRunning) {
-        // ...
+        // …
     }
 }
 ```

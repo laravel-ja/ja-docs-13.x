@@ -141,7 +141,7 @@ public function boot(): void
         return view('auth.login');
     });
 
-    // ...
+    // …
 }
 ```
 
@@ -178,7 +178,7 @@ public function boot(): void
         }
     });
 
-    // ...
+    // …
 }
 ```
 
@@ -352,7 +352,7 @@ public function boot(): void
         return view('auth.two-factor-challenge');
     });
 
-    // ...
+    // …
 }
 ```
 
@@ -381,7 +381,7 @@ FortifyはWebAuthnを使用したパスキー認証をサポートしていま�
 use Laravel\Fortify\Features;
 
 'features' => [
-    // ...
+    // …
     Features::passkeys([
         'confirmPassword' => true,
     ]),
@@ -550,7 +550,7 @@ public function boot(): void
         return view('auth.register');
     });
 
-    // ...
+    // …
 }
 ```
 
@@ -589,7 +589,7 @@ public function boot(): void
         return view('auth.forgot-password');
     });
 
-    // ...
+    // …
 }
 ```
 
@@ -636,7 +636,7 @@ public function boot(): void
         return view('auth.reset-password', ['request' => $request]);
     });
 
-    // ...
+    // …
 }
 ```
 
@@ -687,7 +687,7 @@ public function boot(): void
         return view('auth.verify-email');
     });
 
-    // ...
+    // …
 }
 ```
 
@@ -717,7 +717,7 @@ Fortifyは、ユーザーがLaravel組み込み済みの`verified`ミドルウ�
 
 ```php
 Route::get('/dashboard', function () {
-    // ...
+    // …
 })->middleware(['verified']);
 ```
 
@@ -742,7 +742,7 @@ public function boot(): void
         return view('auth.confirm-password');
     });
 
-    // ...
+    // …
 }
 ```
 

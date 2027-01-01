@@ -273,7 +273,7 @@ class User extends Model
 $user = App\Models\User::find(1);
 
 if ($user->is_admin) {
-    // ...
+    // …
 }
 ```
 
@@ -652,7 +652,7 @@ use Illuminate\Database\Eloquent\Attributes\Table;
 #[Table(dateFormat: 'U')]
 class Flight extends Model
 {
-    // ...
+    // …
 }
 ```
 
@@ -921,7 +921,7 @@ class AsAddress implements CastsAttributes
 {
     public bool $withoutObjectCaching = true;
 
-    // ...
+    // …
 }
 ```
 
@@ -1110,7 +1110,7 @@ use Illuminate\Contracts\Database\Eloquent\CastsAttributes;
 
 class Address implements Castable
 {
-    // ...
+    // …
 
     /**
      * このキャストターゲットをキャストするときに使用する、キャスタークラスの名前を取得

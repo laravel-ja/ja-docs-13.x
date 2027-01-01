@@ -61,7 +61,7 @@ class CacheOrderInformation
      */
     public function handle(OrderWasPlaced $event): void
     {
-        // ...
+        // …
     }
 }
 ```

@@ -161,7 +161,7 @@ class InvoicePaid extends Notification implements ShouldQueue
 {
     use Queueable;
 
-    // ...
+    // …
 }
 ```
 
@@ -304,7 +304,7 @@ class InvoicePaid extends Notification implements ShouldQueue
 {
     use Queueable;
 
-    // ...
+    // …
 }
 ```
 
@@ -324,7 +324,7 @@ class InvoicePaid extends Notification implements ShouldQueue, ShouldBeEncrypted
 {
     use Queueable;
 
-    // ...
+    // …
 }
 ```
 
@@ -445,7 +445,7 @@ public function shouldSend(object $notifiable, string $channel): bool
  */
 public function afterSending(object $notifiable, string $channel, mixed $response): void
 {
-    // ...
+    // …
 }
 ```
 
@@ -1901,7 +1901,7 @@ class CheckNotificationStatus
      */
     public function handle(NotificationSending $event): void
     {
-        // ...
+        // …
     }
 }
 ```
@@ -1947,7 +1947,7 @@ class LogNotification
      */
     public function handle(NotificationSent $event): void
     {
-        // ...
+        // …
     }
 }
 ```
@@ -2025,7 +2025,7 @@ class InvoicePaid extends Notification
      */
     public function toVoice(object $notifiable): VoiceMessage
     {
-        // ...
+        // …
     }
 }
 ```

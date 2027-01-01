@@ -256,7 +256,7 @@ $result = $process->wait();
 ```php
 $process = Process::timeout(120)->start('bash import.sh');
 
-// ...
+// …
 
 $result = $process->wait();
 ```

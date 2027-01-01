@@ -293,7 +293,7 @@ return redirect()->away('https://www.google.com');
 
 ```php
 Route::post('/user/profile', function () {
-    // ...
+    // …
 
     return redirect('/dashboard')->with('status', 'Profile updated!');
 });
@@ -997,13 +997,13 @@ import { useEventStream } from "@laravel/stream-vue";
 const { message } = useEventStream("/chat", {
   eventName: "update",
   onMessage: (message) => {
-    // ...
+    // …
   },
   onError: (error) => {
-    // ...
+    // …
   },
   onComplete: () => {
-    // ...
+    // …
   },
   endSignal: "</stream>",
   glue: " ",
@@ -1053,7 +1053,7 @@ source.addEventListener('update', (event) => {
 
 ```php
 return response()->eventStream(function () {
-    // ...
+    // …
 }, endStreamWith: new StreamedEvent(event: 'update', data: '</stream>'));
 ```
 

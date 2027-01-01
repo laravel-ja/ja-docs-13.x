@@ -130,7 +130,7 @@ protected $connection = 'pgsql';
  */
 public function up(): void
 {
-    // ...
+    // …
 }
 ```
 
@@ -331,7 +331,7 @@ Schema::connection('sqlite')->create('users', function (Blueprint $table) {
 Schema::create('users', function (Blueprint $table) {
     $table->engine('InnoDB');
 
-    // ...
+    // …
 });
 ```
 
@@ -342,7 +342,7 @@ Schema::create('users', function (Blueprint $table) {
     $table->charset('utf8mb4');
     $table->collation('utf8mb4_unicode_ci');
 
-    // ...
+    // …
 });
 ```
 
@@ -352,7 +352,7 @@ Schema::create('users', function (Blueprint $table) {
 Schema::create('calculations', function (Blueprint $table) {
     $table->temporary();
 
-    // ...
+    // …
 });
 ```
 
@@ -362,7 +362,7 @@ Schema::create('calculations', function (Blueprint $table) {
 Schema::create('calculations', function (Blueprint $table) {
     $table->comment('Business calculations');
 
-    // ...
+    // …
 });
 ```
 

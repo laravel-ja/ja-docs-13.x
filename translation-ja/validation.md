@@ -435,7 +435,7 @@ use Illuminate\Foundation\Http\FormRequest;
 #[StopOnFirstFailure]
 class StorePostRequest extends FormRequest
 {
-    // ...
+    // …
 }
 ```
 
@@ -485,7 +485,7 @@ public function boot(): void
 #[FailOnUnknownFields(false)]
 class PublicWebhookRequest extends FormRequest
 {
-    // ...
+    // …
 }
 ```
 
@@ -507,7 +507,7 @@ use Illuminate\Foundation\Http\FormRequest;
 #[RedirectTo('/dashboard')]
 class StorePostRequest extends FormRequest
 {
-    // ...
+    // …
 }
 ```
 
@@ -524,7 +524,7 @@ use Illuminate\Foundation\Http\FormRequest;
 #[RedirectToRoute('dashboard')]
 class StorePostRequest extends FormRequest
 {
-    // ...
+    // …
 }
 ```
 
@@ -544,7 +544,7 @@ use Illuminate\Foundation\Http\FormRequest;
 #[ErrorBag('login')]
 class LoginRequest extends FormRequest
 {
-    // ...
+    // …
 }
 ```
 
@@ -722,7 +722,7 @@ class PostController extends Controller
 
 ```php
 if ($validator->stopOnFirstFailure()->fails()) {
-    // ...
+    // …
 }
 ```
 
@@ -814,7 +814,7 @@ $validator = Validator::make($input, $rules, $messages, [
 ```php
 use Illuminate\Support\Facades\Validator;
 
-$validator = Validator::make(/* ... */);
+$validator = Validator::make(/* … */);
 
 $validator->after(function ($validator) {
     if ($this->somethingElseIsInvalid()) {
@@ -825,7 +825,7 @@ $validator->after(function ($validator) {
 });
 
 if ($validator->fails()) {
-    // ...
+    // …
 }
 ```
 
@@ -839,7 +839,7 @@ $validator->after([
     new ValidateUserStatus,
     new ValidateShippingTime,
     function ($validator) {
-        // ...
+        // …
     },
 ]);
 ```
@@ -870,7 +870,7 @@ $validated = $request->safe()->all();
 ```php
 // バリデーション済みデータをループ
 foreach ($request->safe() as $key => $value) {
-    // ...
+    // …
 }
 
 // バリデーション済みデータを配列としてアクセス
@@ -914,7 +914,7 @@ echo $errors->first('email');
 
 ```php
 foreach ($errors->get('email') as $message) {
-    // ...
+    // …
 }
 ```
 
@@ -922,7 +922,7 @@ foreach ($errors->get('email') as $message) {
 
 ```php
 foreach ($errors->get('attachments.*') as $message) {
-    // ...
+    // …
 }
 ```
 
@@ -933,7 +933,7 @@ foreach ($errors->get('attachments.*') as $message) {
 
 ```php
 foreach ($errors->all() as $message) {
-    // ...
+    // …
 }
 ```
 
@@ -944,7 +944,7 @@ foreach ($errors->all() as $message) {
 
 ```php
 if ($errors->has('email')) {
-    // ...
+    // …
 }
 ```
 
@@ -1433,7 +1433,7 @@ Validator::make($input, [
 
 ```php
 if ($validator->stopOnFirstFailure()->fails()) {
-    // ...
+    // …
 }
 ```
 
@@ -3082,7 +3082,7 @@ use App\Rules\ZxcvbnRule;
 Password::defaults(function () {
     $rule = Password::min(8)->rules([new ZxcvbnRule]);
 
-    // ...
+    // …
 });
 ```
 
@@ -3228,7 +3228,7 @@ class Uppercase implements DataAwareRule, ValidationRule
      */
     protected $data = [];
 
-    // ...
+    // …
 
     /**
      * バリデーション下のデータをセット
@@ -3264,7 +3264,7 @@ class Uppercase implements ValidationRule, ValidatorAwareRule
      */
     protected $validator;
 
-    // ...
+    // …
 
     /**
      * 現用バリデータのセット

@@ -119,7 +119,7 @@ use Illuminate\Database\Eloquent\Attributes\UseResource;
 #[UseResource(CustomUserResource::class)]
 class User extends Model
 {
-    // ...
+    // …
 }
 ```
 
@@ -165,7 +165,7 @@ use Illuminate\Database\Eloquent\Attributes\UseResourceCollection;
 #[UseResourceCollection(CustomUserCollection::class)]
 class User extends Model
 {
-    // ...
+    // …
 }
 ```
 
@@ -248,7 +248,7 @@ use Illuminate\Http\Resources\Json\JsonResource;
 #[PreserveKeys]
 class UserResource extends JsonResource
 {
-    // ...
+    // …
 }
 ```
 
@@ -281,7 +281,7 @@ use Illuminate\Http\Resources\Json\ResourceCollection;
 #[Collects(Member::class)]
 class UserCollection extends ResourceCollection
 {
-    // ...
+    // …
 }
 ```
 
@@ -461,7 +461,7 @@ class AppServiceProvider extends ServiceProvider
      */
     public function register(): void
     {
-        // ...
+        // …
     }
 
     /**
@@ -929,14 +929,14 @@ class PostResource extends JsonApiResource
      * リソースの属性
      */
     public $attributes = [
-        // ...
+        // …
     ];
 
     /**
      * リソースのリレーションシップ
      */
     public $relationships = [
-        // ...
+        // …
     ];
 }
 ```

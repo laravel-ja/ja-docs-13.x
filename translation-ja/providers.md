@@ -125,7 +125,7 @@ class ComposerServiceProvider extends ServiceProvider
     public function boot(): void
     {
         View::composer('view', function () {
-            // ...
+            // …
         });
     }
 }
@@ -145,7 +145,7 @@ use Illuminate\Contracts\Routing\ResponseFactory;
 public function boot(ResponseFactory $response): void
 {
     $response->macro('serialized', function (mixed $value) {
-        // ...
+        // …
     });
 }
 ```

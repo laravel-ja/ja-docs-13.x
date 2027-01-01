@@ -199,7 +199,7 @@ public function __invoke(Post $post): Response
 {
     Head::title($post->title);
 
-    // ...
+    // …
 }
 ```
 
@@ -734,7 +734,7 @@ Inertiaをインストールすると、Laravel Headはすべてのページオ�
 
 ```js
 createInertiaApp({
-    // ...
+    // …
     serverHead: true,
 });
 ```

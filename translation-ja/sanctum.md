@@ -75,7 +75,7 @@ use Laravel\Sanctum\PersonalAccessToken as SanctumPersonalAccessToken;
 
 class PersonalAccessToken extends SanctumPersonalAccessToken
 {
-    // ...
+    // …
 }
 ```
 
@@ -132,7 +132,7 @@ Route::post('/tokens/create', function (Request $request) {
 
 ```php
 foreach ($user->tokens as $token) {
-    // ...
+    // …
 }
 ```
 
@@ -149,11 +149,11 @@ Sanctumが認証した受信リクエストを処理する場合、`tokenCan`か
 
 ```php
 if ($user->tokenCan('server:update')) {
-    // ...
+    // …
 }
 
 if ($user->tokenCant('server:update')) {
-    // ...
+    // …
 }
 ```
 
@@ -374,7 +374,7 @@ SPAで[プライベート／プレゼンスブロードキャストチャンネ�
 return Application::configure(basePath: dirname(__DIR__))
     ->withRouting(
         web: __DIR__.'/../routes/web.php',
-        // ...
+        // …
     )
     ->withBroadcasting(
         __DIR__.'/../routes/channels.php',

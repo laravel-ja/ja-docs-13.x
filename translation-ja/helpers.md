@@ -2051,7 +2051,7 @@ public function boot(): void
 use Illuminate\Support\Number;
 
 $number = Number::withCurrency('GBP', function () {
-    // ...
+    // …
 });
 ```
 
@@ -2786,7 +2786,7 @@ $value = old('value', 'default');
 ```blade
 {{ old('name', $user->name) }}
 
-// Is equivalent to...
+// ～と同等である
 
 {{ old('name', $user) }}
 ```
@@ -2805,7 +2805,7 @@ function random(): int
 }
 
 random(); // 123
-random(); // 123 (cached result)
+random(); // 123（キャッシュされた結果）
 random(); // 123 (cached result)
 ```
 
@@ -2993,7 +2993,7 @@ return retry(5, function () {
 use function Illuminate\Support\seconds;
 
 return retry(5, function () {
-    // Attempt 5 times while resting 5 seconds between attempts...
+    // 試行間に 5 秒休みながら 5 回試行する
 }, seconds(5));
 ```
 
@@ -3003,7 +3003,7 @@ return retry(5, function () {
 use Exception;
 
 return retry(5, function () {
-    // ...
+    // …
 }, function (int $attempt, Exception $exception) {
     return $attempt * 100;
 });
@@ -3024,7 +3024,7 @@ use App\Exceptions\TemporaryException;
 use Exception;
 
 return retry(5, function () {
-    // ...
+    // …
 }, 100, function (Exception $exception) {
     return $exception instanceof TemporaryException;
 });
@@ -3079,7 +3079,7 @@ $user = tap($user)->update([
 
 ```php
 return $user->tap(function (User $user) {
-    // ...
+    // …
 });
 ```
 
@@ -3372,7 +3372,7 @@ defer()->forget('reportMetrics');
 test('without defer', function () {
     $this->withoutDefer();
 
-    // ...
+    // …
 });
 ```
 
@@ -3385,7 +3385,7 @@ class ExampleTest extends TestCase
     {
         $this->withoutDefer();
 
-        // ...
+        // …
     }
 }
 ```
@@ -3469,12 +3469,12 @@ use Illuminate\Support\Facades\Pipeline;
 $user = Pipeline::send($user)
     ->through([
         function (User $user, Closure $next) {
-            // ...
+            // …
 
             return $next($user);
         },
         function (User $user, Closure $next) {
-            // ...
+            // …
 
             return $next($user);
         },
@@ -3524,7 +3524,7 @@ $waiting = true;
 while ($waiting) {
     Sleep::for(1)->second();
 
-    $waiting = /* ... */;
+    $waiting = /* … */;
 }
 ```
 
@@ -3571,14 +3571,14 @@ Sleep::for(1)->second()->and(10)->milliseconds();
 `Sleep`クラスやPHPネイティブのスリープ関数を使用するコードをテストする場合、テストの実行は一時停止します。皆さんの予想通り、これはテストスイートの速度を著しく低下させます。たとえば、次のようなコードをテストしているとしましょう。
 
 ```php
-$waiting = /* ... */;
+$waiting = /* … */;
 
 $seconds = 1;
 
 while ($waiting) {
     Sleep::for($seconds++)->seconds();
 
-    $waiting = /* ... */;
+    $waiting = /* … */;
 }
 ```
 
@@ -3588,7 +3588,7 @@ while ($waiting) {
 it('waits until ready', function () {
     Sleep::fake();
 
-    // ...
+    // …
 });
 ```
 
@@ -3597,7 +3597,7 @@ public function test_it_waits_until_ready()
 {
     Sleep::fake();
 
-    // ...
+    // …
 }
 ```
 
@@ -3609,7 +3609,7 @@ public function test_it_waits_until_ready()
 it('checks if ready three times', function () {
     Sleep::fake();
 
-    // ...
+    // …
 
     Sleep::assertSequence([
         Sleep::for(1)->second(),
@@ -3624,7 +3624,7 @@ public function test_it_checks_if_ready_three_times()
 {
     Sleep::fake();
 
-    // ...
+    // …
 
     Sleep::assertSequence([
         Sleep::for(1)->second(),
@@ -3645,7 +3645,7 @@ Sleep::assertSleptTimes(3);
 
 // スリープの時間に対して宣言
 Sleep::assertSlept(function (Duration $duration): bool {
-    return /* ... */;
+    return /* … */;
 }, times: 1);
 
 // Sleepクラスが起動されないことを宣言
@@ -3697,7 +3697,7 @@ callメソッドは、クロージャとマイクロ秒単位の制限時間を�
 use Illuminate\Support\Timebox;
 
 (new Timebox)->call(function ($timebox) {
-    // ...
+    // …
 }, microseconds: 10000);
 ```
 

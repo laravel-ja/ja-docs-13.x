@@ -156,7 +156,7 @@ class CommentController
     #[Authorize('create', [Comment::class, 'post'])]
     public function store(Post $post)
     {
-        // ...
+        // …
     }
 }
 ```

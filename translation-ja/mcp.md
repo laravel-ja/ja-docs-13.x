@@ -213,7 +213,7 @@ class WeatherServer extends Server
 #[Cacheable(ttlMs: 300_000, scope: CacheScope::Public)]
 class WeatherGuidelinesResource extends Resource
 {
-    // ...
+    // …
 }
 ```
 
@@ -351,7 +351,7 @@ use Laravel\Mcp\Server\Attributes\Title;
 #[Title('Get Optimistic Weather Forecast')]
 class CurrentWeatherTool extends Tool
 {
-    // ...
+    // …
 }
 ```
 
@@ -512,7 +512,7 @@ class CurrentWeatherTool extends Tool
         protected WeatherRepository $weather,
     ) {}
 
-    // ...
+    // …
 }
 ```
 
@@ -539,7 +539,7 @@ class CurrentWeatherTool extends Tool
 
         $forecast = $weather->getForecastFor($location);
 
-        // ...
+        // …
     }
 }
 ```
@@ -641,7 +641,7 @@ use Laravel\Mcp\Response;
  */
 public function handle(Request $request): Response
 {
-    // ...
+    // …
 
     return Response::text('Weather Summary: Sunny, 72°F');
 }
@@ -691,7 +691,7 @@ use Laravel\Mcp\Response;
  */
 public function handle(Request $request): array
 {
-    // ...
+    // …
 
     return [
         Response::text('Weather Summary: Sunny, 72°F'),
@@ -880,7 +880,7 @@ use Laravel\Mcp\Server\Attributes\Title;
 #[Title('Weather Assistant Prompt')]
 class DescribeWeatherPrompt extends Prompt
 {
-    // ...
+    // …
 }
 ```
 
@@ -1023,7 +1023,7 @@ class DescribeWeatherPrompt extends Prompt
     {
         $isAvailable = $weather->isServiceAvailable();
 
-        // ...
+        // …
     }
 }
 ```
@@ -1144,7 +1144,7 @@ use Laravel\Mcp\Server\Attributes\Title;
 #[Title('Weather API Documentation')]
 class WeatherGuidelinesResource extends Resource
 {
-    // ...
+    // …
 }
 ```
 
@@ -1314,7 +1314,7 @@ class WeatherGuidelinesResource extends Resource
      */
     public function handle(Request $request): Response
     {
-        // ...
+        // …
     }
 }
 ```
@@ -1341,7 +1341,7 @@ class WeatherGuidelinesResource extends Resource
         protected WeatherRepository $weather,
     ) {}
 
-    // ...
+    // …
 }
 ```
 
@@ -1451,7 +1451,7 @@ use Laravel\Mcp\Response;
  */
 public function handle(Request $request): Response
 {
-    // ...
+    // …
 
     return Response::text($weatherData);
 }
@@ -1628,7 +1628,7 @@ use Laravel\Mcp\Server\Ui\Enums\Visibility;
 #[RendersApp(resource: WeatherDashboardApp::class, visibility: [Visibility::App])]
 class GetWeatherData extends Tool
 {
-    // ...
+    // …
 }
 ```
 
@@ -1651,7 +1651,7 @@ use Laravel\Mcp\Server\Ui\Enums\Permission;
 )]
 class WeatherDashboardApp extends AppResource
 {
-    // ...
+    // …
 }
 ```
 
@@ -1816,7 +1816,7 @@ class CurrentWeatherTool extends Tool
         'author' => 'Weather Team',
     ];
 
-    // ...
+    // …
 }
 ```
 
@@ -1833,7 +1833,7 @@ use Laravel\Mcp\Server\Attributes\Icon;
 #[Icon('mcp/server-dark.svg', theme: IconTheme::Dark)]
 class WeatherServer extends Server
 {
-    // ...
+    // …
 }
 ```
 
@@ -1884,7 +1884,7 @@ use Laravel\Mcp\Response;
 public function handle(Request $request): Response
 {
     if ($request->clientSupports('sampling.tools')) {
-        // ...
+        // …
     }
 
     return Response::text('Done.');
@@ -1899,11 +1899,11 @@ public function handle(Request $request): Response
 use Laravel\Mcp\Enums\Extension;
 
 if ($request->clientSupportsExtension(Extension::Ui)) {
-    // ...
+    // …
 }
 
 if ($request->clientSupportsExtension('io.modelcontextprotocol/tasks')) {
-    // ...
+    // …
 }
 ```
 
@@ -2035,7 +2035,7 @@ public function handle(Request $request): Response
         return Response::error('Permission denied.');
     }
 
-    // ...
+    // …
 }
 ```
 

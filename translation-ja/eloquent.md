@@ -121,7 +121,7 @@ use Illuminate\Database\Eloquent\Model;
 
 class Flight extends Model
 {
-    // ...
+    // …
 }
 ```
 
@@ -143,7 +143,7 @@ use Illuminate\Database\Eloquent\Model;
 #[Table('my_flights')]
 class Flight extends Model
 {
-    // ...
+    // …
 }
 ```
 
@@ -164,7 +164,7 @@ use Illuminate\Database\Eloquent\Model;
 #[Table(key: 'flight_id')]
 class Flight extends Model
 {
-    // ...
+    // …
 }
 ```
 
@@ -181,7 +181,7 @@ use Illuminate\Database\Eloquent\Model;
 #[Table(key: 'uuid', keyType: 'string', incrementing: false)]
 class Flight extends Model
 {
-    // ...
+    // …
 }
 ```
 
@@ -198,7 +198,7 @@ use Illuminate\Database\Eloquent\Model;
 #[WithoutIncrementing]
 class Flight extends Model
 {
-    // ...
+    // …
 }
 ```
 
@@ -222,7 +222,7 @@ class Article extends Model
 {
     use HasUuids;
 
-    // ...
+    // …
 }
 
 $article = Article::create(['title' => 'Traveling to Europe']);
@@ -266,7 +266,7 @@ class Article extends Model
 {
     use HasUlids;
 
-    // ...
+    // …
 }
 
 $article = Article::create(['title' => 'Traveling to Asia']);
@@ -290,7 +290,7 @@ use Illuminate\Database\Eloquent\Model;
 #[Table(timestamps: false)]
 class Flight extends Model
 {
-    // ...
+    // …
 }
 ```
 
@@ -307,7 +307,7 @@ use Illuminate\Database\Eloquent\Model;
 #[WithoutTimestamps]
 class Flight extends Model
 {
-    // ...
+    // …
 }
 ```
 
@@ -324,7 +324,7 @@ use Illuminate\Database\Eloquent\Model;
 #[Table(dateFormat: 'U')]
 class Flight extends Model
 {
-    // ...
+    // …
 }
 ```
 
@@ -341,7 +341,7 @@ use Illuminate\Database\Eloquent\Model;
 #[DateFormat('U')]
 class Flight extends Model
 {
-    // ...
+    // …
 }
 ```
 
@@ -390,7 +390,7 @@ use Illuminate\Database\Eloquent\Model;
 #[Connection('mysql')]
 class Flight extends Model
 {
-    // ...
+    // …
 }
 ```
 
@@ -431,7 +431,7 @@ use Illuminate\Database\Eloquent\Attributes\Refreshes;
 #[Refreshes('name')]
 class User extends Model
 {
-    // ...
+    // …
 }
 ```
 
@@ -567,7 +567,7 @@ use Illuminate\Database\Eloquent\Collection;
 
 Flight::chunk(200, function (Collection $flights) {
     foreach ($flights as $flight) {
-        // ...
+        // …
     }
 });
 ```
@@ -605,7 +605,7 @@ Flight::where(function ($query) {
 use App\Models\Flight;
 
 foreach (Flight::lazy() as $flight) {
-    // ...
+    // …
 }
 ```
 
@@ -635,7 +635,7 @@ Flight::where('departed', true)
 use App\Models\Flight;
 
 foreach (Flight::where('destination', 'Zurich')->cursor() as $flight) {
-    // ...
+    // …
 }
 ```
 
@@ -712,11 +712,11 @@ $flight = Flight::firstWhere('active', 1);
 
 ```php
 $flight = Flight::findOr(1, function () {
-    // ...
+    // …
 });
 
 $flight = Flight::where('legs', '>', 3)->firstOr(function () {
-    // ...
+    // …
 });
 ```
 
@@ -899,7 +899,7 @@ $flight = Flight::updateOrCreate(
 
 ```php
 $flight = Flight::updateOrCreate(
-    // ...
+    // …
 );
 
 if ($flight->wasRecentlyCreated) {
@@ -1054,7 +1054,7 @@ use Illuminate\Database\Eloquent\Model;
 #[Fillable(['name'])]
 class Flight extends Model
 {
-    // ...
+    // …
 }
 ```
 
@@ -1081,7 +1081,7 @@ use Illuminate\Database\Eloquent\Attributes\Fillable;
 #[Fillable(['options->enabled'])]
 class Flight extends Model
 {
-    // ...
+    // …
 }
 ```
 
@@ -1101,7 +1101,7 @@ use Illuminate\Database\Eloquent\Model;
 #[Unguarded]
 class Flight extends Model
 {
-    // ...
+    // …
 }
 ```
 
@@ -1243,7 +1243,7 @@ Schema::table('flights', function (Blueprint $table) {
 
 ```php
 if ($flight->trashed()) {
-    // ...
+    // …
 }
 ```
 
@@ -1354,7 +1354,7 @@ class Flight extends Model
  */
 protected function pruning(): void
 {
-    // ...
+    // …
 }
 ```
 
@@ -1777,11 +1777,11 @@ protected function matching(Builder $query, string $term): void
 
 ```php
 if ($post->is($anotherPost)) {
-    // ...
+    // …
 }
 
 if ($post->isNot($anotherPost)) {
-    // ...
+    // …
 }
 ```
 
@@ -1789,7 +1789,7 @@ if ($post->isNot($anotherPost)) {
 
 ```php
 if ($post->author()->is($user)) {
-    // ...
+    // …
 }
 ```
 
@@ -1856,7 +1856,7 @@ class User extends Model
     protected static function booted(): void
     {
         static::created(function (User $user) {
-            // ...
+            // …
         });
     }
 }
@@ -1868,7 +1868,7 @@ class User extends Model
 use function Illuminate\Events\queueable;
 
 static::created(queueable(function (User $user) {
-    // ...
+    // …
 }));
 ```
 
@@ -1900,7 +1900,7 @@ class UserObserver
      */
     public function created(User $user): void
     {
-        // ...
+        // …
     }
 
     /**
@@ -1908,7 +1908,7 @@ class UserObserver
      */
     public function updated(User $user): void
     {
-        // ...
+        // …
     }
 
     /**
@@ -1916,7 +1916,7 @@ class UserObserver
      */
     public function deleted(User $user): void
     {
-        // ...
+        // …
     }
 
     /**
@@ -1924,7 +1924,7 @@ class UserObserver
      */
     public function restored(User $user): void
     {
-        // ...
+        // …
     }
 
     /**
@@ -1932,7 +1932,7 @@ class UserObserver
      */
     public function forceDeleted(User $user): void
     {
-        // ...
+        // …
     }
 }
 ```
@@ -1988,7 +1988,7 @@ class UserObserver implements ShouldHandleEventsAfterCommit
      */
     public function created(User $user): void
     {
-        // ...
+        // …
     }
 }
 ```

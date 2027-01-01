@@ -189,11 +189,11 @@ class AppServiceProvider extends ServiceProvider
     public function boot(): void
     {
         ParallelTesting::setUpProcess(function (int $token) {
-            // ...
+            // …
         });
 
         ParallelTesting::setUpTestCase(function (int $token, TestCase $testCase) {
-            // ...
+            // …
         });
 
         // テストデータベースを作成したときに実行
@@ -202,11 +202,11 @@ class AppServiceProvider extends ServiceProvider
         });
 
         ParallelTesting::tearDownTestCase(function (int $token, TestCase $testCase) {
-            // ...
+            // …
         });
 
         ParallelTesting::tearDownProcess(function (int $token) {
-            // ...
+            // …
         });
     }
 }
@@ -261,7 +261,7 @@ use Illuminate\Foundation\Testing\WithCachedConfig;
 
 pest()->use(WithCachedConfig::class);
 
-// ...
+// …
 ```
 
 ```php tab=PHPUnit
@@ -276,7 +276,7 @@ class ConfigTest extends TestCase
 {
     use WithCachedConfig;
 
-    // ...
+    // …
 }
 ```
 
@@ -292,7 +292,7 @@ use Illuminate\Foundation\Testing\WithCachedEvents;
 
 pest()->use(WithCachedEvents::class);
 
-// ...
+// …
 ```
 
 ```php tab=PHPUnit
@@ -307,7 +307,7 @@ class EventTest extends TestCase
 {
     use WithCachedEvents;
 
-    // ...
+    // …
 }
 ```
 

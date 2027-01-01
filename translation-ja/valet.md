@@ -336,7 +336,7 @@ Nginx設定を更新したら、設定の変更を反映するために`valet re
 <?php
 
 return [
-    // Set $_SERVER['key'] to "value" for the laravel.test site...
+    // laravel.test サイトの $_SERVER['key'] を "value" に設定する
     'laravel' => [
         'key' => 'value',
     ],

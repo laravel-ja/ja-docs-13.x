@@ -205,7 +205,7 @@ use Illuminate\Foundation\Testing\WithConsoleEvents;
 
 pest()->use(WithConsoleEvents::class);
 
-// ...
+// …
 ```
 
 ```php tab=PHPUnit
@@ -220,6 +220,6 @@ class ConsoleEventTest extends TestCase
 {
     use WithConsoleEvents;
 
-    // ...
+    // …
 }
 ```

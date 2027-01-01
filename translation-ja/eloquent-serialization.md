@@ -98,7 +98,7 @@ use Illuminate\Database\Eloquent\Model;
 #[Hidden(['password'])]
 class User extends Model
 {
-    // ...
+    // …
 }
 ```
 
@@ -119,7 +119,7 @@ use Illuminate\Database\Eloquent\Model;
 #[Visible(['first_name', 'last_name'])]
 class User extends Model
 {
-    // ...
+    // …
 }
 ```
 
@@ -190,7 +190,7 @@ use Illuminate\Database\Eloquent\Model;
 #[Appends(['is_admin'])]
 class User extends Model
 {
-    // ...
+    // …
 }
 ```
 

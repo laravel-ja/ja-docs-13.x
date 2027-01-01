@@ -76,6 +76,6 @@ use Illuminate\Support\Facades\Crypt;
 try {
     $decrypted = Crypt::decryptString($encryptedValue);
 } catch (DecryptException $e) {
-    // ...
+    // …
 }
 ```

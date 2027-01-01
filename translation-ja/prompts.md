@@ -1306,9 +1306,9 @@ task(
     label: 'Installing dependencies',
     callback: function ($logger) {
         $logger->line('Resolving packages...');
-        // ...
+        // …
         $logger->line('Downloading laravel/framework');
-        // ...
+        // …
     }
 );
 ```
@@ -1323,15 +1323,15 @@ task(
     label: 'Deploying application',
     callback: function ($logger) {
         $logger->line('Pulling latest changes...');
-        // ...
+        // …
         $logger->success('Changes pulled!');
 
         $logger->line('Running migrations...');
-        // ...
+        // …
         $logger->warning('No new migrations to run.');
 
         $logger->line('Clearing cache...');
-        // ...
+        // …
         $logger->success('Cache cleared!');
     }
 );
@@ -1347,11 +1347,11 @@ task(
     label: 'Starting deployment...',
     callback: function ($logger) {
         $logger->label('Pulling latest changes...');
-        // ...
+        // …
         $logger->label('Running migrations...');
-        // ...
+        // …
         $logger->label('Clearing cache...');
-        // ...
+        // …
     }
 );
 ```
@@ -1366,9 +1366,9 @@ task(
     label: 'Deploying',
     callback: function ($logger) {
         $logger->subLabel('Building assets...');
-        // ...
+        // …
         $logger->subLabel('Running migrations...');
-        // ...
+        // …
         $logger->subLabel('');
     }
 );
@@ -1380,7 +1380,7 @@ task(
 task(
     label: 'Deploying',
     callback: function ($logger) {
-        // ...
+        // …
     },
     subLabel: 'Preparing...'
 );
@@ -1413,7 +1413,7 @@ task(
 task(
     label: 'Installing dependencies',
     callback: function ($logger) {
-        // ...
+        // …
     },
     limit: 20
 );
@@ -1429,7 +1429,7 @@ task(
     label: 'Deploying',
     callback: function ($logger) {
         $logger->success('Assets built');
-        // ...
+        // …
         $logger->success('Migrations complete');
     },
     keepSummary: true,
@@ -1448,7 +1448,7 @@ $stream = stream();
 
 foreach ($words as $word) {
     $stream->append($word . ' ');
-    usleep(25_000); // Simulate delay between chunks...
+    usleep(25_000); // チャンク間の遅延をシミュレートする
 }
 
 $stream->close();

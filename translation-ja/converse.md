@@ -132,7 +132,7 @@ Converseは設定を`config/converse.php`に保持します。その`connections
 
     'web' => [
         'driver' => 'web',
-        // ...
+        // …
     ],
 ],
 ```
@@ -177,7 +177,7 @@ Slack、Telegram、GitHub、Microsoft TeamsがAPIリクエストにレート制�
 
 ```php
 'turns' => [
-    // ...
+    // …
     'rate_limit_wait' => 10,
 ],
 ```
@@ -409,7 +409,7 @@ GitHub Enterprise Serverでホストされているリポジトリについて�
 ```php
 'github' => [
     'driver' => 'github',
-    // ...
+    // …
     'base_url' => 'https://github.example.com/api/v3',
 ],
 ```
@@ -878,7 +878,7 @@ public function tools(): iterable
 
 ```php
 'turns' => [
-    // ...
+    // …
     'approval_ttl' => 7200,
 ],
 ```
@@ -891,7 +891,7 @@ use Illuminate\Support\Facades\Log;
 use Laravel\Converse\Events\ApprovalResolved;
 
 /**
- * Bootstrap any application services.
+ * アプリケーションサービスをブートストラップする
  */
 public function boot(): void
 {
@@ -1077,7 +1077,7 @@ use Laravel\Converse\Enums\Emoji;
 public function handleReaction(Reaction $reaction): void
 {
     if ($reaction->is(Emoji::ThumbsUp) && $reaction->isAdded()) {
-        // ...
+        // …
     }
 }
 ```
@@ -1102,7 +1102,7 @@ public function handleMessage(Message $message): void
 {
     $user = $message->account();
 
-    // ...
+    // …
 }
 ```
 
@@ -1236,7 +1236,7 @@ public function handleMention(Message $message): void
 
 ```php
 foreach ($message->batch() as $turnMessage) {
-    // ...
+    // …
 }
 ```
 
@@ -1391,7 +1391,7 @@ $thread->forgetMeta('step');
 
 ```php
 foreach ($thread->messages(limit: 20) as $message) {
-    // ...
+    // …
 }
 
 $older = $thread->messages(limit: 20, cursor: $message->id());
@@ -1564,7 +1564,7 @@ Converseはすべてのコールバックリクエストに`CONVERSE_CALLBACKS_S
 use Illuminate\Support\Facades\Route;
 
 Route::post('/webhooks/refunds', function () {
-    // ...
+    // …
 })->middleware('converse.signed');
 ```
 
@@ -1588,7 +1588,7 @@ Route::post('/webhooks/refunds', function (Request $request) {
     abort_unless(hash_equals($signature, (string) $request->header('Converse-Signature')), 403);
     abort_unless(abs(time() - (int) $request->header('Converse-Timestamp')) <= 300, 403);
 
-    // ...
+    // …
 });
 ```
 
@@ -1834,7 +1834,7 @@ defineProps<{ chat: ChatPayload }>();
 <Chat chat={chat}>
     {({ messages, composer, status }) => (
         <>
-            {/* ... */}
+            {/* … */}
 
             {(status === "submitted" || status === "streaming") && <p>Answering...</p>}
         </>
@@ -1844,7 +1844,7 @@ defineProps<{ chat: ChatPayload }>();
 
 ```vue tab=Vue
 <Chat :chat v-slot="{ messages, composer, status }">
-    <!-- ... -->
+    <!-- … -->
 
     <p v-if="status === 'submitted' || status === 'streaming'">Answering...</p>
 </Chat>
@@ -1904,7 +1904,7 @@ import { promptAttribute } from "@laravel/converse-react";
         <div style={composer.spacerStyle} />
     </div>
 
-    <form>{/* ... */}</form>
+    <form>{/* … */}</form>
 </div>
 ```
 
@@ -2061,7 +2061,7 @@ Converseは各ユーザーについて、すべてのスレッドにわたって
 ```php
 'web' => [
     'driver' => 'web',
-    // ...
+    // …
     'concurrent_turns' => 5,
 ],
 ```
@@ -2199,7 +2199,7 @@ export default function ChatPage({ chat }: { chat: ChatPayload }) {
         conversation.current?.sync();
     }
 
-    return <Chat chat={chat} ref={conversation}>{/* ... */}</Chat>;
+    return <Chat chat={chat} ref={conversation}>{/* … */}</Chat>;
 }
 ```
 
@@ -2219,7 +2219,7 @@ function onThreadChanged() {
 
 <template>
     <Chat ref="conversation" :chat>
-        <!-- ... -->
+        <!-- … -->
     </Chat>
 </template>
 ```
@@ -2475,7 +2475,7 @@ Webターンが承認のために一時停止したときにConverseは`WebAppro
 <Chat chat={chat}>
     {({ messages, composer, error, can, retry, clearError }) => (
         <>
-            {/* ... */}
+            {/* … */}
 
             {error && (
                 <div>
@@ -2493,7 +2493,7 @@ Webターンが承認のために一時停止したときにConverseは`WebAppro
 
 ```vue tab=Vue
 <Chat :chat v-slot="{ messages, composer, error, can, retry, clearError }">
-    <!-- ... -->
+    <!-- … -->
 
     <div v-if="error">
         <p>{{ error }}</p>
@@ -2534,7 +2534,7 @@ use Illuminate\Http\Request;
 use Laravel\Converse\Facades\Converse;
 
 /**
- * Bootstrap any application services.
+ * アプリケーションサービスをブートストラップする
  */
 public function boot(): void
 {
@@ -2634,7 +2634,7 @@ import { useChat, type ChatPayload } from "@laravel/converse-react";
 export default function ChatPage({ chat }: { chat: ChatPayload }) {
     const { messages, send, status } = useChat(chat);
 
-    // ...
+    // …
 }
 ```
 
@@ -2660,7 +2660,7 @@ use App\Bots\Drivers\DiscordDriver;
 use Laravel\Converse\Facades\Converse;
 
 /**
- * Bootstrap any application services.
+ * アプリケーションサービスをブートストラップする
  */
 public function boot(): void
 {
@@ -2697,27 +2697,27 @@ use Laravel\Converse\Thread;
 class DiscordDriver extends Driver implements ReceivesWebhooks
 {
     /**
-     * Determine if the incoming webhook is authentic.
+     * 受信したウェブフックが正当かどうかを判定する
      */
     public function verify(Request $request): bool
     {
-        // ...
+        // …
     }
 
     /**
-     * Convert the webhook payload into bot events.
+     * ウェブフックのペイロードをボットイベントに変換する
      */
     public function events(array $payload): iterable
     {
-        // ...
+        // …
     }
 
     /**
-     * Send a message to the given thread.
+     * 指定されたスレッドにメッセージを送信する
      */
     public function sendMessage(Thread $thread, Card|Markdown|string $content): SentMessage
     {
-        // ...
+        // …
     }
 }
 ```
@@ -2861,18 +2861,18 @@ $fake->assertNothingSent();
 $fake->assertEdited('approved');
 $fake->assertDeleted();
 
-// Assert a reaction was added or removed...
+// リアクションが追加または削除されたことをアサートする
 $fake->assertReactionAdded(Emoji::Eyes);
 $fake->assertReactionRemoved(Emoji::Eyes);
 
-// Assert an attachment or a direct message was sent...
+// 添付ファイルまたはダイレクトメッセージが送信されたことをアサートする
 $fake->assertAttachmentSent();
 $fake->assertDirectMessageSent('slack', 'U0000001');
 
-// Assert a typing indicator status was shown...
+// タイピングインジケーターのステータスが表示されたことをアサートする
 $fake->assertStatus('Searching the docs...');
 
-// Assert a tool approval was requested or resolved...
+// ツールの承認が要求または解決されたことをアサートする
 $fake->assertApprovalRequested();
 $fake->assertApprovalRequested('SendMessage');
 $fake->assertApprovalResolved(approved: true);

@@ -84,7 +84,7 @@ Route::post('/avatar', function (Request $request)
         ->toWebp()
         ->storePublicly('avatars', 'public');
 
-    // ...
+    // …
 });
 ```
 

@@ -166,7 +166,7 @@ BROADCAST_CONNECTION=pusher
 
 ```php
 'options' => [
-    // ...
+    // …
     'encryption_master_key_base64' => env('PUSHER_ENCRYPTION_MASTER_KEY'),
 ],
 ```
@@ -707,7 +707,7 @@ public function broadcastOn(): array
 {
     return [
         new PrivateChannel('orders.'.$this->order->id),
-        // ...
+        // …
     ];
 }
 ```
@@ -1259,9 +1259,9 @@ Echo.channel(`orders.${this.order.id}`)
 
 ```js
 Echo.private(`orders.${this.order.id}`)
-    .listen(/* ... */)
-    .listen(/* ... */)
-    .listen(/* ... */);
+    .listen(/* … */)
+    .listen(/* … */)
+    .listen(/* … */);
 ```
 
 <a name="stop-listening-for-events"></a>
@@ -1306,7 +1306,7 @@ window.Echo = new Echo({
 ```js
 Echo.channel('orders')
     .listen('.Namespace\\Event\\Class', (e) => {
-        // ...
+        // …
     });
 ```
 
@@ -1647,7 +1647,7 @@ Broadcast::channel('chat.{roomId}', function (User $user, int $roomId) {
 ```js
 Echo.join(`chat.${roomId}`)
     .here((users) => {
-        // ...
+        // …
     })
     .joining((user) => {
         console.log(user.name);
@@ -1693,11 +1693,11 @@ broadcast(new NewMessage($message))->toOthers();
 
 ```js
 Echo.join(`chat.${roomId}`)
-    .here(/* ... */)
-    .joining(/* ... */)
-    .leaving(/* ... */)
+    .here(/* … */)
+    .joining(/* … */)
+    .leaving(/* … */)
     .listen('NewMessage', (e) => {
-        // ...
+        // …
     });
 ```
 

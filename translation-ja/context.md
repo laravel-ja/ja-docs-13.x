@@ -78,7 +78,7 @@ class ProcessPodcast implements ShouldQueue
 {
     use Queueable;
 
-    // ...
+    // …
 
     /**
      * ジョブの実行
@@ -89,7 +89,7 @@ class ProcessPodcast implements ShouldQueue
             'podcast_id' => $this->podcast->id,
         ]);
 
-        // ...
+        // …
     }
 }
 ```
@@ -317,11 +317,11 @@ $data = Context::all();
 use Illuminate\Support\Facades\Context;
 
 if (Context::has('key')) {
-    // ...
+    // …
 }
 
 if (Context::missing('key')) {
-    // ...
+    // …
 }
 ```
 
@@ -377,18 +377,18 @@ Context::get('key');
 "hidden"メソッドは、前述の非隠しメソッドの機能を反映したものです。
 
 ```php
-Context::addHidden(/* ... */);
-Context::addHiddenIf(/* ... */);
-Context::pushHidden(/* ... */);
-Context::getHidden(/* ... */);
-Context::pullHidden(/* ... */);
-Context::popHidden(/* ... */);
-Context::onlyHidden(/* ... */);
-Context::exceptHidden(/* ... */);
-Context::allHidden(/* ... */);
-Context::hasHidden(/* ... */);
-Context::missingHidden(/* ... */);
-Context::forgetHidden(/* ... */);
+Context::addHidden(/* … */);
+Context::addHiddenIf(/* … */);
+Context::pushHidden(/* … */);
+Context::getHidden(/* … */);
+Context::pullHidden(/* … */);
+Context::popHidden(/* … */);
+Context::onlyHidden(/* … */);
+Context::exceptHidden(/* … */);
+Context::allHidden(/* … */);
+Context::hasHidden(/* … */);
+Context::missingHidden(/* … */);
+Context::forgetHidden(/* … */);
 ```
 
 <a name="events"></a>

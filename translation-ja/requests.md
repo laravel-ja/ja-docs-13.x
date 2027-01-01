@@ -64,7 +64,7 @@ class UserController extends Controller
 use Illuminate\Http\Request;
 
 Route::get('/', function (Request $request) {
-    // ...
+    // …
 });
 ```
 
@@ -124,7 +124,7 @@ $uri = $request->path();
 
 ```php
 if ($request->is('admin/*')) {
-    // ...
+    // …
 }
 ```
 
@@ -132,7 +132,7 @@ if ($request->is('admin/*')) {
 
 ```php
 if ($request->routeIs('admin.*')) {
-    // ...
+    // …
 }
 ```
 
@@ -180,7 +180,7 @@ $request->schemeAndHttpHost(); // http://localhost:8000
 $method = $request->method();
 
 if ($request->isMethod('post')) {
-    // ...
+    // …
 }
 ```
 
@@ -199,7 +199,7 @@ $value = $request->header('X-Header-Name', 'default');
 
 ```php
 if ($request->hasHeader('X-Header-Name')) {
-    // ...
+    // …
 }
 ```
 
@@ -239,7 +239,7 @@ $contentTypes = $request->getAcceptableContentTypes();
 
 ```php
 if ($request->accepts(['text/html', 'application/json'])) {
-    // ...
+    // …
 }
 ```
 
@@ -253,7 +253,7 @@ $preferred = $request->prefers(['text/html', 'application/json']);
 
 ```php
 if ($request->expectsJson()) {
-    // ...
+    // …
 }
 ```
 
@@ -285,7 +285,7 @@ composer require nyholm/psr7
 use Psr\Http\Message\ServerRequestInterface;
 
 Route::get('/', function (ServerRequestInterface $request) {
-    // ...
+    // …
 });
 ```
 
@@ -317,7 +317,7 @@ $input = $request->collect();
 
 ```php
 $request->collect('users')->each(function (string $user) {
-    // ...
+    // …
 });
 ```
 
@@ -583,7 +583,7 @@ $input = $request->except('credit_card');
 
 ```php
 if ($request->has('name')) {
-    // ...
+    // …
 }
 ```
 
@@ -591,7 +591,7 @@ if ($request->has('name')) {
 
 ```php
 if ($request->has(['name', 'email'])) {
-    // ...
+    // …
 }
 ```
 
@@ -599,7 +599,7 @@ if ($request->has(['name', 'email'])) {
 
 ```php
 if ($request->hasAny(['name', 'email'])) {
-    // ...
+    // …
 }
 ```
 
@@ -607,7 +607,7 @@ if ($request->hasAny(['name', 'email'])) {
 
 ```php
 $request->whenHas('name', function (string $input) {
-    // ...
+    // …
 });
 ```
 
@@ -625,7 +625,7 @@ $request->whenHas('name', function (string $input) {
 
 ```php
 if ($request->filled('name')) {
-    // ...
+    // …
 }
 ```
 
@@ -633,7 +633,7 @@ if ($request->filled('name')) {
 
 ```php
 if ($request->isNotFilled('name')) {
-    // ...
+    // …
 }
 ```
 
@@ -641,7 +641,7 @@ if ($request->isNotFilled('name')) {
 
 ```php
 if ($request->isNotFilled(['name', 'email'])) {
-    // ...
+    // …
 }
 ```
 
@@ -649,7 +649,7 @@ if ($request->isNotFilled(['name', 'email'])) {
 
 ```php
 if ($request->anyFilled(['name', 'email'])) {
-    // ...
+    // …
 }
 ```
 
@@ -657,7 +657,7 @@ if ($request->anyFilled(['name', 'email'])) {
 
 ```php
 $request->whenFilled('name', function (string $input) {
-    // ...
+    // …
 });
 ```
 
@@ -675,7 +675,7 @@ $request->whenFilled('name', function (string $input) {
 
 ```php
 if ($request->missing('name')) {
-    // ...
+    // …
 }
 
 $request->whenMissing('name', function () {
@@ -817,7 +817,7 @@ $file = $request->photo;
 
 ```php
 if ($request->hasFile('photo')) {
-    // ...
+    // …
 }
 ```
 
@@ -836,7 +836,7 @@ $image = $request->image('photo');
 
 ```php
 if ($request->file('photo')->isValid()) {
-    // ...
+    // …
 }
 ```
 

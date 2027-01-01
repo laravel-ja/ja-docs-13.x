@@ -194,7 +194,7 @@ PostgreSQLでトランザクションプーラを使用するには、通常通�
 ```php
 'pgsql' => [
     'driver' => 'pgsql',
-    // ...
+    // …
     'pooled' => env('DB_POOLED', false),
     'direct' => array_filter([
         'host' => env('DB_DIRECT_HOST'),
@@ -373,7 +373,7 @@ DB::unprepared('create table a (col varchar(1) null)');
 ```php
 use Illuminate\Support\Facades\DB;
 
-$users = DB::connection('sqlite')->select(/* ... */);
+$users = DB::connection('sqlite')->select(/* … */);
 ```
 
 接続インスタンスで`getPdo`メソッドを使用し、接続の基になる素のPDOインスタンスにアクセスできます。
@@ -426,7 +426,7 @@ class AppServiceProvider extends ServiceProvider
      */
     public function register(): void
     {
-        // ...
+        // …
     }
 
     /**
@@ -466,7 +466,7 @@ class AppServiceProvider extends ServiceProvider
      */
     public function register(): void
     {
-        // ...
+        // …
     }
 
     /**
@@ -475,7 +475,7 @@ class AppServiceProvider extends ServiceProvider
     public function boot(): void
     {
         DB::whenQueryingForLongerThan(500, function (Connection $connection, QueryExecuted $event) {
-            // Notify development team...
+            // 開発チームに通知する
         });
     }
 }

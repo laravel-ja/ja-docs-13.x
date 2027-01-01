@@ -870,7 +870,7 @@ class ExampleTest extends TestCase
 ```php
 Storage::fake('avatars');
 
-// ...
+// …
 
 Storage::disk('avatars')->assertMissing('missing.jpg');
 ```

@@ -40,13 +40,13 @@ use Illuminate\Support\Facades\Response;
 
 Route::get('/users', function () {
     return Response::json([
-        // ...
+        // …
     ]);
 });
 
 Route::get('/users', function () {
     return response()->json([
-        // ...
+        // …
     ]);
 });
 ```

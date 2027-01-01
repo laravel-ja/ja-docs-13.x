@@ -44,7 +44,7 @@ use App\Exceptions\InvalidOrderException;
 
 ->withExceptions(function (Exceptions $exceptions): void {
     $exceptions->report(function (InvalidOrderException $e) {
-        // ...
+        // …
     });
 })
 ```
@@ -56,7 +56,7 @@ use App\Exceptions\InvalidOrderException;
 
 ->withExceptions(function (Exceptions $exceptions): void {
     $exceptions->report(function (InvalidOrderException $e) {
-        // ...
+        // …
     })->stop();
 
     $exceptions->report(function (InvalidOrderException $e) {
@@ -95,7 +95,7 @@ use Exception;
 
 class InvalidOrderException extends Exception
 {
-    // ...
+    // …
 
     /**
      * 例外のコンテキスト情報を取得
@@ -327,7 +327,7 @@ class InvalidOrderException extends Exception
      */
     public function report(): void
     {
-        // ...
+        // …
     }
 
     /**
@@ -335,7 +335,7 @@ class InvalidOrderException extends Exception
      */
     public function render(Request $request): Response
     {
-        return response(/* ... */);
+        return response(/* … */);
     }
 }
 ```
@@ -350,7 +350,7 @@ public function render(Request $request): Response|bool
 {
     if (/** この例外にカスタムレンダが必要か判断 */) {
 
-        return response(/* ... */);
+        return response(/* … */);
     }
 
     return false;
@@ -367,7 +367,7 @@ public function report(): bool
 {
     if (/** この例外にカスタムレンダが必要か判断 */) {
 
-        // ...
+        // …
 
         return true;
     }

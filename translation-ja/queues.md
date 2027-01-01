@@ -366,7 +366,7 @@ use Illuminate\Contracts\Queue\ShouldBeUnique;
 
 class UpdateSearchIndex implements ShouldQueue, ShouldBeUnique
 {
-    // ...
+    // …
 }
 ```
 
@@ -420,7 +420,7 @@ use Illuminate\Contracts\Queue\ShouldBeUniqueUntilProcessing;
 
 class UpdateSearchIndex implements ShouldQueue, ShouldBeUniqueUntilProcessing
 {
-    // ...
+    // …
 }
 ```
 
@@ -435,7 +435,7 @@ use Illuminate\Support\Facades\Cache;
 
 class UpdateSearchIndex implements ShouldQueue, ShouldBeUnique
 {
-    // ...
+    // …
 
     /**ジョブを試行する回数を決定
      * 一意のジョブロックのキャッシュドライバを取得
@@ -496,7 +496,7 @@ class UpdateSearchIndex implements ShouldQueue
 {
     use Queueable;
 
-    // ...
+    // …
 }
 ```
 
@@ -533,7 +533,7 @@ use Illuminate\Contracts\Queue\ShouldQueue;
 
 class UpdateSearchIndex implements ShouldQueue, ShouldBeEncrypted
 {
-    // ...
+    // …
 }
 ```
 
@@ -791,7 +791,7 @@ use Illuminate\Queue\Middleware\WithoutOverlapping;
 
 class ProviderIsDown
 {
-    // ...
+    // …
 
     public function middleware(): array
     {
@@ -803,7 +803,7 @@ class ProviderIsDown
 
 class ProviderIsUp
 {
-    // ...
+    // …
 
     public function middleware(): array
     {
@@ -870,7 +870,7 @@ use Illuminate\Queue\Middleware\ThrottlesExceptions;
 use Throwable;
 
 /**
- * Get the middleware the job should pass through.
+ * ジョブが通過すべきミドルウェアを取得する
  *
  * @return array<int, object>
  */
@@ -1073,9 +1073,9 @@ class PodcastController extends Controller
      */
     public function store(Request $request): RedirectResponse
     {
-        $podcast = Podcast::create(/* ... */);
+        $podcast = Podcast::create(/* … */);
 
-        // ...
+        // …
 
         ProcessPodcast::dispatch($podcast);
 
@@ -1116,9 +1116,9 @@ class PodcastController extends Controller
      */
     public function store(Request $request): RedirectResponse
     {
-        $podcast = Podcast::create(/* ... */);
+        $podcast = Podcast::create(/* … */);
 
-        // ...
+        // …
 
         ProcessPodcast::dispatch($podcast)
             ->delay(now()->plus(minutes: 10));
@@ -1159,7 +1159,7 @@ class PodcastController extends Controller
      */
     public function store(Request $request): RedirectResponse
     {
-        $podcast = Podcast::create(/* ... */);
+        $podcast = Podcast::create(/* … */);
 
         // ポッドキャストの生成…
 
@@ -1249,7 +1249,7 @@ class SyncPodcasts implements PreparesForDispatch, ShouldQueue
 ```php
 'redis' => [
     'driver' => 'redis',
-    // ...
+    // …
     'after_commit' => true,
 ],
 ```
@@ -1303,7 +1303,7 @@ Bus::chain([
     new ProcessPodcast,
     new OptimizePodcast,
     function () {
-        Podcast::update(/* ... */);
+        Podcast::update(/* … */);
     },
 ])->dispatch();
 ```
@@ -1335,7 +1335,7 @@ Bus::chain([
  */
 public function handle(): void
 {
-    // ...
+    // …
 
     // 現在のチェーンの前に追加し、現在のジョブの直後にジョブを実行
     $this->prependToChain(new TranscribePodcast);
@@ -1391,7 +1391,7 @@ class PodcastController extends Controller
      */
     public function store(Request $request): RedirectResponse
     {
-        $podcast = Podcast::create(/* ... */);
+        $podcast = Podcast::create(/* … */);
 
         // ポッドキャストの生成…
 
@@ -1448,7 +1448,7 @@ class PodcastController extends Controller
      */
     public function store(Request $request): RedirectResponse
     {
-        $podcast = Podcast::create(/* ... */);
+        $podcast = Podcast::create(/* … */);
 
         // ポッドキャストの生成…
 
@@ -1602,7 +1602,7 @@ use Illuminate\Queue\Attributes\Tries;
 #[Tries(5)]
 class ProcessPodcast implements ShouldQueue
 {
-    // ...
+    // …
 }
 ```
 
@@ -1720,7 +1720,7 @@ use Illuminate\Queue\Attributes\Tries;
 #[CountCrashesAsExceptions]
 class ProcessPodcast implements ShouldQueue
 {
-    // ...
+    // …
 }
 ```
 
@@ -1780,7 +1780,7 @@ use Illuminate\Queue\Attributes\Timeout;
 #[Timeout(120)]
 class ProcessPodcast implements ShouldQueue
 {
-    // ...
+    // …
 }
 ```
 
@@ -1804,7 +1804,7 @@ use Illuminate\Queue\Attributes\FailOnTimeout;
 #[FailOnTimeout]
 class ProcessPodcast implements ShouldQueue
 {
-    // ...
+    // …
 }
 ```
 
@@ -1841,7 +1841,7 @@ class ProcessSubscriptionRenewal implements ShouldQueue
 {
     use Queueable;
 
-    // ...
+    // …
 
     /**ジョブを試行する回数を決定
      * ジョブの重複排除IDの取得
@@ -1872,7 +1872,7 @@ class ProcessOrder implements ShouldQueue
 {
     use Queueable;
 
-    // ...
+    // …
 
     /**
      * ジョブのメッセージグループの取得
@@ -1901,7 +1901,7 @@ use Closure;
 
 class SendShipmentNotification
 {
-    // ...
+    // …
 
     /**ジョブを試行する回数を決定
      * ジョブのメッセージグループ取得
@@ -1912,7 +1912,7 @@ class SendShipmentNotification
     }
 
     /**ジョブを試行する回数を決定
-     * Get the job's deduplicator.
+     * ジョブの重複排除器を取得する
      */
     public function deduplicator(OrderShipped $event): Closure
     {
@@ -2001,7 +2001,7 @@ php artisan queue:work database
  */
 public function handle(): void
 {
-    // ...
+    // …
 
     $this->release();
 }
@@ -2034,7 +2034,7 @@ class CheckPaymentStatus implements ShouldQueue
             return;
         }
 
-        // ...
+        // …
     }
 }
 ```
@@ -2050,7 +2050,7 @@ class CheckPaymentStatus implements ShouldQueue
  */
 public function handle(): void
 {
-    // ...
+    // …
 
     $this->fail();
 }
@@ -2108,7 +2108,7 @@ class SyncChatHistory implements ShouldQueue
             "https://chat.laravel.test/?user={$this->user->uuid}"
         );
 
-        // ...
+        // …
     }
 
     /**ジョブを試行する回数を決定
@@ -2165,7 +2165,7 @@ class ImportCsv implements ShouldQueue
             return;
         }
 
-        // Import a portion of the CSV file...
+        // CSV ファイルの一部をインポートする
     }
 }
 ```
@@ -2218,7 +2218,7 @@ return $batch->id;
 
 ```php
 $batch = Bus::batch([
-    // ...
+    // …
 ])->then(function (Batch $batch) {
     // すべてのジョブが正常に完了
 })->name('Import CSV')->dispatch();
@@ -2231,7 +2231,7 @@ $batch = Bus::batch([
 
 ```php
 $batch = Bus::batch([
-    // ...
+    // …
 ])->then(function (Batch $batch) {
     // すべてのジョブが正常に完了
 })->onConnection('redis')->onQueue('imports')->dispatch();
@@ -2424,7 +2424,7 @@ public function middleware(): array
 
 ```php
 $batch = Bus::batch([
-    // ...
+    // …
 ])->then(function (Batch $batch) {
     // すべてのジョブが正常に完了
 })->allowFailures()->dispatch();
@@ -2434,7 +2434,7 @@ $batch = Bus::batch([
 
 ```php
 $batch = Bus::batch([
-    // ...
+    // …
 ])->allowFailures(function (Batch $batch, $exception) {
     // 失敗したジョブを個別に処理…
 })->dispatch();
@@ -2557,7 +2557,7 @@ dispatch(function () use ($podcast) {
 
 ```php
 dispatch(function () {
-    // ...
+    // …
 })->name('Publish Podcast');
 ```
 
@@ -2970,7 +2970,7 @@ use Illuminate\Queue\Attributes\Backoff;
 #[Backoff(3)]
 class ProcessPodcast implements ShouldQueue
 {
-    // ...
+    // …
 }
 ```
 
@@ -2998,7 +2998,7 @@ use Illuminate\Queue\Attributes\Backoff;
 #[Backoff([1, 5, 10])]
 class ProcessPodcast implements ShouldQueue
 {
-    // ...
+    // …
 }
 ```
 
@@ -3045,7 +3045,7 @@ class ProcessPodcast implements ShouldQueue
      */
     public function failed(?Throwable $exception): void
     {
-        // Send user notification of failure, etc...
+        // 失敗などのユーザー通知を送信する
     }
 }
 ```
@@ -3136,7 +3136,7 @@ use Illuminate\Queue\Attributes\DeleteWhenMissingModels;
 #[DeleteWhenMissingModels]
 class ProcessPodcast implements ShouldQueue
 {
-    // ...
+    // …
 }
 ```
 
@@ -3210,7 +3210,7 @@ class AppServiceProvider extends ServiceProvider
      */
     public function register(): void
     {
-        // ...
+        // …
     }
 
     /**ジョブを試行する回数を決定
@@ -3456,7 +3456,7 @@ use Illuminate\Support\Facades\Bus;
 
 Bus::fake();
 
-// ...
+// …
 
 Bus::assertChained([
     ShipOrder::class,
@@ -3535,7 +3535,7 @@ use Illuminate\Support\Facades\Bus;
 
 Bus::fake();
 
-// ...
+// …
 
 Bus::assertBatched(function (PendingBatch $batch) {
     return $batch->name == 'Import CSV' &&
@@ -3648,7 +3648,7 @@ class AppServiceProvider extends ServiceProvider
      */
     public function register(): void
     {
-        // ...
+        // …
     }
 
     /**ジョブを試行する回数を決定

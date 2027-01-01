@@ -72,7 +72,7 @@ class SendPodcastNotification
      */
     public function handle(PodcastProcessed $event): void
     {
-        // ...
+        // …
     }
 }
 ```
@@ -85,7 +85,7 @@ PHPのユニオン型を使い、複数のイベントをリッスンできま�
  */
 public function handle(PodcastProcessed|PodcastPublished $event): void
 {
-    // ...
+    // …
 }
 ```
 
@@ -131,7 +131,7 @@ class SendPodcastNotification implements ShouldBeDiscovered
      */
     public function handle(PodcastProcessed $event): void
     {
-        // ...
+        // …
     }
 
     /**
@@ -187,7 +187,7 @@ use Illuminate\Support\Facades\Event;
 public function boot(): void
 {
     Event::listen(function (PodcastProcessed $event) {
-        // ...
+        // …
     });
 }
 ```
@@ -208,7 +208,7 @@ use Illuminate\Support\Facades\Event;
 public function boot(): void
 {
     Event::listen(queueable(function (PodcastProcessed $event) {
-        // ...
+        // …
     }));
 }
 ```
@@ -217,7 +217,7 @@ public function boot(): void
 
 ```php
 Event::listen(queueable(function (PodcastProcessed $event) {
-    // ...
+    // …
 })->onConnection('redis')->onQueue('podcasts')->delay(now()->plus(seconds: 10)));
 ```
 
@@ -230,9 +230,9 @@ use Illuminate\Support\Facades\Event;
 use Throwable;
 
 Event::listen(queueable(function (PodcastProcessed $event) {
-    // ...
+    // …
 })->catch(function (PodcastProcessed $event, Throwable $e) {
-    // The queued listener failed...
+    // キューに入ったリスナが失敗した
 }));
 ```
 
@@ -243,7 +243,7 @@ Event::listen(queueable(function (PodcastProcessed $event) {
 
 ```php
 Event::listen('event.*', function (string $eventName, array $data) {
-    // ...
+    // …
 });
 ```
 
@@ -331,7 +331,7 @@ use Illuminate\Contracts\Queue\ShouldQueue;
 
 class SendShipmentNotification implements ShouldQueue
 {
-    // ...
+    // …
 }
 ```
 
@@ -358,7 +358,7 @@ use Illuminate\Queue\Attributes\Queue;
 #[Delay(60)]
 class SendShipmentNotification implements ShouldQueue
 {
-    // ...
+    // …
 }
 ```
 実行時にリスナのキュー接続、キュー名、遅延時間を定義したい場合は、リスナに`viaConnection`、`viaQueue`、`withDelay`メソッドを定義します。
@@ -411,7 +411,7 @@ class RewardGiftCard implements ShouldQueue
      */
     public function handle(OrderCreated $event): void
     {
-        // ...
+        // …
     }
 
     /**
@@ -530,7 +530,7 @@ use Illuminate\Contracts\Queue\ShouldQueue;
 
 class SendShipmentNotification implements ShouldQueue, ShouldBeEncrypted
 {
-    // ...
+    // …
 }
 ```
 
@@ -555,7 +555,7 @@ class AcquireProductKey implements ShouldQueue, ShouldBeUnique
 {
     public function __invoke(LicenseSaved $event): void
     {
-        // ...
+        // …
     }
 }
 ```
@@ -584,7 +584,7 @@ class AcquireProductKey implements ShouldQueue, ShouldBeUnique
 
     public function __invoke(LicenseSaved $event): void
     {
-        // ...
+        // …
     }
 
     /**
@@ -618,7 +618,7 @@ use Illuminate\Contracts\Queue\ShouldQueue;
 
 class AcquireProductKey implements ShouldQueue, ShouldBeUniqueUntilProcessing
 {
-    // ...
+    // …
 }
 ```
 
@@ -638,7 +638,7 @@ use Illuminate\Support\Facades\Cache;
 
 class AcquireProductKey implements ShouldQueue, ShouldBeUnique
 {
-    // ...
+    // …
 
     /**
      * ユニークリスナロック用のキャッシュドライバを取得
@@ -696,7 +696,7 @@ class UpdateProductSearchIndex implements ShouldQueue
 #[DebounceFor(30, maxWait: 120)]
 class UpdateProductSearchIndex implements ShouldQueue
 {
-    // ...
+    // …
 }
 ```
 
@@ -741,7 +741,7 @@ class SendShipmentNotification implements ShouldQueue
      */
     public function handle(OrderShipped $event): void
     {
-        // ...
+        // …
     }
 
     /**
@@ -749,7 +749,7 @@ class SendShipmentNotification implements ShouldQueue
      */
     public function failed(OrderShipped $event, Throwable $exception): void
     {
-        // ...
+        // …
     }
 }
 ```
@@ -776,7 +776,7 @@ class SendShipmentNotification implements ShouldQueue
 {
     use InteractsWithQueue;
 
-    // ...
+    // …
 }
 ```
 
@@ -804,7 +804,7 @@ use Illuminate\Queue\Attributes\RetryFor;
 #[RetryFor(minutes: 5)]
 class SendShipmentNotification implements ShouldQueue
 {
-    // ...
+    // …
 }
 ```
 
@@ -824,7 +824,7 @@ use Illuminate\Queue\Attributes\Backoff;
 #[Backoff(3)]
 class SendShipmentNotification implements ShouldQueue
 {
-    // ...
+    // …
 }
 ```
 
@@ -905,7 +905,7 @@ use Illuminate\Queue\Attributes\Timeout;
 #[Timeout(120)]
 class SendShipmentNotification implements ShouldQueue
 {
-    // ...
+    // …
 }
 ```
 
@@ -923,7 +923,7 @@ use Illuminate\Queue\Attributes\FailOnTimeout;
 #[FailOnTimeout]
 class SendShipmentNotification implements ShouldQueue
 {
-    // ...
+    // …
 }
 ```
 
@@ -1266,7 +1266,7 @@ test('orders can be processed', function () {
 
     // 他のイベントは普段通りディスパッチする
     $order->update([
-        // ...
+        // …
     ]);
 });
 ```
@@ -1287,7 +1287,7 @@ public function test_orders_can_be_processed(): void
 
     // 他のイベントは普段通りディスパッチする
     $order->update([
-        // ...
+        // …
     ]);
 }
 ```
@@ -1323,7 +1323,7 @@ test('orders can be processed', function () {
 
     // イベントを通常通りディスパッチし、オブザーバが実行される
     $order->update([
-        // ...
+        // …
     ]);
 });
 ```
@@ -1355,7 +1355,7 @@ class ExampleTest extends TestCase
 
         // イベントを通常通りディスパッチし、オブザーバが実行される
         $order->update([
-            // ...
+            // …
         ]);
     }
 }

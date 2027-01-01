@@ -70,7 +70,7 @@ Laravelサービスコンテナを深く理解することは、強力で大規�
 
 class Service
 {
-    // ...
+    // …
 }
 
 Route::get('/', function (Service $service) {
@@ -91,7 +91,7 @@ Route::get('/', function (Service $service) {
 use Illuminate\Http\Request;
 
 Route::get('/', function (Request $request) {
-    // ...
+    // …
 });
 ```
 
@@ -132,7 +132,7 @@ use Illuminate\Contracts\Foundation\Application;
 use Illuminate\Support\Facades\App;
 
 App::bind(Transistor::class, function (Application $app) {
-    // ...
+    // …
 });
 ```
 
@@ -193,7 +193,7 @@ use Illuminate\Container\Attributes\Singleton;
 #[Singleton]
 class Transistor
 {
-    // ...
+    // …
 }
 ```
 
@@ -235,7 +235,7 @@ use Illuminate\Container\Attributes\Scoped;
 #[Scoped]
 class Transistor
 {
-    // ...
+    // …
 }
 ```
 
@@ -298,7 +298,7 @@ use Illuminate\Container\Attributes\Bind;
 #[Bind(FakeEventPusher::class, environments: ['local', 'testing'])]
 interface EventPusher
 {
-    // ...
+    // …
 }
 ```
 
@@ -313,7 +313,7 @@ use Illuminate\Container\Attributes\Singleton;
 #[Singleton]
 interface EventPusher
 {
-    // ...
+    // …
 }
 ```
 
@@ -327,7 +327,7 @@ use Laravel\Pennant\Feature;
 #[BindWhen(BetaEventPusher::class, static fn () => Feature::active('beta-events'))]
 interface EventPusher
 {
-    // ...
+    // …
 }
 ```
 
@@ -379,7 +379,7 @@ class PhotoController extends Controller
     public function __construct(
         #[Storage('local')] protected Filesystem $filesystem
     ) {
-        // ...
+        // …
     }
 }
 ```
@@ -425,7 +425,7 @@ class PhotoController extends Controller
         #[RouteParameter] protected Photo $photo,
         #[Tag('reports')] protected iterable $reports,
     ) {
-        // ...
+        // …
     }
 }
 ```
@@ -590,11 +590,11 @@ $this->app->when(ReportAggregator::class)
 
 ```php
 $this->app->bind(CpuReport::class, function () {
-    // ...
+    // …
 });
 
 $this->app->bind(MemoryReport::class, function () {
-    // ...
+    // …
 });
 
 $this->app->tag([CpuReport::class, MemoryReport::class], 'reports');
@@ -645,7 +645,7 @@ $transistor = $this->app->makeWith(Transistor::class, ['id' => 1]);
 
 ```php
 if ($this->app->bound(Transistor::class)) {
-    // ...
+    // …
 }
 ```
 
@@ -726,7 +726,7 @@ class PodcastStats
     public function generate(AppleMusic $apple): array
     {
         return [
-            // ...
+            // …
         ];
     }
 }
@@ -748,7 +748,7 @@ use App\Services\AppleMusic;
 use Illuminate\Support\Facades\App;
 
 $result = App::call(function (AppleMusic $apple) {
-    // ...
+    // …
 });
 ```
 
@@ -808,7 +808,7 @@ use Psr\Container\ContainerInterface;
 Route::get('/', function (ContainerInterface $container) {
     $service = $container->get(Transistor::class);
 
-    // ...
+    // …
 });
 ```
 

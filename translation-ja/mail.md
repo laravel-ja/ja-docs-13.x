@@ -272,7 +272,7 @@ Laravelがメール送信時に、AWS SDKの`SendEmail`メソッドへ渡す、[
         'retry_after' => 60,
     ],
 
-    // ...
+    // …
 ],
 ```
 
@@ -298,7 +298,7 @@ MAIL_MAILER=failover
         'retry_after' => 60,
     ],
 
-    // ...
+    // …
 ],
 ```
 
@@ -812,7 +812,7 @@ public function envelope(): Envelope
         subject: 'Order Shipped',
         using: [
             function (Email $message) {
-                // ...
+                // …
             },
         ]
     );
@@ -1057,7 +1057,7 @@ use Illuminate\Queue\Attributes\Queue;
 #[Queue('emails')]
 class OrderShipped extends Mailable
 {
-    // ...
+    // …
 }
 ```
 
@@ -1071,7 +1071,7 @@ use Illuminate\Contracts\Queue\ShouldQueue;
 
 class OrderShipped extends Mailable implements ShouldQueue
 {
-    // ...
+    // …
 }
 ```
 
@@ -1141,7 +1141,7 @@ class OrderDelayed extends Mailable implements ShouldQueue
      */
     public function failed(Throwable $exception): void
     {
-        // ...
+        // …
     }
 }
 ```
@@ -1514,7 +1514,7 @@ class LogMessage
      */
     public function handle(MessageSending $event): void
     {
-        // ...
+        // …
     }
 }
 ```
@@ -1601,7 +1601,7 @@ public function boot(): void
 'mailchimp' => [
     'transport' => 'mailchimp',
     'key' => env('MAILCHIMP_API_KEY'),
-    // ...
+    // …
 ],
 ```
 
@@ -1651,6 +1651,6 @@ public function boot(): void
 ```php
 'brevo' => [
     'transport' => 'brevo',
-    // ...
+    // …
 ],
 ```

@@ -78,7 +78,7 @@ use App\Service;
 
 $spy = $this->spy(Service::class);
 
-// ...
+// …
 
 $spy->shouldHaveReceived('process');
 ```
@@ -105,7 +105,7 @@ class UserController extends Controller
         $value = Cache::get('key');
 
         return [
-            // ...
+            // …
         ];
     }
 }
@@ -147,7 +147,7 @@ class UserControllerTest extends TestCase
 
         $response = $this->get('/users');
 
-        // ...
+        // …
     }
 }
 ```

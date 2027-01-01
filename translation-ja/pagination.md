@@ -190,7 +190,7 @@ Route::get('/users', function () {
 
     $users->withPath('/admin/users');
 
-    // ...
+    // …
 });
 ```
 
@@ -207,7 +207,7 @@ Route::get('/users', function () {
 
     $users->appends(['sort' => 'votes']);
 
-    // ...
+    // …
 });
 ```
 

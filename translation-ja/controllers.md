@@ -90,7 +90,7 @@ class ProvisionServer extends Controller
      */
     public function __invoke()
     {
-        // ...
+        // …
     }
 }
 ```
@@ -145,7 +145,7 @@ class UserController implements HasMiddleware
         ];
     }
 
-    // ...
+    // …
 }
 ```
 
@@ -185,7 +185,7 @@ use Illuminate\Routing\Attributes\Controllers\Middleware;
 #[Middleware('subscribed', except: ['store'])]
 class UserController
 {
-    // ...
+    // …
 }
 ```
 
@@ -207,17 +207,17 @@ class UserController
     #[Middleware('subscribed')]
     public function index()
     {
-        // ...
+        // …
     }
 
     #[Middleware(static function (Request $request, Closure $next) {
-        // ...
+        // …
 
         return $next($request);
     })]
     public function store()
     {
-        // ...
+        // …
     }
 }
 ```
@@ -238,12 +238,12 @@ class UserController
     #[WithoutMiddleware(EnsureTokenIsValid::class)]
     public function index()
     {
-        // ...
+        // …
     }
 
     public function show()
     {
-        // ...
+        // …
     }
 }
 ```
@@ -269,13 +269,13 @@ class CommentController
     #[Authorize('create', [Comment::class, 'post'])]
     public function store(Post $post)
     {
-        // ...
+        // …
     }
 
     #[Authorize('delete', 'comment')]
     public function destroy(Comment $comment)
     {
-        // ...
+        // …
     }
 }
 ```

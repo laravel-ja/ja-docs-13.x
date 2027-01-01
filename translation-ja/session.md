@@ -90,7 +90,7 @@ class UserController extends Controller
     {
         $value = $request->session()->get('key');
 
-        // ...
+        // …
 
         $user = $this->users->find($id);
 
@@ -157,7 +157,7 @@ $data = $request->session()->except(['username', 'email']);
 
 ```php
 if ($request->session()->has('users')) {
-    // ...
+    // …
 }
 ```
 
@@ -165,7 +165,7 @@ if ($request->session()->has('users')) {
 
 ```php
 if ($request->session()->exists('users')) {
-    // ...
+    // …
 }
 ```
 
@@ -173,7 +173,7 @@ if ($request->session()->exists('users')) {
 
 ```php
 if ($request->session()->missing('users')) {
-    // ...
+    // …
 }
 ```
 
@@ -309,11 +309,11 @@ Laravelのキャッシュメソッドに関する詳細情報は、[キャッシ
 
 ```php
 Route::post('/profile', function () {
-    // ...
+    // …
 })->block($lockSeconds = 10, $waitSeconds = 10);
 
 Route::post('/order', function () {
-    // ...
+    // …
 })->block($lockSeconds = 10, $waitSeconds = 10);
 ```
 
@@ -325,7 +325,7 @@ Route::post('/order', function () {
 
 ```php
 Route::post('/profile', function () {
-    // ...
+    // …
 })->block();
 ```
 
@@ -390,7 +390,7 @@ class SessionServiceProvider extends ServiceProvider
      */
     public function register(): void
     {
-        // ...
+        // …
     }
 
     /**

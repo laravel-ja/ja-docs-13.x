@@ -585,11 +585,11 @@ laravel new my-app --using=example/starter-kit
 namespace App\Models;
 
 use Illuminate\Contracts\Auth\MustVerifyEmail;
-// ...
+// …
 
 class User extends Authenticatable implements MustVerifyEmail
 {
-    // ...
+    // …
 }
 ```
 

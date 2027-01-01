@@ -96,7 +96,7 @@ Artisan::command('delete:recent-users', function () {
 
 ```php
 Artisan::command('emails:send {user} {--force}', function ($user) {
-    // ...
+    // …
 })->purpose('Send emails to the specified user')->schedule(['Taylor', '--force'])->daily();
 ```
 
@@ -191,7 +191,7 @@ use Illuminate\Support\Facades\Schedule;
 
 // Run once per week on Monday at 1 PM...
 Schedule::call(function () {
-    // ...
+    // …
 })->weekly()->mondays()->at('13:00');
 
 // Run hourly from 8 AM to 5 PM on weekdays...
@@ -610,7 +610,7 @@ use Illuminate\Support\Stringable;
 Schedule::command('emails:send')
     ->daily()
     ->onSuccess(function (Stringable $output) {
-        // The task succeeded...
+        // タスクが成功した
     })
     ->onFailure(function (Stringable $output) {
         // The task failed...

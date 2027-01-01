@@ -745,7 +745,7 @@ Bladeテンプレートを作成するとき、ユーザーが特定のアクシ
 @elsecan('create', App\Models\Post::class)
     <!-- 現在のユーザーは新しい投稿を作成不可能 -->
 @else
-    <!-- ... -->
+    <!-- … -->
 @endcan
 
 @cannot('update', $post)
@@ -844,7 +844,7 @@ use Inertia\Middleware;
 
 class HandleInertiaRequests extends Middleware
 {
-    // ...
+    // …
 
     /**
      * デフォルトとして共有するプロップを定義

@@ -166,7 +166,7 @@ use Illuminate\Support\Facades\DB;
 
 DB::table('users')->orderBy('id')->chunk(100, function (Collection $users) {
     foreach ($users as $user) {
-        // ...
+        // …
     }
 });
 ```
@@ -220,7 +220,7 @@ DB::table('users')->where(function ($query) {
 use Illuminate\Support\Facades\DB;
 
 DB::table('users')->orderBy('id')->lazy()->each(function (object $user) {
-    // ...
+    // …
 });
 ```
 
@@ -266,11 +266,11 @@ $price = DB::table('orders')
 
 ```php
 if (DB::table('orders')->where('finalized', 1)->exists()) {
-    // ...
+    // …
 }
 
 if (DB::table('orders')->where('finalized', 1)->doesntExist()) {
-    // ...
+    // …
 }
 ```
 
@@ -435,7 +435,7 @@ $sizes = DB::table('sizes')
 ```php
 DB::table('users')
     ->join('contacts', function (JoinClause $join) {
-        $join->on('users.id', '=', 'contacts.user_id')->orOn(/* ... */);
+        $join->on('users.id', '=', 'contacts.user_id')->orOn(/* … */);
     })
     ->get();
 ```
@@ -1658,7 +1658,7 @@ DB::table('flights')
     ->orderByDesc('price')
     ->get();
 
-// ...
+// …
 
 $destination = $request->query('destination');
 
@@ -1712,7 +1712,7 @@ DB::table('flights')
     ->orderByDesc('price')
     ->get();
 
-// ...
+// …
 
 DB::table('flights')
     ->when($destination, function (Builder $query, string $destination) { // [tl! remove]

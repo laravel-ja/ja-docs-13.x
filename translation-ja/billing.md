@@ -227,7 +227,7 @@ use Laravel\Cashier\Subscription as CashierSubscription;
 
 class Subscription extends CashierSubscription
 {
-    // ...
+    // …
 }
 ```
 
@@ -429,7 +429,7 @@ class Subscribed
 use App\Http\Middleware\Subscribed;
 
 Route::get('/dashboard', function () {
-    // ...
+    // …
 })->middleware([Subscribed::class]);
 ```
 
@@ -691,7 +691,7 @@ Setup Intentの`client_secret`を使用して、Payment Elementをマウント�
         });
 
         if (error) {
-            // Display "error.message" to the user...
+            // ユーザーに "error.message" を表示する
         }
     });
 </script>
@@ -841,7 +841,7 @@ Billableなモデルのアカウントにデフォルトの支払い方法が関
 
 ```php
 if ($user->hasDefaultPaymentMethod()) {
-    // ...
+    // …
 }
 ```
 
@@ -849,7 +849,7 @@ if ($user->hasDefaultPaymentMethod()) {
 
 ```php
 if ($user->hasPaymentMethod()) {
-    // ...
+    // …
 }
 ```
 
@@ -857,7 +857,7 @@ if ($user->hasPaymentMethod()) {
 
 ```php
 if ($user->hasPaymentMethod('sepa_debit')) {
-    // ...
+    // …
 }
 ```
 
@@ -939,7 +939,7 @@ Route::post('/user/subscribe', function (Request $request) {
         'default', 'price_monthly'
     )->create($request->paymentMethodId);
 
-    // ...
+    // …
 });
 ```
 
@@ -1093,7 +1093,7 @@ Stripeダッシュボード自体からも、サブスクリプションを作�
 
 ```php
 if ($user->subscribed('default')) {
-    // ...
+    // …
 }
 ```
 
@@ -1131,7 +1131,7 @@ class EnsureUserIsSubscribed
 
 ```php
 if ($user->subscription('default')->onTrial()) {
-    // ...
+    // …
 }
 ```
 
@@ -1139,7 +1139,7 @@ if ($user->subscription('default')->onTrial()) {
 
 ```php
 if ($user->subscribedToProduct('prod_premium', 'default')) {
-    // ...
+    // …
 }
 ```
 
@@ -1147,7 +1147,7 @@ if ($user->subscribedToProduct('prod_premium', 'default')) {
 
 ```php
 if ($user->subscribedToProduct(['prod_basic', 'prod_premium'], 'default')) {
-    // ...
+    // …
 }
 ```
 
@@ -1155,7 +1155,7 @@ if ($user->subscribedToProduct(['prod_basic', 'prod_premium'], 'default')) {
 
 ```php
 if ($user->subscribedToPrice('price_basic_monthly', 'default')) {
-    // ...
+    // …
 }
 ```
 
@@ -1163,7 +1163,7 @@ if ($user->subscribedToPrice('price_basic_monthly', 'default')) {
 
 ```php
 if ($user->subscription('default')->recurring()) {
-    // ...
+    // …
 }
 ```
 
@@ -1177,7 +1177,7 @@ if ($user->subscription('default')->recurring()) {
 
 ```php
 if ($user->subscription('default')->canceled()) {
-    // ...
+    // …
 }
 ```
 
@@ -1185,7 +1185,7 @@ if ($user->subscription('default')->canceled()) {
 
 ```php
 if ($user->subscription('default')->onGracePeriod()) {
-    // ...
+    // …
 }
 ```
 
@@ -1193,7 +1193,7 @@ if ($user->subscription('default')->onGracePeriod()) {
 
 ```php
 if ($user->subscription('default')->ended()) {
-    // ...
+    // …
 }
 ```
 
@@ -1206,11 +1206,11 @@ if ($user->subscription('default')->ended()) {
 
 ```php
 if ($user->hasIncompletePayment('default')) {
-    // ...
+    // …
 }
 
 if ($user->subscription('default')->hasIncompletePayment()) {
-    // ...
+    // …
 }
 ```
 
@@ -1374,7 +1374,7 @@ Route::post('/user/subscribe', function (Request $request) {
         'price_chat',
     ])->create($request->paymentMethodId);
 
-    // ...
+    // …
 });
 ```
 
@@ -1522,7 +1522,7 @@ Route::post('/swimming/subscribe', function (Request $request) {
         ->price('price_swimming_monthly')
         ->create($request->paymentMethodId);
 
-    // ...
+    // …
 });
 ```
 
@@ -1553,7 +1553,7 @@ Route::post('/user/subscribe', function (Request $request) {
         ->meteredPrice('price_metered')
         ->create($request->paymentMethodId);
 
-    // ...
+    // …
 });
 ```
 
@@ -1694,7 +1694,7 @@ Route::post('/user/subscribe', function (Request $request) {
         ->anchorBillingCycleOn($anchor->startOfDay())
         ->create($request->paymentMethodId);
 
-    // ...
+    // …
 });
 ```
 
@@ -1717,7 +1717,7 @@ $user->subscription('default')->cancel();
 
 ```php
 if ($user->subscription('default')->onGracePeriod()) {
-    // ...
+    // …
 }
 ```
 
@@ -1776,7 +1776,7 @@ Route::post('/user/subscribe', function (Request $request) {
         ->trialDays(10)
         ->create($request->paymentMethodId);
 
-    // ...
+    // …
 });
 ```
 
@@ -1799,11 +1799,11 @@ $user->newSubscription('default', 'price_monthly')
 
 ```php
 if ($user->onTrial('default')) {
-    // ...
+    // …
 }
 
 if ($user->subscription('default')->onTrial()) {
-    // ...
+    // …
 }
 ```
 
@@ -1817,11 +1817,11 @@ $user->subscription('default')->endTrial();
 
 ```php
 if ($user->hasExpiredTrial('default')) {
-    // ...
+    // …
 }
 
 if ($user->subscription('default')->hasExpiredTrial()) {
-    // ...
+    // …
 }
 ```
 
@@ -1839,7 +1839,7 @@ if ($user->subscription('default')->hasExpiredTrial()) {
 use App\Models\User;
 
 $user = User::create([
-    // ...
+    // …
     'trial_ends_at' => now()->plus(days: 10),
 ]);
 ```
@@ -2015,7 +2015,7 @@ Route::post('/purchase', function (Request $request) {
         100, $request->paymentMethodId
     );
 
-    // ...
+    // …
 });
 ```
 
@@ -2041,7 +2041,7 @@ $payment = (new User)->charge(100, $paymentMethod);
 try {
     $payment = $user->charge(100, $paymentMethod);
 } catch (Exception $e) {
-    // ...
+    // …
 }
 ```
 
@@ -2259,7 +2259,7 @@ use Laravel\Cashier\Invoice;
 class ApiInvoiceRenderer implements InvoiceRenderer
 {
     /**
-     * Render the given invoice and return the raw PDF bytes.
+     * 指定された請求書をレンダし、生の PDF バイトを返す
      */
     public function render(Invoice $invoice, array $data = [], array $options = []): string
     {
@@ -2527,11 +2527,11 @@ try {
 
 ```php
 if ($user->hasIncompletePayment('default')) {
-    // ...
+    // …
 }
 
 if ($user->subscription('default')->hasIncompletePayment()) {
-    // ...
+    // …
 }
 ```
 
@@ -2546,11 +2546,11 @@ try {
     // Get the payment intent status...
     $exception->payment->status;
 
-    // Check specific conditions...
+    // 特定の条件を確認する
     if ($exception->payment->requiresPaymentMethod()) {
-        // ...
+        // …
     } elseif ($exception->payment->requiresConfirmation()) {
-        // ...
+        // …
     }
 }
 ```

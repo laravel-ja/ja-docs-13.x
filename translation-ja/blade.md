@@ -731,7 +731,7 @@ Bladeの`@include`ディレクティブを使用すると、別のビュー内�
 ```blade
 <!doctype html>
 <head>
-    {{-- ... --}}
+    {{-- … --}}
 
     @fonts
     @vite('resources/js/app.js')
@@ -2021,7 +2021,7 @@ class AppServiceProvider extends ServiceProvider
      */
     public function register(): void
     {
-        // ...
+        // …
     }
 
     /**

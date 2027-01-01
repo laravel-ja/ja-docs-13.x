@@ -844,7 +844,7 @@ $browser->clickLink($linkText);
 
 ```php
 if ($browser->seeLink($linkText)) {
-    // ...
+    // …
 }
 ```
 
@@ -2667,7 +2667,7 @@ pipeline:
       composer install --no-interaction --prefer-dist --optimize-autoloader
       php artisan key:generate
 
-      # Create a dusk env file, ensuring APP_URL uses BUILD_HOST
+      # dusk の env ファイルを作成し、APP_URL が BUILD_HOST を使用するようにする
       cp -v .env .env.dusk.ci
       sed -i "s@APP_URL=.*@APP_URL=http://$BUILD_HOST:8000@g" .env.dusk.ci
 

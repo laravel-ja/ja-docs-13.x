@@ -61,7 +61,7 @@ Memcachedドライバを使用するには、[Memcached PECLパッケージ](htt
 
 ```php
 'memcached' => [
-    // ...
+    // …
 
     'servers' => [
         [
@@ -77,7 +77,7 @@ Memcachedドライバを使用するには、[Memcached PECLパッケージ](htt
 
 ```php
 'memcached' => [
-    // ...
+    // …
 
     'servers' => [
         [
@@ -201,7 +201,7 @@ $value = Cache::get('key', 'default');
 
 ```php
 $value = Cache::get('key', function () {
-    return DB::table(/* ... */)->get();
+    return DB::table(/* … */)->get();
 });
 ```
 
@@ -212,7 +212,7 @@ $value = Cache::get('key', function () {
 
 ```php
 if (Cache::has('key')) {
-    // ...
+    // …
 }
 ```
 
@@ -222,7 +222,7 @@ if (Cache::has('key')) {
 `increment`メソッドと`decrement`メソッドを使用して、キャッシュ内の整数項目の値を増減できます。これらのメソッドは両方とも、アイテムの値をインクリメントまたはデクリメントする数を示すオプションの２番目の引数を取ります。
 
 ```php
-// Initialize the value if it does not exist...
+// 値が存在しない場合は初期化する
 Cache::add('key', 0, now()->plus(hours: 4));
 
 // Increment or decrement the value...
@@ -811,7 +811,7 @@ class AppServiceProvider extends ServiceProvider
 ```php
 'database' => [
     'driver' => 'database',
-    // ...
+    // …
     'events' => false,
 ],
 ```

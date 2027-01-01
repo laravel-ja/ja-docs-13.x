@@ -328,7 +328,7 @@ Lab::Anthropic;
 Lab::OpenAI;
 Lab::OpenAICompatible;
 Lab::Gemini;
-// ...
+// …
 ```
 
 <a name="agents"></a>
@@ -735,7 +735,7 @@ class SalesCoach implements Agent, HasStructuredOutput
 {
     use Promptable;
 
-    // ...
+    // …
 
     /**
      * エージェントの構造化出力スキーマ定義を取得
@@ -776,7 +776,7 @@ class SalesCoach implements Agent, HasStructuredOutput
 {
     use Promptable;
 
-    // ...
+    // …
 
     /**
      * エージェントの構造化出力スキーマ定義を取得
@@ -904,7 +904,7 @@ Route::get('/coach', function () {
 $stream = (new SalesCoach)->stream('このセールスの文字起こしを分析して...');
 
 foreach ($stream as $event) {
-    // ...
+    // …
 }
 ```
 
@@ -916,7 +916,7 @@ use Laravel\Ai\Responses\StreamedAgentResponse;
 (new SalesCoach)
     ->stream('Analyze this sales transcript...')
     ->then(function (StreamedAgentResponse $response) {
-        $response->reasoning; // '' unless the model returned reasoning text...
+        $response->reasoning; // モデルが推論テキストを返さなかった場合は ''
         $response->meta->citations;
     });
 ```
@@ -1066,7 +1066,7 @@ Echo.channel('channel-name')
         // event.type, event.message...
     })
     .listen('.stream_failed', (event) => {
-        // ...
+        // …
     });
 ```
 
@@ -1092,7 +1092,7 @@ class SearchAgent implements Agent, HasTools
 {
     use Promptable;
 
-    // ...
+    // …
 }
 ```
 
@@ -1112,10 +1112,10 @@ Route::post('/coach', function (Request $request) {
     (new SalesCoach)
         ->queue($request->input('transcript'))
         ->then(function (AgentResponse $response) {
-            // ...
+            // …
         })
         ->catch(function (Throwable $e) {
-            // ...
+            // …
         });
 
     return back();
@@ -1246,7 +1246,7 @@ class SupportAgent implements Agent, HasTools
 {
     use Promptable;
 
-    // ...
+    // …
 }
 ```
 
@@ -1717,7 +1717,7 @@ class RefundsAgent implements Agent, CanActAsTool, HasTools
         return 'Determine whether an order is eligible for a refund and explain the next step.';
     }
 
-    // ...
+    // …
 }
 ```
 
@@ -1736,7 +1736,7 @@ foreach ($stream as $event) {
         continue;
     }
 
-    // ...
+    // …
 }
 ```
 
@@ -1767,7 +1767,7 @@ class SalesCoach implements Agent, HasMiddleware
 {
     use Promptable;
 
-    // ...
+    // …
 
     /**
      * エージェントのミドルウェアを取得
@@ -1978,7 +1978,7 @@ class SalesCoach implements Agent
 {
     use Promptable;
 
-    // ...
+    // …
 }
 ```
 
@@ -2029,7 +2029,7 @@ class SalesCoach implements Agent, HasProviderOptions
 {
     use Promptable;
 
-    // ...
+    // …
 
     /**
      * プロバイダ固有の生成オプションを取得
@@ -2108,7 +2108,7 @@ class SalesCoach implements Agent
 {
     use Promptable;
 
-    // ...
+    // …
 }
 ```
 
@@ -2137,7 +2137,7 @@ class SalesCoach implements Agent
 {
     use Promptable;
 
-    // ...
+    // …
 }
 ```
 
@@ -2438,7 +2438,7 @@ Image::of('キッチンカウンターに置いてあるドーナツ')
     ->then(function (ImageResponse $image) {
         $path = $image->store();
 
-        // ...
+        // …
     });
 ```
 
@@ -2506,7 +2506,7 @@ Audio::of('Laravelでコーディングするのが大好きです。')
     ->then(function (AudioResponse $audio) {
         $path = $audio->store();
 
-        // ...
+        // …
     });
 ```
 
@@ -2542,7 +2542,7 @@ use Laravel\Ai\Responses\TranscriptionResponse;
 Transcription::fromStorage('audio.mp3')
     ->queue()
     ->then(function (TranscriptionResponse $transcript) {
-        // ...
+        // …
     });
 ```
 
@@ -2733,7 +2733,7 @@ $documents = Document::query()
         'cache' => true,
         'store' => env('CACHE_STORE', 'database'),
         'individually' => true,
-        // ...
+        // …
     ],
 ],
 ```
@@ -2942,7 +2942,7 @@ $result = Classification::of('Inspect the products in these photos.', [
 use Illuminate\Support\Str;
 
 if (Str::of($message)->decide('Is this spam?')) {
-    // ...
+    // …
 }
 
 $spam = Str::of($message)->decide('Is this spam?', criteria: [
@@ -3417,7 +3417,7 @@ SalesCoach::fake([
 $response = (new SalesCoach)->stream('What does it cost?');
 
 foreach ($response as $event) {
-    // ...
+    // …
 }
 
 $response->reasoning; // 'They asked about pricing.'

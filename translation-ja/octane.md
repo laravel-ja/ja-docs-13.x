@@ -588,7 +588,7 @@ public function index(Request $request): array
     Service::$data[] = Str::random(10);
 
     return [
-        // ...
+        // …
     ];
 }
 ```

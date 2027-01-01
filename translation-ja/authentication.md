@@ -152,7 +152,7 @@ class FlightController extends Controller
     {
         $user = $request->user();
 
-        // ...
+        // …
 
         return redirect('/flights');
     }
@@ -336,7 +336,7 @@ if (Auth::attemptWhen([
 
 ```php
 if (Auth::guard('admin')->attempt($credentials)) {
-    // ...
+    // …
 }
 ```
 
@@ -361,7 +361,7 @@ if (Auth::attempt(['email' => $email, 'password' => $password], $remember)) {
 use Illuminate\Support\Facades\Auth;
 
 if (Auth::viaRemember()) {
-    // ...
+    // …
 }
 ```
 
@@ -413,7 +413,7 @@ Auth::loginUsingId(1, remember: true);
 
 ```php
 if (Auth::once($credentials)) {
-    // ...
+    // …
 }
 ```
 
@@ -515,7 +515,7 @@ Laravelは、現在のデバイスのセッションを無効にすることな�
 ```php
 Route::middleware(['auth', 'auth.session'])->group(function () {
     Route::get('/', function () {
-        // ...
+        // …
     });
 });
 ```
@@ -590,11 +590,11 @@ Route::post('/confirm-password', function (Request $request) {
 
 ```php
 Route::get('/settings', function () {
-    // ...
+    // …
 })->middleware(['password.confirm']);
 
 Route::post('/settings', function () {
-    // ...
+    // …
 })->middleware(['password.confirm']);
 ```
 
@@ -615,7 +615,7 @@ use Illuminate\Support\ServiceProvider;
 
 class AppServiceProvider extends ServiceProvider
 {
-    // ...
+    // …
 
     /**
      * アプリケーションの全サービスの初期起動処理
@@ -623,7 +623,7 @@ class AppServiceProvider extends ServiceProvider
     public function boot(): void
     {
         Auth::extend('jwt', function (Application $app, string $name, array $config) {
-            // Return an instance of Illuminate\Contracts\Auth\Guard...
+            // Illuminate\Contracts\Auth\Guard のインスタンスを返す
 
             return new JwtGuard(Auth::createUserProvider($config['provider']));
         });
@@ -679,7 +679,7 @@ public function boot(): void
 
 ```php
 Route::middleware('auth:api')->group(function () {
-    // ...
+    // …
 });
 ```
 
@@ -700,7 +700,7 @@ use Illuminate\Support\ServiceProvider;
 
 class AppServiceProvider extends ServiceProvider
 {
-    // ...
+    // …
 
     /**
      * アプリケーションの全サービスの初期起動処理

@@ -137,7 +137,7 @@ import laravel from 'laravel-vite-plugin';
 export default defineConfig({
     plugins: [
         laravel({
-            // ...
+            // …
             detectTls: 'my-app.test', // [tl! add]
         }),
     ],
@@ -147,13 +147,13 @@ export default defineConfig({
 他のWebサーバを使用する場合は、信頼できる証明書を生成し、その生成した証明書を使用するようにViteを手作業で設定する必要があります。
 
 ```js
-// ...
+// …
 import fs from 'fs'; // [tl! add]
 
 const host = 'my-app.test'; // [tl! add]
 
 export default defineConfig({
-    // ...
+    // …
     server: { // [tl! add]
         host, // [tl! add]
         hmr: { host }, // [tl! add]
@@ -173,10 +173,10 @@ export default defineConfig({
 Windows Subsystem for Linux 2(WSL2)上の[Laravel Sail](/docs/{{version}}/sail)内で、Vite 開発サーバを実行する場合は、ブラウザが開発サーバと通信できるように`vite.config.js`ファイルへ以下の設定を追加する必要があります。
 
 ```js
-// ...
+// …
 
 export default defineConfig({
-    // ...
+    // …
     server: { // [tl! add:start]
         hmr: {
             host: 'localhost',
@@ -195,7 +195,7 @@ Viteのエントリーポイントを設定したら、アプリケーション�
 ```blade
 <!DOCTYPE html>
 <head>
-    {{-- ... --}}
+    {{-- … --}}
 
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
@@ -206,7 +206,7 @@ JavaScriptでCSSをインポートする場合は、JavaScriptのエントリー
 ```blade
 <!DOCTYPE html>
 <head>
-    {{-- ... --}}
+    {{-- … --}}
 
     @vite('resources/js/app.js')
 </head>
@@ -235,7 +235,7 @@ JavaScriptでCSSをインポートする場合は、JavaScriptのエントリー
 
 <!doctype html>
 <head>
-    {{-- ... --}}
+    {{-- … --}}
 
     <style>
         {!! Vite::content('resources/css/app.css') !!}
@@ -638,7 +638,7 @@ import laravel from 'laravel-vite-plugin';
 export default defineConfig({
     plugins: [
         laravel({
-            // ...
+            // …
             refresh: true,
         }),
     ],
@@ -665,7 +665,7 @@ import laravel from 'laravel-vite-plugin';
 export default defineConfig({
     plugins: [
         laravel({
-            // ...
+            // …
             refresh: ['resources/views/**'],
         }),
     ],
@@ -681,7 +681,7 @@ import laravel from 'laravel-vite-plugin';
 export default defineConfig({
     plugins: [
         laravel({
-            // ...
+            // …
             refresh: [{
                 paths: ['path/to/watch/**'],
                 config: { delay: 300 }
@@ -734,7 +734,7 @@ class AppServiceProvider extends ServiceProvider
      */
     public function register(): void
     {
-        // ...
+        // …
     }
 
     /**
@@ -824,7 +824,7 @@ LaravelのVite統合は、テストの実行中にアセットを解決しよう
 test('without vite example', function () {
     $this->withoutVite();
 
-    // ...
+    // …
 });
 ```
 
@@ -837,7 +837,7 @@ class ExampleTest extends TestCase
     {
         $this->withoutVite();
 
-        // ...
+        // …
     }
 }
 ```
@@ -976,7 +976,7 @@ import manifestSRI from 'vite-plugin-manifest-sri';// [tl! add]
 export default defineConfig({
     plugins: [
         laravel({
-            // ...
+            // …
         }),
         manifestSRI(),// [tl! add]
     ],
@@ -1041,7 +1041,7 @@ LaravelのViteプラグインは、ほとんどのアプリケーションで動
 ```blade
 <!doctype html>
 <head>
-    {{-- ... --}}
+    {{-- … --}}
 
     {{
         Vite::useHotFile(storage_path('vite.hot')) // 「ホット」なファイルのカスタマイズ
@@ -1164,7 +1164,7 @@ import { imagetools } from 'vite-imagetools';
 export default defineConfig({
     plugins: [
         laravel({
-            // ...
+            // …
             transformOnServe: (code, devServerUrl) => code.replaceAll('/@imagetools', devServerUrl+'/@imagetools'),
         }),
         imagetools(),

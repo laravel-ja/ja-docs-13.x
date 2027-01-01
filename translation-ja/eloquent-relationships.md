@@ -201,7 +201,7 @@ use App\Models\Post;
 $comments = Post::find(1)->comments;
 
 foreach ($comments as $comment) {
-    // ...
+    // …
 }
 ```
 
@@ -800,7 +800,7 @@ use App\Models\User;
 $user = User::find(1);
 
 foreach ($user->roles as $role) {
-    // ...
+    // …
 }
 ```
 
@@ -995,7 +995,7 @@ use Illuminate\Database\Eloquent\Relations\Pivot;
 
 class RoleUser extends Pivot
 {
-    // ...
+    // …
 }
 ```
 
@@ -1014,7 +1014,7 @@ use Illuminate\Database\Eloquent\Relations\Pivot;
 #[Table(incrementing: true)]
 class RoleUser extends Pivot
 {
-    // ...
+    // …
 }
 ```
 
@@ -1275,7 +1275,7 @@ use App\Models\Post;
 $post = Post::find(1);
 
 foreach ($post->comments as $comment) {
-    // ...
+    // …
 }
 ```
 
@@ -1480,7 +1480,7 @@ use App\Models\Post;
 $post = Post::find(1);
 
 foreach ($post->tags as $tag) {
-    // ...
+    // …
 }
 ```
 
@@ -1492,11 +1492,11 @@ use App\Models\Tag;
 $tag = Tag::find(1);
 
 foreach ($tag->posts as $post) {
-    // ...
+    // …
 }
 
 foreach ($tag->videos as $video) {
-    // ...
+    // …
 }
 ```
 
@@ -1641,7 +1641,7 @@ use App\Models\User;
 $user = User::find(1);
 
 foreach ($user->posts as $post) {
-    // ...
+    // …
 }
 ```
 
